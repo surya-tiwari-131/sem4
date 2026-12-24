@@ -370,7 +370,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;justify-content:space-be
 #panel[open]::backdrop{animation:veil .25s var(--ease)}
 @keyframes veil{from{opacity:0}to{opacity:1}}
 @keyframes enter{from{transform:translateY(5px);opacity:.4}to{opacity:1;transform:none}}
-main>section:not([hidden]),#schedule.daily .agenda,#topicBody>*,#schedule.sheet .stack,#schedule.sheet .Lab,#schedule.sheet .Honors{animation:enter .32s var(--ease)}
+main>section:not([hidden]),#schedule.daily .agenda,#topicBody>*{animation:enter .32s var(--ease)}
 .focus-mode .top,.focus-mode .mast,.focus-mode .underbar,.focus-mode #legend,.focus-mode footer,.focus-mode .ambient{display:none}
 .focus-mode .wrap{width:min(calc(100% - 16px),1760px);padding-block:8px}
 .focus-mode{--row:clamp(49px,calc((100svh - var(--head) - var(--break) - var(--bar) - var(--gap)*7 - var(--ex)*2 - var(--pad) - 24px)/6),124px)}
@@ -1114,6 +1114,100 @@ dialog::backdrop{background:#092d2b52;backdrop-filter:blur(5px)}
 .welcome-inner small{display:block;margin:15px 0 0;font-size:.8rem;line-height:1.5;color:var(--muted)}
 .welcome-inner .welcome-help{font-size:.81rem;margin:10px auto;line-height:1.4}
 @media(max-height:480px){#panel.welcome-panel .modal-head{padding-top:16px}.welcome-crest{width:38px;height:37px}.welcome-school{display:none}.welcome-inner{padding-bottom:14px}.welcome-inner p{margin:10px auto}}
+
+/* A little more space in each period, including each half of paired labs. */
+@media screen{
+ body:not(.focus-mode) .week{--lift:clamp(16px,2.05svh,24px)}
+ body:not(.focus-mode) .week .am :is(.session,.free){height:max(70px,calc(var(--row) + var(--lift)))}
+ body:not(.focus-mode) .week .pm :is(.session,.free,.stack){height:max(101px,calc(var(--row) + var(--ex) + var(--lift)))}
+ body:not(.focus-mode) .week .pm .stack .session{height:100%}
+ body:not(.focus-mode) #schedule.daily .session{min-height:82px}
+ body:not(.focus-mode) #schedule.daily .stack .session{min-height:65px}
+ .week .session:not(.Lab){gap:5px}
+ @media(max-width:660px){
+   body:not(.focus-mode) .week{--lift:14px}
+   body:not(.focus-mode) .week .am :is(.session,.free){height:max(65px,calc(var(--row) + var(--lift)))}
+ }
+ #phase4.in-flight{overflow:clip}
+ .tour-launch{background:var(--paper);box-shadow:0 3px 10px #175e4910;color:var(--accent);border-radius:22px;gap:7px;padding:0 14px;align-self:center;font-weight:620}
+ .tour-launch:hover{background:var(--active);color:var(--accent)}
+ .tour-launch svg{width:18px;height:18px;flex-shrink:0}
+ @media(max-width:540px){
+   .tour-launch span{display:none}.tour-launch{width:36px;height:36px;padding:0;align-self:flex-start;margin-top:12px}
+   #timetable .mast{position:relative}
+   #timetable .tour-launch{position:absolute;right:2px;top:0}
+ }
+ @media(max-width:360px){#timetable .heading p{font-size:.65rem;gap:4px}#timetable .tour-launch{top:-4px}}
+}
+#guide-ring,#guide-tip{position:fixed;box-sizing:border-box}
+#guide-ring{pointer-events:none;z-index:95;border-radius:15px;border:2px solid var(--primary-bg);box-shadow:0 0 0 4px color-mix(in srgb,var(--paper) 85%,transparent),0 0 0 9999px #0a2b3038}
+#guide-tip{z-index:96;width:min(322px,calc(100vw - 24px));background:var(--paper);color:var(--ink);padding:17px 19px 15px;text-align:left;border:1px solid var(--line);border-radius:19px;box-shadow:0 12px 40px #092b3230,0 2px 5px #092b3212}
+#guide-tip .pointer{position:absolute;left:var(--tip-x);width:31px;height:28px;transform:translateX(-50%);bottom:100%;pointer-events:none;color:var(--primary-bg);filter:drop-shadow(0 1px 1px #fff8)}
+#guide-tip.above .pointer{bottom:auto;top:100%;transform:translateX(-50%) rotate(180deg)}
+.guide-count{display:flex;align-items:center;gap:5px;color:var(--accent);font-size:.76rem;font-weight:650;line-height:1.4;letter-spacing:.025em}
+.guide-count span{margin-right:auto}
+.guide-count i{display:block;width:14px;height:4px;background:var(--rule);border-radius:5px}
+.guide-count i.filled{background:var(--accent)}
+#guide-tip h3{font-size:1.07rem;line-height:1.24;margin:9px 0 5px;font-weight:660;letter-spacing:-.022em}
+#guide-tip p,.guide-instructions{font-size:.883rem;line-height:1.45;color:var(--muted);margin:0;letter-spacing:0}
+.guide-actions{display:flex;align-items:center;gap:9px;margin-top:14px}
+.guide-actions button{border-radius:10px;min-height:36px;font-size:.86rem;line-height:1.2;color:var(--muted);padding:8px;font-weight:560}
+.guide-actions button:first-child{margin-right:auto;padding-inline:3px}
+.guide-actions button:hover{color:var(--ink);background:var(--soft)}
+.guide-actions .guide-go{background:var(--primary-bg);color:#fff;padding-inline:15px;font-weight:620}
+.guide-actions .guide-go:hover{background:var(--primary-hover);color:#fff}
+#preferences.guided>fieldset:not(.guide-choice){display:none}
+.guided .guide-choice{margin:12px 0 0}
+.guide-instructions{background:var(--active);padding:12px 14px;border-radius:13px;display:flex;gap:9px;align-items:center;margin:10px 0 14px;color:var(--ink)}
+.guide-instructions svg{width:23px;height:23px;flex:none;color:var(--accent)}
+@media(max-height:500px){
+ #guide-tip{padding:11px 14px}#guide-tip p{font-size:.82rem;line-height:1.32}
+ #guide-tip h3{margin:4px 0;font-size:1rem}.guide-actions{margin-top:7px}
+}
+@media print{#guide-tip,#guide-ring,.tour-launch{display:none!important}}
+
+main>section#attendance:not([hidden]){animation:none}
+#phase4.in-flight .soaring{transform-origin:50% 50%;will-change:transform,opacity}
+#attendance .mast .tour-launch{flex-shrink:0}
+#attendance .mast .heading{min-width:0}
+#attendance .mast .heading p{flex-wrap:wrap}
+#guide-tip .guide-count i{width:11px}
+@media(max-width:540px){
+ #attendance .mast .tour-launch{width:auto;padding-inline:10px;gap:5px;font-size:.79rem;align-self:center;margin:0}
+ #attendance .mast .tour-launch span{display:inline}
+}
+@media screen{
+ #phase4.in-flight .appbar{position:relative;z-index:3}
+ #phase4.in-flight #schedule{overflow:clip;overflow-clip-margin:5px}
+ #phase4.in-flight .session.soaring{pointer-events:none}
+ #phase4.in-flight #quickTour svg{display:none}
+ #phase4.in-flight #quickTour:before{content:"";width:11px;height:11px;border-radius:2px;background:currentColor}
+ #schedule .session{transition:transform .42s cubic-bezier(.18,.78,.2,1),background-color .25s,border-color .22s,box-shadow .28s,opacity .25s}
+ #schedule .session:hover{transform:none}
+ #schedule .session.related{background:color-mix(in srgb,var(--fill) 48%,var(--paper));border-color:color-mix(in srgb,var(--color) 27%,var(--paper))}
+ #schedule .session.pointed{z-index:4;border-color:var(--color);box-shadow:0 8px 21px -9px color-mix(in srgb,var(--color) 49%,transparent),0 1px 5px #112e3010}
+ #schedule .session.pointed{opacity:1}
+ #schedule .session .card-glow{pointer-events:none;position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse 76% 135% at var(--hot-x) var(--hot-y),color-mix(in srgb,var(--color) 17%,transparent),transparent 80%)}
+ #schedule .session.pointed.lean .card-glow{opacity:1}
+ #schedule .session.pointed.lean .card-glow:after{content:'';position:absolute;inset:0 0 -4px;pointer-events:auto}
+ #schedule .session.pointed .detail{color:var(--text)}
+ #course-peek{position:fixed;pointer-events:none;z-index:80;padding:8px 13px;max-width:min(300px,90vw);background:#16362f;color:#fff;font-size:13px;font-weight:520;line-height:1.4;text-align:center;border-radius:10px;box-shadow:0 4px 16px #122f3030}
+ [data-theme=dark] #course-peek{color:var(--bg);background:var(--ink)}
+ #guide-tip{width:min(298px,calc(100vw - 24px))}
+ #guide-tip h3{line-height:1.3;margin:12px 0 0;font-size:1rem}
+ .guide-actions{margin-top:13px}
+ .guided .guide-choice legend{display:none}
+}
+.card-glow{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+ [data-flow=on] #schedule .card-glow{display:block}
+ [data-flow=on] #schedule .session.pointed.lean{
+   transform:perspective(850px) translateY(-2px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.018);
+   transition:transform .16s cubic-bezier(.24,.8,.28,1),border-color .2s,box-shadow .24s,background-color .2s}
+ [data-flow=on] #schedule .session.pointed.lean:active{transform:scale(.985);transition-duration:.085s}
+ [data-flow=on] #course-peek{animation:appear .16s ease-out}
+}
+@media print{#course-peek{display:none!important}}
 </style>
 </head>
 <body>
@@ -1138,6 +1232,7 @@ dialog::backdrop{background:#092d2b52;backdrop-filter:blur(5px)}
    <div class="headline"><h1 id="heading">Weekly timetable</h1></div>
    <p><span>Electrical Engineering</span><i></i><span>Semester 4</span><i></i><strong>Division A</strong></p>
   </div>
+  <button class="btn tour-launch" id="quickTour" type="button" data-guide="replay" aria-label="Quick tour" title="Replay the timetable tour"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.5-3.5z" stroke-linejoin="round" fill="currentColor"/></svg><span>Quick tour</span></button>
  </div>
  <div class="planner">
   <div class="appbar">
@@ -1164,8 +1259,11 @@ dialog::backdrop{background:#092d2b52;backdrop-filter:blur(5px)}
  <div id="legend" aria-label="Highlight a subject"></div>
 </section>
 <section id="attendance" aria-label="Attendance" hidden></section>
-<footer><span>SVNIT Surat · Electrical Engineering</span><button id="motion" class="plain" data-act="motion" title="Toggle circuit animation"></button><span>Designed by <b>Suryaprakash Tiwari</b></span></footer>
+<footer><span>SVNIT Surat · Electrical Engineering</span><button id="motion" class="plain" data-act="motion" title="Toggle card animation and background motion"></button><span>Designed by <b>Suryaprakash Tiwari</b></span></footer>
 </main>
+<div id="course-peek" aria-hidden="true" hidden></div>
+<div id="guide-ring" hidden aria-hidden="true"></div>
+<aside id="guide-tip" hidden role="dialog" tabindex="-1" aria-labelledby="guide-title"></aside>
 <dialog id="panel" aria-labelledby="panelTitle"></dialog>
 <div role="status" id="toast" hidden></div>
 <noscript>Please enable JavaScript to use the timetable.</noscript>
@@ -1907,6 +2005,7 @@ const originalHTML = [
 const $ = (selector,root=document)=>root.querySelector(selector);
 const $$ = (selector,root=document)=>Array.from(root.querySelectorAll(selector));
 const paths = {
+ padlock:'M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM12 15v2',
  rollcheck:'M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 2h6v4H9zM8 14l2.7 2.7 5.4-6',
  person:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4.5 21a7.5 6 0 0 1 15 0',
  sliders:'M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM18 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
@@ -1967,10 +2066,17 @@ const collegeEmail=email=>/^[^@\s]+@([a-z0-9-]+\.)*svnit\.ac\.in$/i.test(email||
 const copyData=obj=>JSON.parse(JSON.stringify(obj));
 let account=null,authAPI,cloudAPI,authClient,cloudDB,currentRef,confirmed,dirty=false,sending=false,
  cloudState=connected?'Connecting':'Local only',generation=0,cloudError='',abandon=false;
-const cloudReady=()=>account&&currentRef&&confirmed;
+const cloudReady=()=>!!(account&&currentRef&&confirmed);
 const blankBook=()=>({config:{...defaultTerm,batch:'',elective:'',honors:false,goal:75},marks:{},overrides:{},extras:{}});
 function cloudBadge(){
  const login=$('#login'),status=$('#cloudStatus');
+ const link=$('#attendance-link'),locked=!cloudReady();
+ if(link.dataset.locked!==String(locked)){
+   link.dataset.locked=String(locked);
+   link.innerHTML=icon(locked?'padlock':'rollcheck')+'Attendance';
+   link.title=locked?'Sign in with your SVNIT Google account':'Open attendance';
+   link.setAttribute('aria-label',locked?'Attendance, sign-in required':'Attendance');
+ }
  login.innerHTML=icon('person')+'<span>'+(account?'Account':'Sign in')+'</span>';
  login.title=account?'Manage account':'Sign in with Google';
  login.setAttribute('aria-label',login.title);
@@ -1983,20 +2089,36 @@ function cloudMessage(label,msg=''){
  cloudState=label;cloudError=msg;cloudBadge();
 }
 // Only the first authentication result can open the automatic welcome.
-let awaitingFirstSession=true;
+let awaitingFirstSession=true,attendanceIntent='',loadingAccount=false;
+function returnPublic(){
+ attendanceIntent='';
+ if(currentTab==='#attendance')currentTab='#timetable';
+ if(location.hash==='#attendance'||location.hash==='#study'){
+   try{history.replaceState(null,'','#timetable')}catch{}
+ }
+}
+function requestAttendance(intent){
+ if(cloudReady())return true;
+ attendanceIntent=intent;
+ if(motionJobs.length)stopArrival();
+ if(guideTimer||guideIndex>=0)endGuide();
+ if(account&&!loadingAccount)accountPanel();
+ else if(!loadingAccount)welcomePanel();
+ return false;
+}
 function welcomePanel(message=''){
- const ready=!!authClient;
+ const required=!!attendanceIntent,ready=!!authClient;
  const hint=message||(!ready?(cloudError||(cloudState==='Connecting'?'Connecting to Google…':'Open the published website to sign in with Google.')):'');
  const logo=esc($('.brand img').getAttribute('src')||'');
- modal(`<img class="welcome-crest" alt="" width="58" height="56" src="${logo}"><span class="welcome-school">SVNIT Surat</span><span>Welcome to Semester 4</span>`,
+ modal(`<img class="welcome-crest" alt="" width="58" height="56" src="${logo}"><span class="welcome-school">SVNIT Surat</span><span>${required?'Sign in for attendance':'Welcome to Semester 4'}</span>`,
  `<div class="welcome-inner">
- <p>Sign in with your SVNIT Google account to save attendance.</p>
+ <p>${required?'Use your SVNIT Google account to open Attendance.':'Sign in with your SVNIT Google account to track attendance and extra lectures across devices.'}</p>
  <button class="welcome-google" type="button" data-act="google" ${ready?'autofocus':'disabled'}>
  <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19"><path fill="#4285F4" d="M22.6 12.24c0-.78-.07-1.53-.2-2.24H12v4.24h5.94a5.07 5.07 0 0 1-2.2 3.34v2.76h3.56c2.08-1.92 3.3-4.74 3.3-8.1Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.99.66-2.25 1.05-3.72 1.05-2.86 0-5.29-1.93-6.16-4.53H2.17v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.1A6.61 6.61 0 0 1 5.5 12c0-.73.12-1.44.34-2.1V7.06H2.17a11 11 0 0 0 0 9.88Z"/><path fill="#EA4335" d="M12 5.37c1.62 0 3.07.56 4.21 1.65l3.15-3.15A10.57 10.57 0 0 0 12 1a11 11 0 0 0-9.83 6.06L5.84 9.9C6.71 7.3 9.14 5.37 12 5.37Z"/></svg>
  Sign in with Google</button>
  ${hint?'<p class="welcome-help" role="status">'+esc(hint)+'</p>':''}
- <button type="button" class="welcome-guest" data-act="close">Continue as guest</button>
- <small>Explore the timetable as guest.</small></div>`,'welcome-panel');
+ <button type="button" class="welcome-guest" data-act="close">${required?'Back to timetable':'Continue as guest'}</button>
+ <small>Explore the timetable and syllabi without signing in.</small></div>`,'welcome-panel');
 }
 function firstSession(user){
  if(!awaitingFirstSession)return switchUser(user);
@@ -2060,13 +2182,16 @@ async function pushBook(){
   if(token===generation){cloudMessage('Saved to account');if(currentTab==='#attendance'&&!panel.open&&!rehearsal)attendance()}
  }catch(err){
   if(token===generation){
-   const hint=err.message==='edit-conflict'?'Another device changed the same record. Back up, then reload your account.':'Check your connection and Firebase access. Open Account to retry.';
-   cloudMessage('Not saved',hint);notify('Not saved. Keep this tab open or make a backup.');
+   const hint=err.message==='edit-conflict'?'Another device changed the same record. Note your changes, then reload your account.':'Check your connection and Firebase access. Open Account to retry.';
+   cloudMessage('Not saved',hint);notify('Not saved. Keep this tab open and retry in Account.');
   }
  }finally{if(token===generation)sending=false}
 }
 async function switchUser(user){
+ if(guideDemo)endGuide();
  const token=++generation;
+ loadingAccount=!!user;
+ if(!user)returnPublic();
  if(panel.open)panel.close();
  account=null;currentRef=null;confirmed=null;dirty=false;sending=false;
  book=blankBook();rehearsal=null;progress={};notes={};chosenDate=bounds(rollToday());
@@ -2077,6 +2202,7 @@ async function switchUser(user){
   const id=await user.getIdTokenResult();
   if(token!==generation)return;
   if(!collegeEmail(user.email)||!user.emailVerified||id.signInProvider!=='google.com'){
+   returnPublic();
    await authAPI.signOut(authClient);
    notify('Please use a verified SVNIT Google account.');return;
   }
@@ -2086,14 +2212,19 @@ async function switchUser(user){
   if(token!==generation)return;
   const data=snap.exists()?validateBook(snap.data()):blankBook();
   currentRef=ref;confirmed=copyData(data);book=data;
+  const destination=attendanceIntent;
+  attendanceIntent='';loadingAccount=false;
+  if(destination==='page')currentTab='#attendance';
   chosenDate=bounds(rollToday());cloudMessage('Saved to account');render();
+  if(destination==='tour'){visitStarted=true;showGuide(5)}
+  else if(!visitStarted)enterTimetable();
  }catch{
-  if(token===generation){cloudMessage('Unable to load','Check network and database rules.');render();accountPanel()}
+  if(token===generation){loadingAccount=false;cloudMessage('Unable to load','Check network and database rules.');render();accountPanel()}
  }
 }
 async function initLogin(){
  cloudBadge();if(!connected)return;
- if(location.protocol==='file:'){cloudMessage('Local preview','Use the published GitHub Pages link for Google sign-in. Practice mode is available here.');welcomePanel();return}
+ if(location.protocol==='file:'){cloudMessage('Local preview','Use the published GitHub Pages link for Google sign-in. Attendance requires sign-in.');welcomePanel();return}
  try{
   const [app,auth,db]=await Promise.all([
    import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js'),
@@ -2104,7 +2235,7 @@ async function initLogin(){
   const login=auth.getAuth(client);
   await auth.setPersistence(login,auth.browserSessionPersistence);
   authClient=login;auth.onAuthStateChanged(login,firstSession);
- }catch{cloudMessage('Sign-in unavailable','Open the hosted site and check the Firebase configuration.');if(!panel.open&&!rehearsal)welcomePanel()}
+ }catch{cloudMessage('Sign-in unavailable','Open the hosted site and check the Firebase configuration.');if(!panel.open||panel.className==='welcome-panel')welcomePanel()}
 }
 async function loginAction(act){
  if(act==='account'){accountPanel();return}
@@ -2127,7 +2258,7 @@ async function loginAction(act){
  }
  if(sending){notify('Wait for the current save to finish.');return}
  if(dirty&&!abandon){
-  modal('Unsaved attendance','<p>Back up your attendance before continuing. Local changes that have not synced will be discarded.</p><button class="btn primary-btn" data-act="close">Go back</button><button class="option result" data-act="discard" data-then="'+act+'">Discard unsaved changes and continue</button>');return;
+  modal('Unsaved attendance','<p>Unsaved changes will be lost. Go back to retry the save.</p><button class="btn primary-btn" data-act="close">Go back</button><button class="option result" data-act="discard" data-then="'+act+'">Discard unsaved changes and continue</button>');return;
  }
  abandon=false;
  try{if(act==='logout')await authAPI.signOut(authClient);else if(act==='refreshLogin')await switchUser(authClient.currentUser)}
@@ -2221,7 +2352,8 @@ function classButton(s,side=0){
  const micro=lab?c.abbr:smallName;
  const mobileNote=lab?s.group+' Lab':exception==='Tutorial'?'Tut':exception==='Honors'?'Hons':'';
  const details=multi?listOf(s):[lab?s.group:'',s.type,s.room,s.staff].filter(Boolean).join(' · ');
- return `<button class="session ${c.color} ${s.type}${live?' live':''}" data-kind="${s.type}" data-subject="${multi?'elective':s.code}" data-class="${s.day}-${s.index}-${side}" title="${esc(title)}" aria-label="${esc(title)}. View syllabus">
+ return `<button class="session ${c.color} ${s.type}${live?' live':''}" data-kind="${s.type}" data-subject="${multi?'elective':s.code}" data-class="${s.day}-${s.index}-${side}" data-peek="${esc(multi?listOf(s):[s.room,s.staff].filter(Boolean).join(' · '))}" aria-label="${esc(title)}. View syllabus">
+    <span class="card-glow" aria-hidden="true"></span>
     <span class="wide">${lab?labTitle:plainTitle}</span>
     ${!lab?'<span class="detail">'+extra+'</span>':''}
     <span class="micro"><strong>${micro}</strong>${mobileNote?'<span>'+mobileNote+'</span>':''}</span>
@@ -2258,6 +2390,8 @@ function highlight(){
  $$('#legend button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.spot===spot)));
 }
 function timetable(){
+ if(motionJobs.length)stopArrival();
+ clearCard();
  document.documentElement.classList.remove('energized');
   $('#heading').textContent=view==='week'?'Weekly timetable':days[picked];
 $('#timetable').classList.toggle('one-day',view==='day');
@@ -2306,26 +2440,21 @@ function matches(code,query) {
 let notes=connected?{}:stored('notes',{});
 // The calendar is independent of the replaceable weekly pattern. All dates use IST.
 const defaultTerm={first:'2027-01-04',last:'2027-04-23',mid1:'2027-03-08',mid2:'2027-03-15',practical:'2027-04-19',final1:'2027-04-26',final2:'2027-05-01'};
-const rollKey='attendance-s4-2027';
-let book=connected?blankBook():stored(rollKey,null)||{config:{...defaultTerm,batch:prefs.batch==='all'?'':prefs.batch,elective:prefs.elective==='all'?'':prefs.elective,honors:false,goal:75},marks:{},overrides:{}};
-book.extras??={};
-let rehearsal=null;
+let book=blankBook();
+let rehearsal=null,guideDemo=null;
 const roll=()=>rehearsal||book;
 const iso=d=>new Date(d).toISOString().slice(0,10);
 const epoch=k=>Date.parse(k+'T00:00:00Z');
 const rollToday=()=>iso(dateOnly(ist()));
 const bounds=(key,c=roll().config)=>key<c.first?c.first:key>c.last?c.last:key;
-let chosenDate=bounds(rollToday()),failedSave=false;
-try{localStorage.getItem('phase4-'+rollKey)}catch{failedSave=true}
+let chosenDate=bounds(rollToday());
 const nice=(k,year=false)=>{const d=new Date(epoch(k));return d.getUTCDate()+' '+months[d.getUTCMonth()]+(year?' '+d.getUTCFullYear():'')};
 const shift=(k,n)=>iso(epoch(k)+n*dayMS);
 const weekday=k=>dayOf(new Date(epoch(k)));
 const attStyles={P:'Present',A:'Absent',X:'Cancelled'};
 function persistRoll(){
- if(rehearsal)return;
- if(connected){if(!cloudReady())return;dirty=true;pushBook();return}
- try{localStorage.setItem('phase4-'+rollKey,JSON.stringify(book));failedSave=false}
- catch{failedSave=true;notify('Browser storage unavailable. Save a backup before leaving.')}
+ if(rehearsal||!cloudReady())return;
+ dirty=true;pushBook();
 }
 function scheduleFor(c){
  const grid=buildWeek({batch:c.batch||'all',elective:c.elective||'all',honors:c.honors});
@@ -2391,10 +2520,11 @@ function splitClock(key,title,value){
  <div class="meridian">${['AM','PM'].map(h=>`<button type="button" data-half="${h}" aria-pressed="${half===h}">${h}</button>`).join('')}</div></div></fieldset>`;
 }
 function extraForm(){
+ if(!cloudReady())return;
  const r=roll(),date=chosenDate;
  const list=codes.filter(k=>!plan.electives[k]||!r.config.elective||r.config.elective===k);
  modal('Extra lecture',`<form id="extraForm" class="roll-form">
- <p class="extra-intro">One-time class · ${rehearsal?'Practice mode':'Only in your attendance register'}</p>
+ <p class="extra-intro">${guideDemo?'Tour only · Choose a subject and time':'One-time class · '+(rehearsal?'Practice mode':'Only in your attendance register')}</p>
  <div class="extra-top"><label>Subject<select name="code" required>${list.map(k=>`<option value="${k}">${k} · ${COURSES[k].short}</option>`).join('')}</select></label>
  <label>Date<input type="date" name="date" required min="${r.config.first}" max="${r.config.last}" value="${date}"></label></div>
  <div class="time-tabs" role="group" aria-label="Choose a time">
@@ -2478,6 +2608,7 @@ function extraForm(){
 }
 const validClock=v=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
 function saveExtra(data){
+ if(!cloudReady())return;
  const r=roll(),date=data.get('date'),code=data.get('code'),from=data.get('from'),to=data.get('to');
  const fail=msg=>$('#extraError').textContent=msg;
  if(!validClock(from)||!validClock(to)||mins(to)<=mins(from))return fail('Enter a start and a later end time.');
@@ -2532,14 +2663,15 @@ function advice(t,goal){
  return spare?'Can miss '+spare+' and stay at '+goal+'% or above':'Attend the next class to stay on target';
 }
 function rollOptions(){
+ if(!cloudReady())return;
  const c=roll().config;
  modal('Attendance settings',`<form id="rollForm" class="roll-form">
- <p class="secondary">These choices apply to your counter. You can still view both batches on the timetable.</p>
+ <p class="secondary">${guideDemo?'Tour only. Try a batch and target.':'These choices apply to your counter. You can still view both batches on the timetable.'}</p>
  <fieldset><legend>My lab batch</legend><div class="choices">${['A1','A2'].map(b=>`<label><input type="radio" name="batch" value="${b}" ${b===c.batch?'checked':''}><span>${b}</span></label>`).join('')}</div></fieldset>
  <label>My elective<select name="elective"><option value="">Choose later</option>${Object.keys(plan.electives).map(k=>`<option value="${k}" ${k===c.elective?'selected':''}>${COURSES[k].title}</option>`).join('')}</select></label>
  <label class="check-line"><input name="honors" type="checkbox" ${c.honors?'checked':''}> Include Industrial Automation honours</label>
  <label>Personal target (%)<input type="number" min="1" max="100" step="1" required name="goal" value="${c.goal}"></label>
- <details class="edit-dates"><summary>Academic dates ${icon('down')}</summary>
+ <details class="edit-dates" ${guideDemo?'hidden':''}><summary>Academic dates ${icon('down')}</summary>
  <p class="secondary">Check dates against department notices. The mid-semester window pauses regular marking by default.</p>
  <div class="date-fields">${Object.entries({first:'First class',last:'Last class',mid1:'Mid-sem starts',mid2:'Mid-sem ends',practical:'Practicals start',final1:'End-sem starts',final2:'End-sem ends'}).map(([k,n])=>`<label>${n}<input type="date" required min="2026-12-01" max="2027-12-31" name="${k}" value="${c[k]}"></label>`).join('')}</div></details>
  <p id="rollError" role="alert"></p><button class="btn primary-btn" type="submit">Save settings</button></form>`,'small roll-panel');
@@ -2548,6 +2680,7 @@ function validTerm(c){
  return Object.keys(defaultTerm).every(k=>typeof c[k]==='string'&&/^202[67]-\d\d-\d\d$/.test(c[k])&&Number.isFinite(epoch(c[k]))&&iso(epoch(c[k]))===c[k]&&c[k]>='2026-12-01'&&c[k]<='2027-12-31')&&c.first<=c.mid1&&c.mid1<=c.mid2&&c.mid2<=c.last&&c.first<=c.practical&&c.practical<=c.last&&c.last<=c.final1&&c.final1<=c.final2&&['','A1','A2'].includes(c.batch)&&['',...Object.keys(plan.electives)].includes(c.elective)&&typeof c.honors==='boolean'&&Number.isInteger(c.goal)&&c.goal>0&&c.goal<=100;
 }
 function saveConfig(form){
+ if(!cloudReady())return;
  const c={batch:form.get('batch')||'',elective:form.get('elective'),goal:Number(form.get('goal')),honors:form.has('honors')};
  for(const k of Object.keys(defaultTerm))c[k]=form.get(k);
  if(!validTerm(c)){$('#rollError').textContent='Check the target and the order of semester and exam dates.';return}
@@ -2558,9 +2691,12 @@ function milestones(c){
  return `<article class="att-card milestones"><header><h3>Academic calendar</h3><button class="att-link" data-roll="settings">Edit dates</button></header>${events.map(([k,title,end])=>`<div class="event-line"><span>${title}</span><b>${end?nice(k)+' – '+nice(end):nice(k)}</b></div>`).join('')}
  <small>Spring 2027 · Editable dates based on <a href="https://www.svnit.ac.in/Data/Notice/2026/May/Academic_Calender_2026-27.pdf" target="_blank" rel="noopener">SVNIT’s published calendar</a>. Check for revisions.</small></article>`;
 }
+const attendanceTour='<button class="btn tour-launch" id="attendanceTour" type="button" data-guide="attendance" aria-label="Start attendance tour" title="Try attendance with sample data"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.5-3.5z" stroke-linejoin="round" fill="currentColor"/></svg><span>Quick tour</span></button>';
 function attendance(){
- if(connected&&!cloudReady()&&!rehearsal){
-  $('#attendance').innerHTML='<div class="mast"><div class="heading"><h1>Attendance</h1><p>Semester 4 · Division A</p></div></div><article class="att-card signin-card"><h3>Keep your attendance private</h3><p>Sign in with your SVNIT Google account to track classes across devices. You can explore practice mode without signing in.</p><p id="cloudStatus" role="status"></p><div class="att-tools"><button class="btn" data-act="account">Student sign-in</button><button class="btn" data-roll="practice">Try practice mode</button></div></article>';cloudBadge();return;
+ if(!cloudReady()){
+   $('#attendance').hidden=true;
+   $('#attendance').innerHTML='';
+   return;
  }
  const r=roll(),c=r.config,now=rollToday(),k=chosenDate=bounds(chosenDate),d=weekday(k),mon=shift(k,-d),{by}=attendanceTotals(r);
  const problem=academicNote(k,c),paused=(problem&&!r.overrides[k])||r.overrides[k]==='off';
@@ -2569,20 +2705,19 @@ function attendance(){
 
  const first=now<c.first,after=now>c.last;
  const canBulk=rows.some(s=>!s.needs&&rollOpen(k,s)&&!r.marks[markKey(k,s)]);
- const caption=rehearsal?'Practice mode · Changes stay out of your record':first?'Classes start '+nice(c.first,true):after?'Teaching ended '+nice(c.last,true):'Semester 4 · Division A';
+ const caption=guideDemo?'Tour · Sample data only':rehearsal?'Practice mode · Changes stay out of your record':first?'Classes start '+nice(c.first,true):after?'Teaching ended '+nice(c.last,true):'Semester 4 · Division A';
  const weekStrip=days.map((day,i)=>{
-  const date=shift(mon,i),locked=bounds(date)!==date;
+  const date=shift(mon,i),locked=bounds(date)!==date||!!(guideDemo&&i>4);
   const logged=Object.values(by).some(v=>v.items.some(row=>row.k===date));
   return `<button data-roll="pick" data-date="${date}" ${locked?'disabled':''} aria-pressed="${k===date}" class="${logged?'has-log':''}" aria-label="${day} ${nice(date)}"><span>${day.slice(0,3)}</span><b>${+date.slice(-2)}</b></button>`;
  }).join('');
- $('#attendance').innerHTML=`<div class="mast"><div class="heading"><h1>Attendance</h1><p>${caption}</p></div></div>
+ $('#attendance').innerHTML=`<div class="mast"><div class="heading"><h1>Attendance</h1><p>${caption}</p></div>${guideDemo?'':attendanceTour}</div>
  <div class="att-tools">
  <button class="btn" data-roll="settings" aria-label="Attendance settings, batch, elective and target" title="Attendance settings">${icon('sliders')}${c.batch||'Lab batch'} · ${c.elective?COURSES[c.elective].abbr:'Elective'} · ${c.goal}%</button>
  <button class="btn extra-btn" data-roll="extra">＋ Extra lecture</button>
- <button class="btn" data-roll="practice">${rehearsal?'Exit practice':'Try practice mode'}</button>
- ${!rehearsal?'<button class="btn" data-roll="backup">Backup</button>':''}</div>
+ ${guideDemo?'<button class="btn" data-guide="skip">Exit tour</button>':'<button class="btn" data-roll="practice">'+(rehearsal?'Exit practice':'Try practice mode')+'</button>'}
+ </div>
  ${!rehearsal?'<button id="cloudStatus" role="status" data-act="account"></button>':''}
- ${!connected&&failedSave?'<p class="notice">Storage unavailable. Export your records before leaving.</p>':''}
  <div class="att-grid">
  <article class="att-card register">
  <header><div><h3>${days[d]}, ${nice(k,true)}</h3><small>${plan.sample?'Sample timetable · ':''}IST</small></div>
@@ -2590,7 +2725,7 @@ function attendance(){
  <label class="icon date-jump" title="Jump to a date">${icon('calendar')}<input id="jumpDate" aria-label="Choose attendance date" type="date" value="${k}" min="${c.first}" max="${c.last}"></label></div></header>
  <div class="week-picker">${weekStrip}</div>
  ${pendingDays(r,k)}
- ${rehearsal?'<p class="notice">Practice only. Try marking a class, then exit to discard these changes.</p>':future?'<p class="att-info">Preview only. Marking opens as each class starts in India.</p>':''}
+ ${guideDemo?'<p class="notice">Sample classes only. Your records stay unchanged.</p>':rehearsal?'<p class="notice">Practice only. Try marking a class, then exit to discard these changes.</p>':future?'<p class="att-info">Preview only. Marking opens as each class starts in India.</p>':''}
  ${!c.batch||!c.elective?`<button class="att-info choose-att" data-roll="settings">${icon('users')} Choose your ${!c.batch&&!c.elective?'lab batch and elective':!c.batch?'lab batch':'elective'} ${icon('right')}</button>`:''}
  ${k>=c.practical&&k<=c.last?'<p class="att-info">Practical exam period. Confirm which sessions were held.</p>':''}
  ${!rows.length?`<div class="empty">${icon('coffee')}<h3>${r.overrides[k]==='off'?'Day off':problem||'No sessions'}</h3>${d<5?'<button class="btn" data-roll="resume">Show regular classes</button>':''}</div>`:
@@ -2613,27 +2748,14 @@ function attendance(){
     </button>`;
  }).join('')}</div>
  <small>Select a subject to see its history. Each marked class or lab counts once for that subject. Cancelled and unmarked classes are excluded.</small></article>
- ${milestones(c)}</div></div><p class="att-foot">${connected?'Attendance syncs to your account when signed in.':'Records stay in this browser until sign-in is configured.'} Use Backup to keep a copy. Your target is a personal goal.</p>`;
+ ${milestones(c)}</div></div><p class="att-foot">${rehearsal?'Practice changes are temporary.':'Attendance syncs to your SVNIT account.'} Your target is a personal goal.</p>`;
  cloudBadge();
 }
 function historyPanel(code){
+ if(!cloudReady())return;
  const v=attendanceTotals(roll()).by[code];if(!v)return;
  modal(COURSES[code].short,`<p class="secondary">${v.p} present · ${v.a} absent · ${v.x} cancelled</p>
  ${v.items.sort((a,b)=>b.key.localeCompare(a.key)).map(s=>`<button class="result" data-roll="pick" data-date="${s.k}"><span>${nice(s.k)} · ${s.type}<small>${range(classTime(s))}</small></span><span style="margin-left:auto">${attStyles[s.status]}</span>${icon('right')}</button>`).join('')||'<p>No attendance marked yet.</p>'}`);
-}
-function openBackup(){
- modal('Attendance backup',`<p class="secondary">Save your attendance and settings as a file, or copy the text below. Keep this backup private.</p>
- <a class="btn primary-btn" id="saveLog" download="SVNIT-Attendance.json">Download backup</a>
- <details class="codeCopy"><summary>Copy backup text ${icon('down')}</summary><textarea id="copyLog" rows="4" readonly aria-label="Backup text"></textarea></details>
- <div class="codeCopy"><p>Restore from a file or paste backup text. Existing marks take priority. Settings are restored if you have no marks.</p>
- <input id="loadLog" aria-label="Choose backup file" type="file" accept=".json,application/json">
- <textarea id="pasteLog" rows="3" aria-label="Paste backup text" placeholder="Paste backup text"></textarea><button class="btn" data-roll="import">Restore missing records</button><small id="importNote" role="status"></small></div>`);
- const json=JSON.stringify({schema:'SVNIT-EE-S4-27',...book});
- $('#copyLog').value=json;$('#copyLog').onclick=e=>e.target.select();
- const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
- $('#saveLog').href=url;panel.addEventListener('close',()=>URL.revokeObjectURL(url),{once:true});
- $('#loadLog').onchange=async e=>{const f=e.target.files[0];if(!f)return;
- try{if(f.size>500000)throw Error();const content=await f.text();if($('#pasteLog'))$('#pasteLog').value=content}catch{if($('#importNote'))$('#importNote').textContent='Cannot read this backup.'}};
 }
 function parseRoll(raw){
  if(raw.length>500000)throw Error();
@@ -2653,10 +2775,10 @@ function parseRoll(raw){
  return {marks,config,overrides,extras};
 }
 function rollAction(d){
+ if(!cloudReady())return;
  const r=roll(),k=chosenDate,c=r.config;
  const rows=dayRegister(r,k,scheduleFor(c));
  const blocked=(!r.overrides[k]&&academicNote(k,c))||r.overrides[k]==='off';
- if(connected&&!cloudReady()&&!rehearsal&&d.roll!=='practice')return;
  switch(d.roll){
  case 'extra':extraForm();return;
  case 'removeExtra':{
@@ -2669,20 +2791,6 @@ function rollAction(d){
   rehearsal=rehearsal?null:{config:{...book.config,batch:book.config.batch||'A1',elective:book.config.elective||'EE255'},marks:{},overrides:{},extras:{}};
   chosenDate=rehearsal?rehearsal.config.first:bounds(rollToday());break;
  case 'history':historyPanel(d.course);return;
- case 'backup':if(!rehearsal)openBackup();return;
- case 'import':
-  if(rehearsal)return;
-  try{
-   const incoming=parseRoll($('#pasteLog').value);
-   if(!Object.keys(book.marks).length&&!Object.keys(book.extras).length)book=incoming;
-   else{
-    const merged={...book,marks:{...incoming.marks,...book.marks},overrides:{...incoming.overrides,...book.overrides},extras:{...incoming.extras,...book.extras}};
-    book=validateBook(merged);
-   }
-   for(const key of Object.keys(book.marks)){const date=key.split('|')[0];if(!key.endsWith('|Extra')&&book.overrides[date]==='off')book.overrides[date]='on'}
-   persistRoll();panel.close();if(!failedSave&&!connected)notify('Attendance restored.');
-  }catch{$('#importNote').textContent='Select a valid Semester 4 attendance backup.';return}
-  break;
  case 'pick':chosenDate=bounds(d.date);if(panel.open)panel.close();break;
  case 'prev':case 'next':chosenDate=bounds(shift(k,d.roll==='next'?7:-7));break;
  case 'now':chosenDate=bounds(rollToday());break;
@@ -2715,7 +2823,13 @@ function expand(){
  window.scrollTo(0,0);
 }
 function render(){
+ if(motionJobs.length)stopArrival();
+ clearCard();
  if(expanded&&currentTab!=='#timetable'&&currentTab!=='')expand();
+ if(currentTab==='#attendance'&&!cloudReady()){
+   currentTab='#timetable';
+   requestAttendance('page');
+ }
  const active=currentTab==='#attendance'?'attendance':'timetable';
  for(const [id,link] of [['attendance','attendance'],['timetable','time']]){
   $('#'+id).hidden=active!==id;$('#'+link+'-link').setAttribute('aria-current',active===id?'page':'false');
@@ -2725,22 +2839,24 @@ function render(){
 
 const closeBtn=`<button data-act="close" class="icon plain close" aria-label="Close">${icon('x')}</button>`;
 function modal(title,body,style='small'){
+  clearCard();
   panel.className=style;
   panel.innerHTML=`<div class="modal-head"><h2 id="panelTitle">${title}</h2>${closeBtn}</div>`+body;
   if(!panel.open)panel.showModal();
   panel.scrollTop=0;
   document.body.classList.add('locked');
 }
-function settings(){
-  modal('Timetable settings',`<form id="preferences">
+function settings(guided=false){
+  modal(guided?'Select your elective':'Timetable settings',`<form id="preferences" class="${guided?'guided':''}">
+    ${guided?guideCount(2)+'<p class="guide-instructions"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Pick one or keep all.</p>':''}
     <fieldset><legend>Lab batch</legend><div class="choices">${['all',...Object.keys(plan.labs)].map(b=>`<label><input type="radio" name="batch" value="${b}" ${prefs.batch===b?'checked':''}><span>${b==='all'?'A1 + A2':b}</span></label>`).join('')}</div></fieldset>
-    <fieldset><legend>Department elective</legend>
+    <fieldset class="guide-choice"><legend>Department elective</legend>
     <label class="option"><input type="radio" name="elective" value="all" ${prefs.elective==='all'?'checked':''}><span>All elective options<small>SEM · DSP · EAM</small></span></label>
     ${Object.keys(plan.electives).map(code=>`<label class="option"><input type="radio" name="elective" value="${code}" ${prefs.elective===code?'checked':''}><span>${COURSES[code].title}<small>${code} · ${plan.electives[code][0]}</small></span></label>`).join('')}</fieldset>
     ${plan.honors.length?`<fieldset><legend>Honors</legend><label class="option"><input type="checkbox" name="honors" ${prefs.honors?'checked':''}><span>${COURSES[plan.honors[0][3]].title}<small>${plan.honors[0][3]} · Optional</small></span></label></fieldset>`:''}
     <fieldset class="display-prefs"><legend>Weekly view</legend>
     ${[['compact','Use subject abbreviations'],['rooms','Show lecture rooms'],['slots','Show slot codes']].map(([key,title])=>`<label><input type="checkbox" name="${key}" ${prefs[key]?'checked':''}> ${title}</label>`).join('')}</fieldset>
-    <button class="btn primary-btn" type="submit">Save timetable</button></form>`);
+    ${guided?guideActions(2):'<button class="btn primary-btn" type="submit">Save timetable</button>'}</form>`);
 }
 function source(){
   modal('Schedule details',`<div class="prose">
@@ -2869,7 +2985,19 @@ function printGrid(){
 window.addEventListener('beforeprint',printGrid);
 window.addEventListener('afterprint',()=>$('#paper')?.remove());
 panel.addEventListener('close',()=>{
+  if(panel.open)return;
   document.body.classList.remove('locked');
+  if(guidePanel==='demo'&&guideDemo){
+    guidePanel='';attendance();
+    showGuide(guideIndex===9?9:guideIndex+1);return;
+  }
+  if(guidePanel==='saved'){showGuide(3);return}
+  if(guidePanel==='course'){showGuide(4);return}
+  if(guidePanel==='elective'){endGuide(true);return}
+  if(attendanceIntent&&!loadingAccount&&!cloudReady()){
+    returnPublic();render();
+  }
+  if(panel.className==='welcome-panel'&&!visitStarted&&!authClient?.currentUser&&!loadingAccount)enterTimetable();
   if(currentTab==='#attendance')attendance();
 });
 panel.addEventListener('click',e=>{
@@ -2883,6 +3011,7 @@ panel.addEventListener('submit',e=>{
   if(e.target.id==='rollForm'){saveConfig(data);return}
   prefs={batch:data.get('batch'),elective:data.get('elective'),honors:data.has('honors'),compact:data.has('compact'),slots:data.has('slots'),rooms:data.has('rooms')};
   week=buildWeek(prefs);spot="";layer="All";save("division-A",prefs);
+  if(guidePanel==='elective')guidePanel='saved';
   panel.close();render();
 });
 document.addEventListener('click',event=>{
@@ -2926,7 +3055,7 @@ case 'week':case 'day': view=d.act;timetable();window.scrollTo(0,0);return;
     case 'print':panel.close();window.print();return;
     default:return;
   }
-  timetable();
+  timetable();if(d.act==='week')flyCards();
 });
 document.addEventListener('keydown',e=>{
   if(panel.open)return;
@@ -2937,18 +3066,30 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-window.addEventListener('popstate',()=>{currentTab=location.hash;render();window.scrollTo(0,0)});
-window.addEventListener('hashchange',()=>{currentTab=location.hash;render();window.scrollTo(0,0)});
+function followHistory(){
+ if(guideDemo){if(panel.open)panel.close();endGuide()}
+ const tab=location.hash==='#study'?'#attendance':location.hash;
+ if(attendanceIntent&&tab!=='#attendance'){
+   attendanceIntent='';
+   if(panel.open&&panel.className==='welcome-panel')panel.close();
+ }
+ currentTab=tab;render();window.scrollTo(0,0);
+}
+window.addEventListener('popstate',followHistory);
+window.addEventListener('hashchange',followHistory);
 $$('.primary a,.brand').forEach(link=>link.addEventListener('click',e=>{
   e.preventDefault();
-  currentTab=link.getAttribute('href');if(currentTab==='#timetable')view='week';
+  currentTab=link.getAttribute('href');
+  if(currentTab==='#timetable'){attendanceIntent='';view='week'}
   if(location.protocol==='http:'||location.protocol==='https:'||location.protocol==='file:'){
     try{if(location.hash!==currentTab)history.pushState(null,'',currentTab)}catch{}
   }
   render();window.scrollTo(0,0);
+  if(currentTab==='#timetable'&&!attendanceIntent)enterTimetable();
 }));
 
 function refresh(){
+  if(motionJobs.length)return;
   const now=ist();
   if(Math.floor(now.getTime()/60000)===Math.floor(today.getTime()/60000))return;
   if(inWeek()&&dateOnly(now)!==dateOnly(today)){
@@ -2957,7 +3098,7 @@ function refresh(){
   }
   if(!rehearsal&&chosenDate===iso(dateOnly(today))&&dateOnly(now)!==dateOnly(today))chosenDate=bounds(iso(dateOnly(now)));
   today=now;
-  if(currentTab==='#attendance'&&!panel.open&&document.activeElement?.id!=='jumpDate')attendance();
+  if(currentTab==='#attendance'&&!guideDemo&&!panel.open&&document.activeElement?.id!=='jumpDate')attendance();
   const scroll=$('#schedule').scrollLeft;
   const active=document.activeElement;
   const focusKey=active?.dataset?.class;
@@ -2966,7 +3107,7 @@ function refresh(){
     const nextLive=week.flat().find(s=>s&&(view==='week'||s.day===picked)&&isLive(s));
     const live=$('.session.live');
     if((nextLive?nextLive.day+'-'+nextLive.index+'-0':undefined)!==live?.dataset.class||(!$('.week th.current')&&view==='week'&&inWeek()&&dayOf(today)<5)||refresh.last!==dateOnly(today)){
-      timetable();$('#schedule').scrollLeft=scroll;
+      timetable();moveGuide();$('#schedule').scrollLeft=scroll;
     }
     if(focusKey&&!panel.open)$('#schedule [data-class="'+focusKey+'"]')?.focus({preventScroll:true});
   }
@@ -2974,9 +3115,293 @@ function refresh(){
 }
 setInterval(refresh,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-render();
 
 // Draw the schematic separately from the timetable so its strokes never cover text.
+// Bring the real cells into place. The table reserves their final space throughout.
+let motionJobs=[], landingTimer=0;
+function stopArrival(){
+ const trigger=$('#quickTour');
+ trigger.title='Replay the timetable tour';trigger.setAttribute('aria-label','Quick tour');
+ $('span',trigger).textContent='Quick tour';
+ $$('#schedule .soaring').forEach(card=>card.classList.remove('soaring'));
+ clearTimeout(landingTimer);
+ for(const a of motionJobs)a.cancel();
+ motionJobs=[];
+ $('#phase4').classList.remove('in-flight');
+}
+// Trace each flight from its own entry point on the edge of the sheet.
+// Inner cards lead. Their neighbours share the turn, with a small phase lag.
+function planFlight(box,area,n,turn){
+ const {sin,cos,PI,atan2,hypot,min,max,abs}=Math;
+ const smooth=t=>t*t*(3-2*t), unit=t=>min(1,max(0,t));
+ const w=area.width,h=area.height;
+ const x=2*(box.left+box.width/2-area.left)/w-1;
+ const y=2*(box.top+box.height/2-area.top)/h-1;
+ const radius=hypot(x,y),rank=unit(radius/1.18);
+ const bearing=radius<.06?n*2.39996:atan2(y,x);
+ const seed=sin(2.39996*n+.8), phase=1.4*x+1.9*y+.32*seed;
+ const angle=bearing+turn*(.57+.16*sin(phase)+.11*seed);
+ const vx=cos(angle),vy=sin(angle),edge=1/max(abs(vx),abs(vy));
+ const dx=(vx*edge-x)*w/2+vx*box.width*.38;
+ const dy=(vy*edge-y)*h/2+vy*box.height*.38;
+ const distance=max(1,hypot(dx,dy));
+ const delay=Math.round(80+rank*1010+105*sin(phase)+65*seed);
+ const duration=Math.round(4910+185*cos(phase)+112*seed);
+ const bend=turn*min(distance*.29,min(w,h)*.20);
+ const drift=min(18,box.height*.22);
+ const frames=[];
+ function path(t){
+   // Begin in motion and lose speed continuously through the last turn.
+   const left=1-t,advance=left*left*(1+1.04*t);
+   const sweep=sin(PI*t)*left,glide=sin(PI*t)**2;
+   const curve=bend*(1.58*sweep+.28*glide*sin(2*PI*t+phase));
+   const lift=drift*glide*(sin(3*PI*t+phase)+.33*sin(7*PI*t+phase));
+   return [dx*advance-dy/distance*curve,dy*advance+dx/distance*curve+lift];
+ }
+ const fmt=v=>abs(v)<.0005?'0.000':v.toFixed(3);
+ for(let i=0;i<=120;i++){
+   const t=i/120,[px,py]=path(t),a=path(t-.042),b=path(t+.042);
+   const ax=px-a[0],ay=py-a[1],bx=b[0]-px,by=b[1]-py;
+   const bank=atan2(ax*by-ay*bx,max(1,ax*bx+ay*by));
+   const glide=sin(PI*t)**2,level=smooth(unit((1-t)/.38));
+   const beat=sin(7*PI*t+phase);
+   const roll=level*(9*Math.tanh(bank*2.8)+4*sin(2*PI*t+phase)-3*vx);
+   const pitch=level*(vy*9+glide*(5*beat-4*cos(3*PI*t+phase)));
+   const yaw=level*(vx*13+5*sin(2*PI*t+phase));
+   const size=.46+.54*smooth(t)+.013*glide*beat;
+   frames.push({offset:t,opacity:smooth(unit(t*5)),
+     transform:'perspective(1050px) translate3d('+fmt(px)+'px,'+fmt(py)+'px,0) rotateZ('+fmt(roll)+'deg) rotateX('+fmt(pitch)+'deg) rotateY('+fmt(yaw)+'deg) scale('+fmt(size)+')'});
+ }
+ return {frames,delay:max(0,delay),duration};
+}
+let flockTurn=1;
+function flyCards(){
+ stopArrival();
+ const sheet=$('#schedule');
+ if(!moving||prefersStill.matches||currentTab==='#attendance'||view!=='week'||!sheet.animate)return 0;
+ const cards=$$('#schedule .session,#schedule .free');
+ if(!cards.length)return 0;
+ clearCard();
+ const root=$('#phase4'),trigger=$('#quickTour');
+ root.classList.add('in-flight');
+ const area=sheet.getBoundingClientRect();
+ if(!area.width||!area.height){stopArrival();return 0}
+ trigger.setAttribute('aria-label','Skip flight');trigger.title='Skip flight';
+ $('span',trigger).textContent='Skip flight';
+ const boxes=cards.map(card=>card.getBoundingClientRect());
+ let end=0;
+ cards.forEach((card,n)=>{
+   const {frames,delay,duration}=planFlight(boxes[n],area,n,flockTurn);
+   card.classList.add('soaring');
+   const job=card.animate(frames,{duration,delay,fill:'backwards',easing:'linear'});
+   job.onfinish=()=>card.classList.remove('soaring');
+   motionJobs.push(job);
+   end=Math.max(end,duration+delay);
+ });
+ flockTurn*=-1;
+ landingTimer=setTimeout(stopArrival,end+50);
+ return end;
+}
+function skipFlight(){
+ const touring=!!guideTimer;
+ stopArrival();
+ if(touring){
+   endGuide();
+   if(!panel.open&&currentTab!=='#attendance'&&view==='week'){
+    save('guided-tour-v1',true);
+    showGuide(0);
+   }
+ }
+}
+const guideSteps=[
+ ['.batches','Pick your lab batch.'],
+ ['.controls .setting','Open settings for electives.'],
+ [null,'Choose your elective.'],
+ ['#schedule .session.Lecture','Tap a subject for its syllabus.'],
+ ['#attendance-link','Try Attendance with sample data.'],
+ ['#attendance .att-tools [data-roll="settings"]','Set your batch, elective and target.'],
+ ['#attendance .week-picker','Pick a class day.'],
+ ['#attendance .mark-set','Mark a class present, absent or cancelled.'],
+ ['#attendance .extra-btn','Add a lecture in a free slot.'],
+ ['#attendance .subject-line','Tap a subject for its history.']
+];
+const guideTip=$('#guide-tip'),guideRing=$('#guide-ring');
+let guideIndex=-1,guideTimer=0,guidePanel='',visitStarted=false,guideFrame=0;
+function guideCount(i){
+ const step=i%5;
+ return '<div class="guide-count"><span>'+(i<5?'Timetable':'Attendance')+' · '+(step+1)+'/5</span>'+guideSteps.slice(0,5).map((_,k)=>'<i class="'+(k<=step?'filled':'')+'"></i>').join('')+'</div>';
+}
+function guideActions(i){
+ const submit=i===2,back=i>0&&!(i===5&&guideDemo?.tab==='#attendance');
+ const label=i===9?'Finish':i===4&&!cloudReady()?'Sign in':i===1||i===4?'Open':'Next';
+ return '<div class="guide-actions"><button type="button" data-guide="skip">Skip tour</button>'+
+ (back?'<button type="button" data-guide="back">Back</button>':'')+
+ (submit?'<button type="submit" class="guide-go">Save &amp; next</button>':'<button type="button" class="guide-go" data-guide="next">'+label+'</button>')+'</div>';
+}
+// Never demonstrate with the real register. Keep even an existing practice session intact.
+function beginDemo(){
+ if(!cloudReady())return;
+ guideDemo={tab:currentTab,practice:rehearsal,date:chosenDate,y:window.scrollY||0};
+ const sample=blankBook(),c=sample.config;
+ c.batch=prefs.batch==='A2'?'A2':'A1';
+ c.elective=plan.electives[prefs.elective]?prefs.elective:'EE255';
+ const grid=scheduleFor(c);
+ for(let i=0;i<5;i++){
+   const day=shift(c.first,i);
+   for(const s of dayRegister(sample,day,grid)){
+     if(!s.needs)sample.marks[markKey(day,s)]='P';
+   }
+ }
+ rehearsal=sample;
+ chosenDate=shift(c.first,7);
+ currentTab='#attendance';
+ render();
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function leaveDemo(){
+ if(!guideDemo)return;
+ const prev=guideDemo;
+ guideDemo=null;
+ if(prev.tab!=='#attendance')$('#attendance').replaceChildren();
+ currentTab=prev.tab;rehearsal=prev.practice;chosenDate=prev.date;
+ render();
+ window.scrollTo({top:prev.y,behavior:'instant'});
+}
+function endGuide(restore=false){
+ clearTimeout(guideTimer);guideTimer=0;
+ guideIndex=-1;guidePanel='';
+ guideRing.hidden=guideTip.hidden=true;
+ leaveDemo();
+ if(restore)$(currentTab==='#attendance'?'#attendanceTour':'#quickTour')?.focus({preventScroll:true});
+}
+function placeGuide(){
+ guideFrame=0;
+ if(guideIndex<0||guidePanel||guideTip.hidden)return;
+ const target=$(guideSteps[guideIndex][0]);
+ if(!target||!target.getClientRects().length){endGuide();return}
+ const r=target.getBoundingClientRect();
+ const W=document.documentElement.clientWidth,H=window.innerHeight;
+ if(r.bottom<0||r.top>H){endGuide();return}
+ const height=guideTip.offsetHeight,width=guideTip.offsetWidth;
+ const mid=(r.left+r.right)/2;
+ const x=Math.max(12,Math.min(W-width-12,mid-width/2));
+ const above=r.bottom+height+48>H&&r.top>H-r.bottom;
+ const y=above?r.top-height-35:r.bottom+35;
+ Object.assign(guideRing.style,{left:r.left-5+'px',top:r.top-5+'px',width:r.width+10+'px',height:r.height+10+'px'});
+ guideTip.classList.toggle('above',above);
+ guideTip.style.setProperty('--tip-x',Math.max(24,Math.min(width-24,mid-x))+'px');
+ guideTip.style.left=x+'px';
+ guideTip.style.top=Math.max(8,Math.min(H-height-8,y))+'px';
+}
+function moveGuide(){
+ if(guideIndex>=0&&!guideFrame)guideFrame=requestAnimationFrame(placeGuide);
+}
+function showGuide(i){
+ clearTimeout(guideTimer);guideTimer=0;
+ if(i<0||i>=guideSteps.length||panel.open){endGuide(true);return}
+ if(i<5&&guideDemo){
+   if(guideDemo.tab==='#attendance'){endGuide(true);return}
+   leaveDemo();
+ }
+ if(i>=5&&!requestAttendance('tour'))return;
+ if(i>=5&&!guideDemo)beginDemo();
+ guideIndex=i;
+ guidePanel='';
+ if(i===2){
+   guideRing.hidden=guideTip.hidden=true;
+   guidePanel='elective';settings(true);return;
+ }
+ const [selector,title]=guideSteps[i],target=$(selector);
+ if(!target){if(i===7)showGuide(8);else endGuide(true);return}
+ guideTip.innerHTML='<svg class="pointer" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M15 28V4M5 14 15 4l10 10"/></svg>'+
+  guideCount(i)+'<h3 id="guide-title">'+(i===4&&!cloudReady()?'Sign in to tour Attendance.':title)+'</h3>'+guideActions(i);
+ guideRing.hidden=guideTip.hidden=false;
+ const rect=target.getBoundingClientRect();
+ if(rect.top<12||rect.bottom>innerHeight-12||Math.max(rect.top,innerHeight-rect.bottom)<guideTip.offsetHeight+48)
+   target.scrollIntoView({block:'start',behavior:'instant'});
+ placeGuide();
+ if(!guideTip.hidden)guideTip.focus({preventScroll:true});
+}
+function enterTimetable(replay=false){
+ if(currentTab==='#attendance'||panel.open)return;
+ const first=!visitStarted;
+ visitStarted=true;
+ endGuide();
+ if(replay){
+   view='week';layer='All';spot='';timetable();
+   window.scrollTo({top:0,behavior:'instant'});
+ }
+ const duration=flyCards();
+ if(replay||(first&&!stored('guided-tour-v1',false))){
+  guideTimer=setTimeout(()=>{
+   guideTimer=0;
+   if(panel.open||currentTab==='#attendance'||view!=='week'||expanded)return;
+   save('guided-tour-v1',true);showGuide(0);
+  },duration+100);
+ }
+}
+function handleGuide(event){
+ const t=event.target,control=t.closest('[data-guide]');
+ if(control){
+  const action=control.dataset.guide;
+  if(!action)return;
+  if(action==='replay'){if(motionJobs.length)skipFlight();else enterTimetable(true);return}
+  if(action==='attendance'){if(!guideDemo&&!panel.open)showGuide(5);return}
+  if(guideIndex<0)return;
+  const i=guideIndex;
+  if(guidePanel==='elective'){guidePanel='';panel.close()}
+  if(action==='skip'||(action==='next'&&i===9)){endGuide(true);return}
+  showGuide(i+(action==='back'?-1:1));return;
+ }
+ if(motionJobs.length)stopArrival();
+ if(guideTimer){endGuide();return}
+ if(guideIndex<0||guidePanel||guideTip.contains(t))return;
+ if(guideDemo){
+   const button=t.closest('[data-roll]');
+   if(button&&t.closest(guideSteps[guideIndex][0])){
+     event.preventDefault();event.stopImmediatePropagation();
+     const d=button.dataset;
+     if(d.roll==='pick'||d.roll==='mark'){
+       rollAction(d);
+       showGuide(guideIndex+1);
+     }else{
+       guidePanel='demo';guideTip.hidden=guideRing.hidden=true;
+       rollAction(d);
+     }
+     return;
+   }
+   if(t.closest('.primary a,.brand')){endGuide();return}
+   // Outside clicks must never be replayed against the restored register.
+   event.preventDefault();event.stopImmediatePropagation();
+   if(!t.closest(guideSteps[guideIndex][0]))endGuide(true);
+   return;
+ }
+ if(guideIndex===0&&t.closest('[data-batch]')){showGuide(1);return}
+ if(guideIndex===1&&t.closest('.controls .setting')){
+   event.preventDefault();event.stopImmediatePropagation();showGuide(2);return;
+ }
+ if(guideIndex===3&&t.closest('#schedule .session')){
+   guideTip.hidden=guideRing.hidden=true;guidePanel='course';return;
+ }
+ if(guideIndex===4&&t.closest('#attendance-link')){
+   event.preventDefault();event.stopImmediatePropagation();showGuide(5);return;
+ }
+ endGuide();
+}
+window.addEventListener('resize',moveGuide);
+window.addEventListener('scroll',moveGuide,{passive:true});
+window.addEventListener('hashchange',()=>endGuide());
+document.addEventListener('click',handleGuide,true);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&motionJobs.length&&!panel.open){e.preventDefault();e.stopImmediatePropagation();skipFlight();return}
+ if(guideIndex<0||panel.open)return;
+ if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();endGuide(true)}
+ else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   e.preventDefault();showGuide(guideIndex+(e.key==='ArrowRight'?1:-1));
+ }else if(guideDemo&&(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))){e.preventDefault();e.stopImmediatePropagation()}
+ else if(!guideDemo&&e.key!=='Tab'&&!guideTip.contains(e.target))endGuide();
+},true);
+
 const prefersStill=matchMedia('(prefers-reduced-motion: reduce)');
 let moving=!prefersStill.matches&&stored('motion-v4',true);
 function circuitArt(){
@@ -3030,26 +3455,84 @@ function circuitArt(){
  $('#circuit').innerHTML=markup+rail+rail.replace('class="rail"','class="rail other"');
 }
 function setMotion(){
+ if(!moving){clearCard();stopArrival()}
  document.documentElement.dataset.flow=moving?'on':'off';
  $('#motion').setAttribute('aria-pressed',moving);
- $('#motion').innerHTML=icon('wave')+' Background motion '+(moving?'on':'off');
+ $('#motion').innerHTML=icon('wave')+' Motion '+(moving?'on':'off');
 }
 function toggleCurrent(){
  moving=!moving;save('motion-v4',moving);setMotion();
 }
-circuitArt();setMotion();initLogin();
+
 prefersStill.addEventListener?.('change',e=>{if(e.matches){moving=false;setMotion()}});
 const surface=$('#schedule');
-for(const event of ['pointerover','pointerout','focusin','focusout']){
- surface.addEventListener(event,e=>{
-   const b=e.target.closest('.session');
-   if(!b||b.contains(e.relatedTarget)||e.pointerType==='touch')return;
-   const active=event==='pointerover'||event==='focusin';
+const peek=$('#course-peek');
+let hoverCard=null,hoverBox=null,hoverRAF=0,peekTimer=0,mouseX=0,mouseY=0;
+function clearCard(){
+ if(hoverRAF)cancelAnimationFrame(hoverRAF);
+ hoverRAF=0;clearTimeout(peekTimer);
+ peek.hidden=true;
+ if(!hoverCard)return;
+ hoverCard.classList.remove('pointed','lean');
+ hoverCard=null;hoverBox=null;
+ $$('#schedule .related').forEach(b=>b.classList.remove('related'));
+ document.documentElement.classList.remove('energized');
+}
+function cardPreview(card){
+ if(hoverCard!==card||!card.isConnected||panel.open||guideIndex>=0||card.classList.contains('soaring'))return;
+ const rect=card.getBoundingClientRect();
+ peek.textContent=card.dataset.peek;
+ peek.hidden=false;
+ const w=peek.offsetWidth,h=peek.offsetHeight;
+ const x=Math.min(document.documentElement.clientWidth-w-9,Math.max(9,(rect.left+rect.right-w)/2));
+ const y=rect.bottom+h+14<innerHeight?rect.bottom+9:rect.top-h-9;
+ peek.style.left=x+'px';peek.style.top=Math.max(6,y)+'px';
+}
+function aimLight(){
+ hoverRAF=0;
+ if(!hoverCard||!hoverBox||!moving||prefersStill.matches)return;
+ const clamp=x=>Math.min(1,Math.max(0,x));
+ const x=clamp((mouseX-hoverBox.left)/hoverBox.width);
+ const y=clamp((mouseY-hoverBox.top)/hoverBox.height);
+ const css=hoverCard.style;
+ css.setProperty('--hot-x',(100*x).toFixed(1)+'%');
+ css.setProperty('--hot-y',(100*y).toFixed(1)+'%');
+ css.setProperty('--tilt-x',((.5-y)*5).toFixed(2)+'deg');
+ css.setProperty('--tilt-y',((x-.5)*Math.min(4,800/hoverBox.width)).toFixed(2)+'deg');
+ hoverCard.classList.add('lean');
+}
+function pointCard(e){
+ if(panel.open||e.pointerType==='touch'||!e.target.closest)return;
+ const card=e.target.closest('.session');
+ if(!card||card.classList.contains('soaring')||card.contains(e.relatedTarget)&&e.type!=='pointermove')return;
+ if(card!==hoverCard){
+   clearCard();hoverCard=card;
+   hoverBox=card.getBoundingClientRect();
+   card.classList.add('pointed');
    $$('#schedule .session').forEach(item=>{
-     if(item.dataset.subject===b.dataset.subject)item.classList.toggle('related',active);
+     if(item!==card&&item.dataset.subject===card.dataset.subject)item.classList.add('related');
    });
-   document.documentElement.classList.toggle('energized',active);
+   document.documentElement.classList.add('energized');
+   peekTimer=setTimeout(()=>cardPreview(card),490);
+ }
+ if(e.type!=='focusin'&&moving&&!prefersStill.matches){
+   mouseX=e.clientX;mouseY=e.clientY;
+   if(!hoverRAF)hoverRAF=requestAnimationFrame(aimLight);
+ }
+}
+for(const type of ['pointerover','pointermove','focusin'])surface.addEventListener(type,pointCard);
+for(const type of ['pointerout','focusout']){
+ surface.addEventListener(type,e=>{
+   const card=e.target.closest('.session');
+   if(card&&card===hoverCard&&!card.contains(e.relatedTarget))clearCard();
  });
-}</script>
+}
+surface.addEventListener('pointercancel',clearCard);
+surface.addEventListener('click',clearCard);
+window.addEventListener('blur',clearCard);
+window.addEventListener('scroll',clearCard,{passive:true});
+window.addEventListener('resize',clearCard);
+render();circuitArt();setMotion();initLogin();
+</script>
 </body>
 </html>
