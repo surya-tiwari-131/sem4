@@ -1091,6 +1091,29 @@ dialog::backdrop{background:#092d2b52;backdrop-filter:blur(5px)}
 @media(max-height:680px) and (min-width:661px){.top-in .primary{height:37px}.top-in .brand img{height:34px}.top-in .tools .login{height:33px}}
 @media(prefers-reduced-motion:reduce){.top-in .primary:before{transition:none}}
 }
+/* Optional sign-in at entry */
+#panel.welcome-panel{
+ width:min(428px,calc(100% - 30px));padding:0;border-radius:26px;
+ text-align:center;box-shadow:0 24px 85px -16px #071b2450;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--active) 78%,var(--paper)),var(--paper) 38%);
+}
+#panel.welcome-panel .modal-head{display:block;position:relative;padding:32px 20px 0;background:none}
+#panel.welcome-panel .close{position:absolute;top:13px;right:13px;width:38px;height:38px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+#panel.welcome-panel .close:hover{color:var(--ink);background:var(--soft)}
+#panel.welcome-panel h2{display:grid;justify-items:center;gap:11px;font-size:clamp(1.27rem,5.65vw,1.6rem);font-weight:700;line-height:1.18}
+.welcome-crest{display:block;object-fit:contain}
+.welcome-school{font:700 .72rem/1.25 "Segoe UI",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.welcome-inner{padding:0 clamp(18px,5vw,34px) 28px}
+.welcome-inner p{margin:13px auto 23px;color:var(--muted);font-size:.94rem;line-height:1.55;max-width:34ch}
+.welcome-inner button{display:flex;width:100%;height:47px;align-items:center;justify-content:center;gap:11px;border-radius:13px;font-size:.94rem;font-weight:600}
+.welcome-google{background:white;border:1px solid #c7ced6;color:#1f2937;box-shadow:0 2px 5px #18283809}
+.welcome-google:hover:not(:disabled){background:#f7faff;border-color:#a5aebb}
+.welcome-google:disabled{cursor:default;opacity:.66}
+.welcome-guest{margin-top:10px;background:var(--active);color:var(--accent)}
+.welcome-guest:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.welcome-inner small{display:block;margin:15px 0 0;font-size:.8rem;line-height:1.5;color:var(--muted)}
+.welcome-inner .welcome-help{font-size:.81rem;margin:10px auto;line-height:1.4}
+@media(max-height:480px){#panel.welcome-panel .modal-head{padding-top:16px}.welcome-crest{width:38px;height:37px}.welcome-school{display:none}.welcome-inner{padding-bottom:14px}.welcome-inner p{margin:10px auto}}
 </style>
 </head>
 <body>
@@ -1959,16 +1982,38 @@ function cloudBadge(){
 function cloudMessage(label,msg=''){
  cloudState=label;cloudError=msg;cloudBadge();
 }
+// Only the first authentication result can open the automatic welcome.
+let awaitingFirstSession=true;
+function welcomePanel(message=''){
+ const ready=!!authClient;
+ const hint=message||(!ready?(cloudError||(cloudState==='Connecting'?'Connecting to Google…':'Open the published website to sign in with Google.')):'');
+ const logo=esc($('.brand img').getAttribute('src')||'');
+ modal(`<img class="welcome-crest" alt="" width="58" height="56" src="${logo}"><span class="welcome-school">SVNIT Surat</span><span>Welcome to Semester 4</span>`,
+ `<div class="welcome-inner">
+ <p>Sign in with your SVNIT Google account to save attendance and extra lectures across devices.</p>
+ <button class="welcome-google" type="button" data-act="google" ${ready?'autofocus':'disabled'}>
+ <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19"><path fill="#4285F4" d="M22.6 12.24c0-.78-.07-1.53-.2-2.24H12v4.24h5.94a5.07 5.07 0 0 1-2.2 3.34v2.76h3.56c2.08-1.92 3.3-4.74 3.3-8.1Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.99.66-2.25 1.05-3.72 1.05-2.86 0-5.29-1.93-6.16-4.53H2.17v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.1A6.61 6.61 0 0 1 5.5 12c0-.73.12-1.44.34-2.1V7.06H2.17a11 11 0 0 0 0 9.88Z"/><path fill="#EA4335" d="M12 5.37c1.62 0 3.07.56 4.21 1.65l3.15-3.15A10.57 10.57 0 0 0 12 1a11 11 0 0 0-9.83 6.06L5.84 9.9C6.71 7.3 9.14 5.37 12 5.37Z"/></svg>
+ Sign in with Google</button>
+ ${hint?'<p class="welcome-help" role="status">'+esc(hint)+'</p>':''}
+ <button type="button" class="welcome-guest" data-act="close">Continue as guest</button>
+ <small>Explore the timetable and syllabi without signing in.</small></div>`,'welcome-panel');
+}
+function firstSession(user){
+ if(!awaitingFirstSession)return switchUser(user);
+ awaitingFirstSession=false;
+ if(user)return switchUser(user);
+ cloudMessage('Signed out');
+ // A guest may already have opened a course while Firebase was loading.
+ if(!panel.open&&!rehearsal)welcomePanel();
+ else if(panel.open&&panel.className==='welcome-panel')welcomePanel();
+}
+
 function accountPanel(){
- if(!connected){
-  modal('Student sign-in','<div class="prose"><p>Google sign-in is awaiting Firebase setup by the site owner. This copy saves attendance in this browser only.</p><p>Use Attendance → Backup to move your records to a connected account later. Avoid entering personal data on shared devices.</p></div><button class="btn primary-btn" data-act="close">Continue locally</button>');
-  return;
- }
- const controls=account?'<b>'+esc(account.email)+'</b><p>Only attendance, extra lectures and attendance settings sync to your account. Sign out on shared devices.</p>':'<p>Use your college Google account ending in @svnit.ac.in or a department subdomain such as @eed.svnit.ac.in. The timetable is open to everyone.</p>';
- modal(account?'Student account':'Student sign-in','<div class="prose">'+controls+'<p>'+esc(cloudState)+' '+esc(cloudError)+'</p></div>'+
- (account?((dirty?'<button class="btn primary-btn" data-act="retrySave">Retry save</button>':'')+
- '<button class="option result" data-act="refreshLogin">Reload from account</button><button class="option result" data-act="logout">Sign out</button>'):
- '<button class="btn primary-btn" data-act="google" '+(!authClient?'disabled':'')+'>Sign in with Google</button>'));
+ if(!account){welcomePanel();return}
+ const controls='<b>'+esc(account.email)+'</b><p>Only attendance, extra lectures and attendance settings sync to your account. Sign out on shared devices.</p>';
+ modal('Student account','<div class="prose">'+controls+'<p>'+esc(cloudState)+' '+esc(cloudError)+'</p></div>'+
+ (dirty?'<button class="btn primary-btn" data-act="retrySave">Retry save</button>':'')+
+ '<button class="option result" data-act="refreshLogin">Reload from account</button><button class="option result" data-act="logout">Sign out</button>');
 }
 function validateBook(data){
  return parseRoll(JSON.stringify({schema:'SVNIT-EE-S4-27',config:data.config,marks:data.marks,overrides:data.overrides,extras:data.extras||{}}));
@@ -2048,7 +2093,7 @@ async function switchUser(user){
 }
 async function initLogin(){
  cloudBadge();if(!connected)return;
- if(location.protocol==='file:'){cloudMessage('Local preview','Use the published GitHub Pages link for Google sign-in. Practice mode is available here.');return}
+ if(location.protocol==='file:'){cloudMessage('Local preview','Use the published GitHub Pages link for Google sign-in. Practice mode is available here.');welcomePanel();return}
  try{
   const [app,auth,db]=await Promise.all([
    import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js'),
@@ -2058,8 +2103,8 @@ async function initLogin(){
   cloudAPI=db;authAPI=auth;cloudDB=db.getFirestore(client);
   const login=auth.getAuth(client);
   await auth.setPersistence(login,auth.browserSessionPersistence);
-  authClient=login;auth.onAuthStateChanged(login,switchUser);
- }catch{cloudMessage('Sign-in unavailable','Open the hosted site and check the Firebase configuration.')}
+  authClient=login;auth.onAuthStateChanged(login,firstSession);
+ }catch{cloudMessage('Sign-in unavailable','Open the hosted site and check the Firebase configuration.');if(!panel.open&&!rehearsal)welcomePanel()}
 }
 async function loginAction(act){
  if(act==='account'){accountPanel();return}
@@ -2077,7 +2122,7 @@ async function loginAction(act){
       'auth/invalid-api-key':'The project’s Firebase web configuration needs checking.'
     }[e.code]||'Try again or ask the site owner to check Firebase Authentication.';
     cloudMessage('Sign-in failed',hint);
-    if(!account&&panel.open&&panel.querySelector('[data-act="google"]'))accountPanel();}
+    if(!account&&panel.open&&panel.querySelector('[data-act="google"]'))welcomePanel(hint);}
   return;
  }
  if(sending){notify('Wait for the current save to finish.');return}
