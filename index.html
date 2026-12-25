@@ -702,7 +702,6 @@ main>section:not([hidden]),#schedule.daily .agenda,#topicBody>*{animation:enter 
 .roll-form select,.roll-form input:not([type=radio],[type=checkbox]){display:block;width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-weight:450;padding:10px;margin:6px 0 14px}
 .roll-form .check-line{margin-bottom:14px}
 .roll-form summary{justify-content:space-between;font-size:.94rem;font-weight:580;padding:12px 0}
-.date-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
 #rollError,#importNote{color:var(--muted);font-size:.85rem}
 #rollError:empty{display:none}
 #loadLog{max-width:100%;margin-bottom:14px;font-size:.88rem}
@@ -731,7 +730,6 @@ main>section:not([hidden]),#schedule.daily .agenda,#topicBody>*{animation:enter 
  .roll-caption .att-link{font-size:.79rem}
  .week-picker button span{font-size:.745rem}
  .primary{gap:11px}.primary a{font-size:.77rem}
- .date-fields{grid-template-columns:1fr}
 }
 @media(max-width:380px){
  .primary{gap:8px}.primary a{font-size:.72rem}
@@ -762,6 +760,10 @@ main>section:not([hidden]),#schedule.daily .agenda,#topicBody>*{animation:enter 
 .pending button{display:inline-flex;align-items:center;gap:4px;font-size:.845rem}
 .remove-extra{font-size:.77rem;margin-top:5px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .remove-extra:hover{color:var(--no)}
+.replace-class,.occupied{display:block;margin-top:6px;font-size:.8rem;font-weight:600;color:var(--accent)}
+.replace-class{padding:5px 10px;background:var(--active);border-radius:8px;text-align:left}
+.replace-class:hover{box-shadow:0 0 0 1px var(--accent)}
+.mark-set button:disabled{cursor:default}
 .week .session,.agenda .session{isolation:isolate;background-color:var(--fill);
  background-image:linear-gradient(115deg,color-mix(in srgb,var(--paper) 38%,transparent),transparent 65%),linear-gradient(155deg,transparent 57%,color-mix(in srgb,var(--color) 7%,transparent));
  border-radius:var(--corner);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color) 9%,transparent)}
@@ -2089,7 +2091,13 @@ function cloudMessage(label,msg=''){
  cloudState=label;cloudError=msg;cloudBadge();
 }
 // Only the first authentication result can open the automatic welcome.
-let awaitingFirstSession=true,attendanceIntent='',loadingAccount=false;
+let awaitingFirstSession=true,attendanceIntent='',loadingAccount=false,explicitLogin=false;
+function welcomeOrResume(){
+ awaitingFirstSession=false;
+ if(panel.open&&panel.className!=='welcome-panel')return;
+ if(attendanceIntent||panel.open||!stored('guest-entry-v2',false))welcomePanel();
+ else if(!visitStarted)enterTimetable();
+}
 function returnPublic(){
  attendanceIntent='';
  if(currentTab==='#attendance')currentTab='#timetable';
@@ -2103,7 +2111,7 @@ function requestAttendance(intent){
  if(motionJobs.length)stopArrival();
  if(guideTimer||guideIndex>=0)endGuide();
  if(account&&!loadingAccount)accountPanel();
- else if(!loadingAccount)welcomePanel();
+ else if(!loadingAccount&&!awaitingFirstSession)welcomePanel();
  return false;
 }
 function welcomePanel(message=''){
@@ -2126,8 +2134,7 @@ function firstSession(user){
  if(user)return switchUser(user);
  cloudMessage('Signed out');
  // A guest may already have opened a course while Firebase was loading.
- if(!panel.open&&!rehearsal)welcomePanel();
- else if(panel.open&&panel.className==='welcome-panel')welcomePanel();
+ welcomeOrResume();
 }
 
 function accountPanel(){
@@ -2158,6 +2165,7 @@ function reconcile(base,wanted,latest){
   if(idx.startsWith('x')&&!result.extras[date+'|'+idx])throw Error('edit-conflict');
   if(!idx.startsWith('x')&&result.overrides[date]==='off'&&base.overrides[date]!=='off')throw Error('edit-conflict');
  }
+ if(newConflict(latest,result))throw Error('edit-conflict');
  return validateBook(result);
 }
 async function pushBook(){
@@ -2188,11 +2196,13 @@ async function pushBook(){
  }finally{if(token===generation)sending=false}
 }
 async function switchUser(user){
- if(guideDemo)endGuide();
+ if(guideDemo||guideIndex>=0||guideTimer)endGuide();
+ const interactive=explicitLogin;
+ explicitLogin=false;
  const token=++generation;
  loadingAccount=!!user;
  if(!user)returnPublic();
- if(panel.open)panel.close();
+ if(panel.open){panel.className='';panel.close()}
  account=null;currentRef=null;confirmed=null;dirty=false;sending=false;
  book=blankBook();rehearsal=null;progress={};notes={};chosenDate=bounds(rollToday());
  $('#topicBody')?.replaceChildren();panel.innerHTML='';$('#attendance').innerHTML='';
@@ -2217,14 +2227,15 @@ async function switchUser(user){
   if(destination==='page')currentTab='#attendance';
   chosenDate=bounds(rollToday());cloudMessage('Saved to account');render();
   if(destination==='tour'){visitStarted=true;showGuide(5)}
+  else if(destination==='page')startAttendanceTour(interactive);
   else if(!visitStarted)enterTimetable();
  }catch{
   if(token===generation){loadingAccount=false;cloudMessage('Unable to load','Check network and database rules.');render();accountPanel()}
  }
 }
 async function initLogin(){
- cloudBadge();if(!connected)return;
- if(location.protocol==='file:'){cloudMessage('Local preview','Use the published GitHub Pages link for Google sign-in. Attendance requires sign-in.');welcomePanel();return}
+ cloudBadge();if(!connected){welcomeOrResume();return}
+ if(location.protocol==='file:'){cloudMessage('Local preview','Use the published GitHub Pages link for Google sign-in. Attendance requires sign-in.');welcomeOrResume();return}
  try{
   const [app,auth,db]=await Promise.all([
    import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js'),
@@ -2233,18 +2244,24 @@ async function initLogin(){
   const client=app.initializeApp(FIREBASE_CONFIG);
   cloudAPI=db;authAPI=auth;cloudDB=db.getFirestore(client);
   const login=auth.getAuth(client);
-  await auth.setPersistence(login,auth.browserSessionPersistence);
+  // Restore the previous account before offering sign-in, including on deep links.
+  try{await auth.setPersistence(login,auth.browserLocalPersistence)}
+  catch{
+   try{await auth.setPersistence(login,auth.browserSessionPersistence)}catch{}
+   notify('Browser storage is limited. Sign-in may expire when you close this tab.');
+  }
   authClient=login;auth.onAuthStateChanged(login,firstSession);
- }catch{cloudMessage('Sign-in unavailable','Open the hosted site and check the Firebase configuration.');if(!panel.open||panel.className==='welcome-panel')welcomePanel()}
+ }catch{cloudMessage('Sign-in unavailable','Open the hosted site and check the Firebase configuration.');welcomeOrResume()}
 }
 async function loginAction(act){
  if(act==='account'){accountPanel();return}
  if(act==='retrySave'){panel.close();pushBook();return}
  if(!authClient)return;
  if(act==='google'){
+  explicitLogin=true;
   try{const provider=new authAPI.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
    await authAPI.signInWithPopup(authClient,provider);
-  }catch(e){if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')return;
+  }catch(e){explicitLogin=false;if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')return;
     const hint={
       'auth/unauthorized-domain':'Add this hostname to Firebase Authentication → Settings → Authorized domains.',
       'auth/operation-not-allowed':'Enable the Google provider in Firebase Authentication.',
@@ -2469,7 +2486,7 @@ function academicNote(k,c){
 const markKey=(k,s)=>[k,s.index,s.code,s.group||'-',s.type].join('|');
 function classTime(s){
  if(s.type!=='Extra')return plan.periods[s.index];
- return [s.index.slice(1,3)+':'+s.index.slice(3),s.end];
+ return [s.index.slice(1,3)+':'+s.index.slice(3,5),s.end];
 }
 function extraList(r,k){
  return Object.entries(r.extras||{}).filter(([id])=>id.startsWith(k+'|')).map(([id,entry])=>{
@@ -2485,31 +2502,63 @@ function dayRegister(r,k,grid){
 // The picker and the final save check the same date-specific register.
 const twoDigits=n=>String(n).padStart(2,'0');
 const timeString=n=>twoDigits(Math.floor(n/60))+':'+twoDigits(n%60);
+function overlaps(a,b,from,to){
+ return mins(a)<mins(to)&&mins(b)>mins(from);
+}
 function extraConflict(r,date,from,to){
- const atStart=r.extras[date+'|x'+from.replace(':','')];
- if(atStart)return 'An extra lecture already starts at '+fmt(from)+'.';
- const clash=dayRegister(r,date,scheduleFor(r.config)).find(s=>{
-   const [a,b]=classTime(s);
-   return mins(from)<mins(b)&&mins(to)>mins(a)&&r.marks[markKey(date,s)]!=='X';
- });
+ const clash=dayRegister(r,date,scheduleFor(r.config)).find(s=>
+   r.marks[markKey(date,s)]!=='X'&&overlaps(...classTime(s),from,to));
  if(!clash)return '';
  const label=clash.parallel?'A1 + A2 labs':nameOf(clash);
- return 'Overlaps '+label+' ('+range(classTime(clash))+'). Choose another time or cancel the original class first.';
+ return 'Overlaps '+label+' ('+range(classTime(clash))+'). Choose another time or cancel that class first.';
+}
+// Recheck the combined register, including edits arriving from another device.
+// Leave pre-existing records readable if the timetable has since changed.
+function conflicts(r){
+ const grid=scheduleFor(r.config),pairs=new Map();
+ for(const k of new Set(Object.keys(r.extras).map(id=>id.split('|')[0]))){
+   const rows=dayRegister(r,k,grid).filter(s=>r.marks[markKey(k,s)]!=='X');
+   for(let i=0;i<rows.length;i++)for(const b of rows.slice(i+1)){
+     const a=rows[i];
+     if((a.type==='Extra'||b.type==='Extra')&&overlaps(...classTime(a),...classTime(b))){
+       pairs.set([markKey(k,a),markKey(k,b)].sort().join('/'),k);
+     }
+   }
+ }
+ return pairs;
+}
+function newConflict(before,after){
+ const next=conflicts(after);
+ if(!next.size)return '';
+ const previous=conflicts(before);
+ for(const [id,date] of next)if(!previous.has(id))return 'An extra lecture overlaps another class on '+nice(date)+'. Move or remove it first.';
+ return '';
 }
 function availableTimes(r,date){
- const candidates=plan.periods.map(([a,b])=>[mins(a),mins(b)]);
- const lunch=mins(plan.periods[plan.lunchAfter-1][1]),pm=mins(plan.periods[plan.lunchAfter][0]);
- if(pm-lunch>=50)candidates.push([lunch,lunch+50]);
- if(pm-lunch>=100)candidates.push([pm-50,pm]);
- // Offer a shorter class if another booking uses part of the lab block.
- for(const [a,b] of [...candidates]){
-   if(b-a>=110&&extraConflict(r,date,timeString(a),timeString(b)))candidates.push([a,a+50],[b-50,b]);
+ const slots=[];
+ for(const [i,[a,b]] of plan.periods.entries()){
+   if(i<plan.lunchAfter){slots.push([a,b]);continue}
+   // Afternoon lab blocks can hold two separate 50-minute lectures.
+   for(let t=mins(a);t+50<=mins(b);t+=60)slots.push([timeString(t),timeString(t+50)]);
  }
- const evening=Math.ceil(mins(plan.periods.at(-1)[1])/30)*30;
- if(evening+50<1440)candidates.push([evening,evening+50]);
- return candidates.sort(([a,b],[c,d])=>a-c||b-d)
-   .map(pair=>pair.map(timeString))
-   .filter(([a,b])=>!extraConflict(r,date,a,b));
+ return slots.filter(([a,b])=>!extraConflict(r,date,a,b));
+}
+function extraSubjects(c){
+ return codes.filter(k=>(COURSES[k].group!=='Honors'||(c.honors&&plan.honors.some(row=>row[3]===k)))&&
+   (!plan.electives[k]||!c.elective||c.elective===k));
+}
+function replacementForm(s){
+ const r=roll(),date=chosenDate;
+ if(!cloudReady()||!s||r.marks[markKey(date,s)]!=='X')return;
+ const [from,to]=classTime(s),message=extraConflict(r,date,from,to);
+ if(message){notify(message);return}
+ const list=extraSubjects(r.config).filter(k=>k!==s.code);
+ modal('Replace cancelled class',`<form id="extraForm" class="roll-form">
+ <p class="extra-intro">${nameOf(s)} · ${nice(date,true)}<br>${range([from,to])} IST</p>
+ <label>Replacement subject<select name="code" required><option value="">Choose a subject</option>${list.map(k=>`<option value="${k}">${k} · ${COURSES[k].short}</option>`).join('')}</select></label>
+ <input type="hidden" name="date" value="${date}"><input type="hidden" name="from" value="${from}"><input type="hidden" name="to" value="${to}">
+ <p class="secondary">The original class stays cancelled. Mark the new class separately.</p>
+ <p role="alert" id="extraError"></p><button class="btn primary-btn" type="submit">Add replacement</button></form>`,'small roll-panel');
 }
 function splitClock(key,title,value){
  const optionList=(list,selected)=>list.map(x=>'<option value="'+x+'" '+(selected===x?'selected':'')+'>'+twoDigits(x)+'</option>').join('');
@@ -2522,7 +2571,7 @@ function splitClock(key,title,value){
 function extraForm(){
  if(!cloudReady())return;
  const r=roll(),date=chosenDate;
- const list=codes.filter(k=>!plan.electives[k]||!r.config.elective||r.config.elective===k);
+ const list=extraSubjects(r.config);
  modal('Extra lecture',`<form id="extraForm" class="roll-form">
  <p class="extra-intro">${guideDemo?'Tour only · Choose a subject and time':'One-time class · '+(rehearsal?'Practice mode':'Only in your attendance register')}</p>
  <div class="extra-top"><label>Subject<select name="code" required>${list.map(k=>`<option value="${k}">${k} · ${COURSES[k].short}</option>`).join('')}</select></label>
@@ -2532,9 +2581,9 @@ function extraForm(){
  <button type="button" data-mode="custom">${icon('clock')} Custom time</button></div>
  <section id="openSlots"><div class="slot-label"></div><div class="slot-options"></div></section>
  <section id="customSlot" hidden>
- ${splitClock('from','Start time','13:00')}
+ ${splitClock('from','Start time','14:00')}
  <fieldset class="durations"><legend>Duration</legend><div>${[50,60,90,110,0].map(m=>`<button type="button" data-length="${m}">${m?m+' min':'Set end'}</button>`).join('')}</div></fieldset>
- ${splitClock('to','End time','13:50')}
+ ${splitClock('to','End time','14:50')}
  </section>
  <input type="hidden" name="from"><input type="hidden" name="to">
  <div id="extraSummary" role="status"></div>
@@ -2580,6 +2629,7 @@ function extraForm(){
    const k=field.date.value;
    options=k&&field.date.validity.valid?availableTimes(r,k):[];
    chosen=options.length?0:-1;
+   if(!customEdited){writeClock('from','14:00');writeClock('to','14:50');length=50}
    find('.slot-label').textContent=options.length?'Available on '+days[weekday(k)]+', '+nice(k)+' · IST':'';
    find('.slot-options').innerHTML=options.map(([a,b],i)=>`<button data-choice="${i}" type="button"><b>${fmt(a)}</b><span>to ${fmt(b)}</span></button>`).join('');
    update();
@@ -2614,7 +2664,11 @@ function saveExtra(data){
  if(!validClock(from)||!validClock(to)||mins(to)<=mins(from))return fail('Enter a start and a later end time.');
  if(!codes.includes(code)||bounds(date)!==date||!Number.isFinite(epoch(date))||iso(epoch(date))!==date)return fail('Check the subject and semester date.');
  const conflict=extraConflict(r,date,from,to);if(conflict)return fail(conflict);
- const id=date+'|x'+from.replace(':','');
+ if(!extraSubjects(r.config).includes(code))return fail('Choose a subject from your attendance settings.');
+ // A cancelled extra retains its own key and history when a replacement starts at the same time.
+ const root=date+'|x'+from.replace(':','');
+ let id=root,version=1;
+ while(r.extras[id])id=root+'-'+(++version);
  r.extras[id]=code+'|'+to;chosenDate=date;persistRoll();panel.close();attendance();
 }
 function pendingDays(r,k){
@@ -2632,7 +2686,7 @@ function validateExtras(x,validDay){
  if(!x||typeof x!=='object'||Array.isArray(x))throw Error();
  for(const [id,str] of Object.entries(x)){
   const [date,index]=id.split('|'),[code,end]=String(str).split('|');
-  if(typeof str!=='string'||str!==code+'|'+end||!validDay(date)||id!==date+'|'+index||!/^x([01]\d|2[0-3])[0-5]\d$/.test(index)||!codes.includes(code)||!validClock(end)||end.replace(':','')<=index.slice(1))throw Error();
+  if(typeof str!=='string'||str!==code+'|'+end||!validDay(date)||id!==date+'|'+index||!/^x([01]\d|2[0-3])[0-5]\d(?:-[1-9]\d*)?$/.test(index)||!codes.includes(code)||!validClock(end)||end.replace(':','')<=index.slice(1,5))throw Error();
  }
 }
 
@@ -2671,9 +2725,6 @@ function rollOptions(){
  <label>My elective<select name="elective"><option value="">Choose later</option>${Object.keys(plan.electives).map(k=>`<option value="${k}" ${k===c.elective?'selected':''}>${COURSES[k].title}</option>`).join('')}</select></label>
  <label class="check-line"><input name="honors" type="checkbox" ${c.honors?'checked':''}> Include Industrial Automation honours</label>
  <label>Personal target (%)<input type="number" min="1" max="100" step="1" required name="goal" value="${c.goal}"></label>
- <details class="edit-dates" ${guideDemo?'hidden':''}><summary>Academic dates ${icon('down')}</summary>
- <p class="secondary">Check dates against department notices. The mid-semester window pauses regular marking by default.</p>
- <div class="date-fields">${Object.entries({first:'First class',last:'Last class',mid1:'Mid-sem starts',mid2:'Mid-sem ends',practical:'Practicals start',final1:'End-sem starts',final2:'End-sem ends'}).map(([k,n])=>`<label>${n}<input type="date" required min="2026-12-01" max="2027-12-31" name="${k}" value="${c[k]}"></label>`).join('')}</div></details>
  <p id="rollError" role="alert"></p><button class="btn primary-btn" type="submit">Save settings</button></form>`,'small roll-panel');
 }
 function validTerm(c){
@@ -2682,14 +2733,16 @@ function validTerm(c){
 function saveConfig(form){
  if(!cloudReady())return;
  const c={batch:form.get('batch')||'',elective:form.get('elective'),goal:Number(form.get('goal')),honors:form.has('honors')};
- for(const k of Object.keys(defaultTerm))c[k]=form.get(k);
- if(!validTerm(c)){$('#rollError').textContent='Check the target and the order of semester and exam dates.';return}
+ for(const k of Object.keys(defaultTerm))c[k]=roll().config[k];
+ if(!validTerm(c)){$('#rollError').textContent='Check your batch, elective and target.';return}
+ const conflict=newConflict(roll(),{...roll(),config:c});
+ if(conflict){$('#rollError').textContent=conflict;return}
  roll().config=c;chosenDate=bounds(chosenDate);persistRoll();panel.close();attendance();
 }
 function milestones(c){
  const events=[[c.first,'Teaching begins'],[c.mid1,'Mid-semester exams',c.mid2],[c.practical,'Practical exams and make-ups'],[c.last,'Last teaching day'],[c.final1,'End-semester exams',c.final2]];
- return `<article class="att-card milestones"><header><h3>Academic calendar</h3><button class="att-link" data-roll="settings">Edit dates</button></header>${events.map(([k,title,end])=>`<div class="event-line"><span>${title}</span><b>${end?nice(k)+' – '+nice(end):nice(k)}</b></div>`).join('')}
- <small>Spring 2027 · Editable dates based on <a href="https://www.svnit.ac.in/Data/Notice/2026/May/Academic_Calender_2026-27.pdf" target="_blank" rel="noopener">SVNIT’s published calendar</a>. Check for revisions.</small></article>`;
+ return `<article class="att-card milestones"><header><h3>Academic calendar</h3></header>${events.map(([k,title,end])=>`<div class="event-line"><span>${title}</span><b>${end?nice(k)+' – '+nice(end):nice(k)}</b></div>`).join('')}
+ <small>Spring 2027 · Dates from <a href="https://www.svnit.ac.in/Data/Notice/2026/May/Academic_Calender_2026-27.pdf" target="_blank" rel="noopener">SVNIT’s published calendar</a>. Check for revisions.</small></article>`;
 }
 const attendanceTour='<button class="btn tour-launch" id="attendanceTour" type="button" data-guide="attendance" aria-label="Start attendance tour" title="Try attendance with sample data"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.5-3.5z" stroke-linejoin="round" fill="currentColor"/></svg><span>Quick tour</span></button>';
 function attendance(){
@@ -2725,17 +2778,17 @@ function attendance(){
  <label class="icon date-jump" title="Jump to a date">${icon('calendar')}<input id="jumpDate" aria-label="Choose attendance date" type="date" value="${k}" min="${c.first}" max="${c.last}"></label></div></header>
  <div class="week-picker">${weekStrip}</div>
  ${pendingDays(r,k)}
- ${guideDemo?'<p class="notice">Sample classes only. Your records stay unchanged.</p>':rehearsal?'<p class="notice">Practice only. Try marking a class, then exit to discard these changes.</p>':future?'<p class="att-info">Preview only. Marking opens as each class starts in India.</p>':''}
+ ${guideDemo?'<p class="notice">Sample classes only. Your records stay unchanged.</p>':rehearsal?'<p class="notice">Practice only. Try marking a class, then exit to discard these changes.</p>':future?'<p class="att-info">You can cancel or replace classes now. Present and Absent open at class time in IST.</p>':''}
  ${!c.batch||!c.elective?`<button class="att-info choose-att" data-roll="settings">${icon('users')} Choose your ${!c.batch&&!c.elective?'lab batch and elective':!c.batch?'lab batch':'elective'} ${icon('right')}</button>`:''}
  ${k>=c.practical&&k<=c.last?'<p class="att-info">Practical exam period. Confirm which sessions were held.</p>':''}
  ${!rows.length?`<div class="empty">${icon('coffee')}<h3>${r.overrides[k]==='off'?'Day off':problem||'No sessions'}</h3>${d<5?'<button class="btn" data-roll="resume">Show regular classes</button>':''}</div>`:
  `${paused&&d<5?'<button class="att-link" data-roll="resume">Show regular classes</button>':''}<div class="roll-caption"><span>${done} of ${rows.length} marked</span><button class="att-link" data-roll="bulk" ${canBulk?'':'disabled'}>Mark remaining present</button></div>
  ${rows.map(s=>{
- const id=markKey(k,s),status=r.marks[id],label=s.needs==='elective'?'Department elective':s.needs?'Lab session':COURSES[s.code].short;
- return `<div class="roll-row ${COURSES[s.code].color}"><div class="roll-title"><b>${label}</b><small>${range(classTime(s))} · ${s.needs?s.type:typeText(s)}</small>${s.type==='Extra'&&!status?`<button class="remove-extra" data-roll="removeExtra" data-slot="${s.index}">Remove extra lecture</button>`: ''}</div>
- ${s.needs?`<button class="att-link" data-roll="settings">Choose ${s.needs}</button>`:`<div class="mark-set" role="group" aria-label="${label}">${Object.entries(attStyles).map(([v,name])=>`<button data-roll="mark" data-slot="${s.index}" data-status="${v}" ${rollOpen(k,s)?'':'disabled'} aria-pressed="${status===v}" title="${status===v?'Clear mark':name}">${name}</button>`).join('')}</div>`}</div>`
+ const id=markKey(k,s),status=r.marks[id],cancelled=status==='X',filled=cancelled&&!!extraConflict(r,k,...classTime(s)),label=s.needs==='elective'?'Department elective':s.needs?'Lab session':COURSES[s.code].short;
+ return `<div class="roll-row ${COURSES[s.code].color}"><div class="roll-title"><b>${label}</b><small>${range(classTime(s))} · ${s.needs?s.type:typeText(s)}</small>${cancelled?(filled?'<small class="occupied">Slot in use</small>':'<button class="replace-class" data-roll="replace" data-slot="'+s.index+'">Replace class</button>'):''}${s.type==='Extra'&&!status?`<button class="remove-extra" data-roll="removeExtra" data-slot="${s.index}">Remove extra lecture</button>`: ''}</div>
+ ${s.needs?`<button class="att-link" data-roll="settings">Choose ${s.needs}</button>`:`<div class="mark-set" role="group" aria-label="${label}">${Object.entries(attStyles).map(([v,name])=>`<button data-roll="mark" data-slot="${s.index}" data-status="${v}" ${!filled&&(v==='X'||rollOpen(k,s))?'':'disabled'} aria-pressed="${status===v}" title="${status===v?'Clear mark':name}">${name}</button>`).join('')}</div>`}</div>`
  }).join('')}
- <div class="roll-caption"><span>Tap a selected mark to clear it.</span>${done?'':'<button class="att-link" data-roll="off">Set day off</button>'}</div>`}
+ <div class="roll-caption"><span>Cancel a class to replace it. Tap a mark again to clear it.</span>${done?'':'<button class="att-link" data-roll="off">Set day off</button>'}</div>`}
  </article>
  <div class="att-side">
  <article class="att-card by-subject"><header><h3>Attendance by subject</h3><button class="att-link" data-roll="settings" aria-label="Edit subject attendance target">Target ${c.goal}%</button></header>
@@ -2781,6 +2834,7 @@ function rollAction(d){
  const blocked=(!r.overrides[k]&&academicNote(k,c))||r.overrides[k]==='off';
  switch(d.roll){
  case 'extra':extraForm();return;
+ case 'replace':replacementForm(rows.find(s=>String(s.index)===d.slot));return;
  case 'removeExtra':{
   const extra=rows.find(s=>s.type==='Extra'&&s.index===d.slot);
   if(!extra||r.marks[markKey(k,extra)])return;
@@ -2796,14 +2850,20 @@ function rollAction(d){
  case 'now':chosenDate=bounds(rollToday());break;
  case 'off':case 'resume':
   if(d.roll==='off'&&rows.some(s=>r.marks[markKey(k,s)]))return;
-  r.overrides[k]=d.roll==='off'?'off':'on';persistRoll();break;
+  const overrides={...r.overrides,[k]:d.roll==='off'?'off':'on'};
+  const warning=newConflict(r,{...r,overrides});
+  if(warning){notify(warning);return}
+  r.overrides=overrides;persistRoll();break;
  case 'bulk':case 'mark':
   if(blocked&&!rows.length)return;
   for(const s of rows){
-   if(s.needs||!rollOpen(k,s))continue;
+   if(s.needs||(!rollOpen(k,s)&&!(d.roll==='mark'&&d.status==='X')))continue;
    const id=markKey(k,s);
    if(d.roll==='bulk'){if(!r.marks[id])r.marks[id]='P'}
    else if(String(s.index)===d.slot&&Object.hasOwn(attStyles,d.status)){
+    if(r.marks[id]==='X'&&extraConflict(r,k,...classTime(s))){
+      notify('Remove or cancel the replacement before restoring this class.');return;
+    }
     if(r.marks[id]===d.status)delete r.marks[id];else r.marks[id]=d.status;
    }
   }
@@ -2994,10 +3054,18 @@ panel.addEventListener('close',()=>{
   if(guidePanel==='saved'){showGuide(3);return}
   if(guidePanel==='course'){showGuide(4);return}
   if(guidePanel==='elective'){endGuide(true);return}
+  const dismissed=attendanceIntent;
   if(attendanceIntent&&!loadingAccount&&!cloudReady()){
     returnPublic();render();
   }
-  if(panel.className==='welcome-panel'&&!visitStarted&&!authClient?.currentUser&&!loadingAccount)enterTimetable();
+  if(panel.className==='welcome-panel'&&!authClient?.currentUser&&!loadingAccount){
+    save('guest-entry-v2',true);
+    if(!visitStarted)enterTimetable(false,true);
+    else if(currentTab!=='#attendance'&&view==='week'&&!expanded){
+      if(dismissed==='tour')showGuide(4);
+      else if(!dismissed)showGuide(0);
+    }
+  }
   if(currentTab==='#attendance')attendance();
 });
 panel.addEventListener('click',e=>{
@@ -3085,7 +3153,8 @@ $$('.primary a,.brand').forEach(link=>link.addEventListener('click',e=>{
     try{if(location.hash!==currentTab)history.pushState(null,'',currentTab)}catch{}
   }
   render();window.scrollTo(0,0);
-  if(currentTab==='#timetable'&&!attendanceIntent)enterTimetable();
+  if(currentTab==='#attendance')startAttendanceTour();
+  else if(currentTab==='#timetable'&&!attendanceIntent)enterTimetable();
 }));
 
 function refresh(){
@@ -3208,7 +3277,6 @@ function skipFlight(){
  if(touring){
    endGuide();
    if(!panel.open&&currentTab!=='#attendance'&&view==='week'){
-    save('guided-tour-v1',true);
     showGuide(0);
    }
  }
@@ -3222,7 +3290,7 @@ const guideSteps=[
  ['#attendance .att-tools [data-roll="settings"]','Set your batch, elective and target.'],
  ['#attendance .week-picker','Pick a class day.'],
  ['#attendance .mark-set','Mark a class present, absent or cancelled.'],
- ['#attendance .extra-btn','Add a lecture in a free slot.'],
+ ['#attendance .extra-btn','Add a lecture here, or replace a cancelled class.'],
  ['#attendance .subject-line','Tap a subject for its history.']
 ];
 const guideTip=$('#guide-tip'),guideRing=$('#guide-ring');
@@ -3320,9 +3388,18 @@ function showGuide(i){
  if(rect.top<12||rect.bottom>innerHeight-12||Math.max(rect.top,innerHeight-rect.bottom)<guideTip.offsetHeight+48)
    target.scrollIntoView({block:'start',behavior:'instant'});
  placeGuide();
- if(!guideTip.hidden)guideTip.focus({preventScroll:true});
+ if(!guideTip.hidden){
+   if(i===0)save('timetable-tour-v2',true);
+   if(i===5&&cloudReady())save(attendanceTourKey(),true);
+   guideTip.focus({preventScroll:true});
+ }
 }
-function enterTimetable(replay=false){
+const attendanceTourKey=()=>'attendance-tour-v2-'+account.uid;
+function startAttendanceTour(force=false){
+ if(!cloudReady()||panel.open||guideDemo||currentTab!=='#attendance')return;
+ if(force||!stored(attendanceTourKey(),false))showGuide(5);
+}
+function enterTimetable(replay=false,immediate=false){
  if(currentTab==='#attendance'||panel.open)return;
  const first=!visitStarted;
  visitStarted=true;
@@ -3332,11 +3409,12 @@ function enterTimetable(replay=false){
    window.scrollTo({top:0,behavior:'instant'});
  }
  const duration=flyCards();
- if(replay||(first&&!stored('guided-tour-v1',false))){
+ if(immediate&&view==='week'&&!expanded){showGuide(0);return}
+ if(replay||(first&&!stored('timetable-tour-v2',false))){
   guideTimer=setTimeout(()=>{
    guideTimer=0;
    if(panel.open||currentTab==='#attendance'||view!=='week'||expanded)return;
-   save('guided-tour-v1',true);showGuide(0);
+   showGuide(0);
   },duration+100);
  }
 }
@@ -3346,6 +3424,7 @@ function handleGuide(event){
   const action=control.dataset.guide;
   if(!action)return;
   if(action==='replay'){if(motionJobs.length)skipFlight();else enterTimetable(true);return}
+  if(motionJobs.length)stopArrival();
   if(action==='attendance'){if(!guideDemo&&!panel.open)showGuide(5);return}
   if(guideIndex<0)return;
   const i=guideIndex;
@@ -3354,7 +3433,7 @@ function handleGuide(event){
   showGuide(i+(action==='back'?-1:1));return;
  }
  if(motionJobs.length)stopArrival();
- if(guideTimer){endGuide();return}
+ if(guideTimer){if(!t.closest('button,a,input,select,textarea'))return;endGuide();return}
  if(guideIndex<0||guidePanel||guideTip.contains(t))return;
  if(guideDemo){
    const button=t.closest('[data-roll]');
