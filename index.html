@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>SVNIT · Electrical Engineering · Semester 4 · Division A</title>
-<meta name="description" content="Weekly class and lab timetable for SVNIT Electrical Engineering, Semester 4, Division A. Track attendance by subject, explore your courses and keep study notes.">
+<meta name="description" content="Weekly class and lab timetable for SVNIT Electrical Engineering, Semester 4, Division A. Track attendance by subject and explore course syllabi.">
 <style id="phase-style">*{box-sizing:border-box}
 :root{
  color-scheme:light;--bg:#f5f8fd;--paper:#fff;--ink:#111c34;--muted:#52637c;--faint:#62718a;--line:#dfe6ef;--rule:#eaf0f6;--soft:#f2f5fa;--accent:#245bd7;--active:#ebf2ff;--focus:#275dec;--tint:#e5eeff;--panel:#fafbff;--sun:#fff5de;--gold:#76530d;--signal:#497aff;--dot:#f7fcff;--schematic:#4877c7;
@@ -16,26 +16,11 @@
  font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
  color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility
 }
-:root[data-theme=dark]{
- color-scheme:dark;--bg:#0c1220;--ink:#f1f6ff;--paper:#151e30;--muted:#b3c2da;--faint:#98aac5;--line:#304059;--rule:#28364c;--soft:#202d43;--accent:#99bbff;--active:#243c67;--focus:#a6c5ff;--tint:#293e62;--panel:#1c273a;--sun:#433321;--gold:#fdde9f;--dot:#13203b;--signal:#78dcff;--schematic:#789bea
-}
-.violet{--fill:#eeecff;--color:#7356c9;--text:#463885}
-.teal{--fill:#e0f5ee;--color:#178063;--text:#165845}
-.blue{--fill:#e4efff;--color:#3474d2;--text:#1e4b8e}
-.orange{--fill:#fff0df;--color:#b16822;--text:#7c451c}
-.rose{--fill:#fce7ed;--color:#b44a73;--text:#833553}
-.indigo{--fill:#def3fa;--color:#167f9f;--text:#225772}
-[data-theme=dark] .violet{--fill:#352d50;--text:#dfd4ff;--color:#bea3ff}
-[data-theme=dark] .teal{--fill:#1b3e35;--text:#b6f3db;--color:#77d4ad}
-[data-theme=dark] .blue{--fill:#1f354f;--text:#c0defd;--color:#8fc1ff}
-[data-theme=dark] .orange{--fill:#482f23;--text:#ffdbbf;--color:#ffaf7c}
-[data-theme=dark] .rose{--fill:#40361f;--text:#f5e1a9;--color:#efc776}
-[data-theme=dark] .indigo{--fill:#492b38;--text:#ffd6e3;--color:#ffaecf}
 :where(.teal,.violet,.blue,.orange,.rose,.indigo){--detail:color-mix(in srgb,var(--text) 88%,var(--bg))}
 body,h1,h2,h3,p{margin:0}
 body{line-height:1.45;letter-spacing:-.012em}
 [hidden],#paper{display:none!important}
-button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
 a{color:inherit;text-decoration:none}
 button,a,summary,input{outline-offset:3px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--focus)}
@@ -99,7 +84,6 @@ b,h2,h3,strong{font-weight:620}
 #legend i{width:9px;height:9px;background:color-mix(in srgb,var(--color) 70%,var(--fill));border-radius:3px}
 #legend button:is(:hover,[aria-pressed=true]){background:var(--fill);color:var(--text)}
 footer{padding:20px 0 30px;gap:6px;color:var(--faint);font-size:.8rem;flex-wrap:wrap}
-footer b{color:var(--muted);font-weight:500}
 .agenda{margin:15px auto;padding:10px 14px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
 .day-row{display:grid;grid-template-columns:100px 1fr;align-items:center;padding:6px 0;gap:12px}
 .agenda .lunch{margin:7px 0;border-radius:8px}
@@ -162,8 +146,6 @@ small{display:block;font-size:.845rem;margin-top:3px;line-height:1.42}
 .primary-btn{width:100%;margin-top:18px;min-height:45px;font-size:1rem}
 form .primary-btn{margin-top:4px}
 .option:hover,.choices label:hover span,.result:hover{background:var(--soft)}
-.export-option{width:100%;margin-top:12px;text-align:left;padding:17px 14px;gap:14px}
-.export-option .ico{color:var(--accent);font-size:1.16rem}
 .notice{background:var(--sun);color:var(--gold);font-size:.88rem;border-radius:9px;padding:10px 12px}
 .finder{width:min(565px,94%)}
 .finder .field{min-width:0;margin-bottom:12px}
@@ -222,10 +204,6 @@ details[open]>summary>.ico{transform:rotate(180deg)}
 .study-info{padding:20px 25px;border-radius:16px;border:1px solid var(--line);display:flex;align-items:center;gap:24px;background:var(--soft);margin:0 0 22px}
 .dial{width:78px;height:78px;flex:none;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--accent) var(--n),var(--line) var(--n))}
 .dial b{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:var(--paper)}
-.notes-grid{margin-top:16px}
-.previewNote{white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;margin-top:13px;color:var(--muted)}
-.noteLabel{font-weight:620}
-#courseNotes{display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line);font:inherit;font-weight:430;color:var(--ink);width:100%;min-height:144px;resize:vertical;padding:14px;margin:10px 0}
 .course-tabs{gap:19px;justify-content:space-between}
 #panel{scroll-padding-top:88px}.course-top{line-height:1.35}
 .meetings{color:var(--text)}.meet-list small{color:var(--detail)}
@@ -263,8 +241,7 @@ details[open]>summary>.ico{transform:rotate(180deg)}
 
 #phase4{isolation:isolate;position:relative;min-height:100svh}
 .ambient{position:absolute;z-index:-1;inset:0;pointer-events:none;overflow:hidden;user-select:none;color:var(--schematic);
- background:radial-gradient(ellipse 49% 55% at 92% 0%,#ccf1ff91,transparent),radial-gradient(ellipse 58% 51% at 65% 0%,#dbdcffbd,transparent),linear-gradient(145deg,#f6faff 8%,#eef4ff 43%,#f7f9fc 75%)}
-[data-theme=dark] .ambient{background:radial-gradient(ellipse 48% 30% at 91% 0%,#1645689c,transparent),radial-gradient(ellipse 62% 45% at 68% 0%,#2b2f68bd,transparent),linear-gradient(145deg,#101b2f,#0d1526 46%,#0c1320 78%)}
+ background:var(--bg)}
 .wiring{position:absolute;top:var(--nav);right:0;width:clamp(52%,calc(100% - 430px),70%);height:calc(var(--mast) + 18px);mask-image:linear-gradient(90deg,transparent 0%,#000 24%);overflow:visible}
 .traces{opacity:.32}
 .rail{width:max(calc((100vw - 1312px)/2 + 4px),6.7%);height:78%;position:absolute;top:calc(var(--nav) + var(--mast)*.65);left:-.8%;opacity:.2;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
@@ -338,14 +315,13 @@ h1,.library-bar h2{font-weight:630;letter-spacing:-.052em;line-height:1.12;font-
 .session:active{transform:scale(.985)}
 .badge{border:0;background:color-mix(in srgb,var(--text) 9%,transparent);font-size:.8em;font-weight:660;padding:3px 6px;border-radius:5px}
 .underbar{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;color:var(--muted);padding:13px 7px;gap:8px}
-#source,.faculty,#motion{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;font-weight:490;color:var(--muted);padding:7px 9px;border-radius:9px;justify-self:start}
-#source:hover,.faculty:hover,#motion:hover{background:var(--paper);color:var(--ink)}
+#source,.faculty{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;font-weight:490;color:var(--muted);padding:7px 9px;border-radius:9px;justify-self:start}
+#source:hover,.faculty:hover{background:var(--paper);color:var(--ink)}
 .faculty{justify-self:end}
 #now .next-class b{font-weight:600;color:var(--ink)}
 #legend{justify-content:center;gap:8px;flex-wrap:wrap;min-height:30px;padding:5px 0}
 #legend button{font-size:.83rem}
 footer{border-top:1px solid var(--line);margin-top:20px;justify-content:space-between;letter-spacing:0}
-#motion{font-size:.8rem}
 .day-pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:12px 0 5px;gap:4px}
 .day-pick button{font-size:.91rem;font-weight:560;padding:9px 0;border-radius:9px;color:var(--muted)}
 .day-pick button:hover{background:var(--soft)}
@@ -409,7 +385,6 @@ main>section:not([hidden]),#schedule.daily .agenda,#topicBody>*{animation:enter 
  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  #legend{gap:0}
  footer{font-size:.75rem}
- #motion{font-size:.75rem}
 }
 @media(max-width:760px){
  :root{--axis:57px;--head:35px;--bar:50px;--mast:clamp(96px,14svh,115px);--pad:8px}
@@ -532,7 +507,6 @@ main>section:not([hidden]),#schedule.daily .agenda,#topicBody>*{animation:enter 
  #legend button{display:grid;grid-template-columns:10px 65px 1fr;gap:9px;padding:8px 6px;text-align:left;font-weight:600;font-size:.825rem}
  #legend .keyname{display:block;font-weight:430;text-align:left}
  footer{display:grid;gap:3px;padding:16px 6px 25px;font-size:.795rem}
- #motion{margin:0;padding:6px 0}
  .ambient{background-size:100% 540px;background-repeat:no-repeat}
  #schedule.daily .day-row{grid-template-columns:51px minmax(0,1fr);gap:6px}
 }
@@ -627,18 +601,11 @@ main>section:not([hidden]),#schedule.daily .agenda,#topicBody>*{animation:enter 
  #paper .week .session .short,#paper .week .session .mid{display:none}
  #paper .week .session .wide{max-width:none}
  #paper .week .detail{font-size:11px}
- #paper .week .session{color:var(--text);background:var(--fill)}
- #paper .violet{--fill:#ebe8fc;--color:#735abc;--text:#473585}
- #paper .teal{--fill:#def3ea;--color:#258168;--text:#155d4b}
- #paper .blue{--fill:#e2efff;--color:#3b79bf;--text:#214e89}
- #paper .orange{--fill:#ffeadd;--color:#b45f30;--text:#84411e}
- #paper .rose{--fill:#fcf1ce;--color:#926912;--text:#73520c}
- #paper .indigo{--fill:#f9e4ec;--color:#b4577f;--text:#843956}
+ #paper .week .session{--fill:#f2f6f6;--text:#1c303b;--color:#315e61;color:var(--text);background:var(--fill);border:1px solid #bdcacf}
 }
 
 /* Semester attendance */
 #attendance{--yes:#14734f;--no:#b33147;--yesfill:#e0f6ea;--nofill:#ffeaee}
-[data-theme=dark] #attendance{--yes:#91ecc2;--no:#ffacc1;--yesfill:#173e34;--nofill:#502b37}
 #attendance button:disabled{cursor:default;opacity:.44;transform:none}
 .att-tools,.att-card header,.roll-caption,.roll-row,.mark-set,.roll-nav,.subject-line,.event-line,.check-line{display:flex;align-items:center;gap:10px}
 .att-tools{flex-wrap:wrap;gap:8px;margin-bottom:17px}
@@ -784,23 +751,21 @@ main>section:not([hidden]),#schedule.daily .agenda,#topicBody>*{animation:enter 
 /* Mint surface and subject markers */
 @media screen {
 :root{
- --bg:#edf9f4;--ink:#162c32;--muted:#506b70;--faint:#607a7c;--line:#d6e7e2;--rule:#e4eeeb;--soft:#f0f6f4;--accent:#00795e;--active:#ddf6ec;--focus:#068569;--tint:#d3f2e7;--panel:#f6fbfa;--signal:#00aa86;--schematic:#369f88;--dot:#f7fff9;
- --primary-bg:#008365;--primary-hover:#00694f;--tray:#edf6f3;--card-shadow:0 2px 3px #153c3210,0 6px 17px -10px #1644361c;
- --panel-shadow:0 16px 38px -22px #175e4930,0 3px 8px -6px #175e4912
-}
-:root[data-theme=dark]{
- --bg:#0e191c;--paper:#18272b;--ink:#f1fcf8;--muted:#acc2c4;--faint:#98b4b6;--line:#304347;--rule:#283c3e;--soft:#233538;--accent:#6de0be;--active:#16463e;--focus:#65edc9;--tint:#244a42;--panel:#192c2e;--signal:#73f7de;--schematic:#58bda8;--tray:#112023;--dot:#0e1b1d;
- --primary-bg:#008469;--primary-hover:#006f59;--card-shadow:0 2px 7px #0002;--panel-shadow:0 14px 32px -20px #0009
+ color-scheme:only light;
+ --bg:#eef3f5;--ink:#182d38;--muted:#4a626c;--faint:#5a707b;--line:#cad9dd;--rule:#dce6e9;--soft:#edf3f5;--accent:#09695f;--active:#deefec;--focus:#08736c;--tint:#d4ebe7;--panel:#f5f9f9;--signal:#3a9089;--schematic:#538d8b;--dot:#f7ffff;
+ --primary-bg:#116f66;--primary-hover:#095d55;--tray:#e4edef;
+ --card-shadow:0 2px 3px #1839450a,0 8px 16px -10px #193a492c;
+ --panel-shadow:0 12px 32px -19px #25434e30,0 2px 6px -4px #153c4812
 }
 /* Shared course palette for the timetable and attendance. */
-:root:not([data-theme=dark]) .blue{--fill:#e9f2ff;--text:#245899;--color:#3b7bd9}
-:root:not([data-theme=dark]) .violet{--fill:#efeaff;--text:#6746a4;--color:#8761cc}
-:root:not([data-theme=dark]) .teal{--fill:#dcf5ef;--text:#096c5a;--color:#10a589}
-:root:not([data-theme=dark]) .orange{--fill:#fff1df;--text:#925418;--color:#df8c32}
-:root:not([data-theme=dark]) .rose{--fill:#ffebf0;--text:#a43a59;--color:#d25c7b}
-:root:not([data-theme=dark]) .indigo{--fill:#dff3fb;--text:#126988;--color:#1493b5}
-.ambient{background:radial-gradient(ellipse at 8% 26%,#d5f6e9,transparent 55%),radial-gradient(ellipse at 93% 7%,#ddf4ee,transparent 54%),linear-gradient(132deg,#f6fcf7,#eefbf4 63%,#f6faf8)}
-[data-theme=dark] .ambient{background:radial-gradient(ellipse at 18% 3%,#143b34,transparent 60%),linear-gradient(120deg,#101b1e,#0c1a1d)}
+.blue{--color:#47738f}
+.violet{--color:#626d8a}
+.teal{--color:#297c72}
+.orange{--color:#77816a}
+.rose{--color:#73697f}
+.indigo{--color:#427883}
+:is(.blue,.teal,.violet,.orange,.rose,.indigo){--text:#3b5460;--fill:color-mix(in srgb,var(--color) 7%,#fff)}
+.ambient{background:radial-gradient(ellipse at 12% 12%,#dcece9,transparent 62%),linear-gradient(122deg,#f5f8f9,#e9eff5 85%)}
 .traces{opacity:.29}.rail{opacity:.14}
 .top{background:color-mix(in srgb,var(--paper) 91%,transparent);border-color:var(--line)}
 .primary a{font-weight:600}.brand span{font-weight:750}
@@ -1013,8 +978,6 @@ dialog::backdrop{background:#092d2b52;backdrop-filter:blur(5px)}
  content:"";height:1px;flex:1;background:currentColor;opacity:.44
 }
 .wordmark em:after{margin-left:-.34em}
-[data-theme=dark] .wordmark em{color:#91dbca}
-[data-theme=dark] .top-in .brand .wordmark{color:#f2f7ff}
 .top-in .primary{height:42px;background:var(--soft);margin:0;border:1px solid var(--rule);border-radius:14px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;position:relative;isolation:isolate}
 .top-in .primary:before{content:"";position:absolute;left:3px;top:3px;bottom:3px;width:calc(50% - 4px);border-radius:10px;background:var(--paper);box-shadow:0 1px 4px #1c31601a,0 0 0 1px #16376008;transition:transform .26s var(--ease);z-index:-1}
 .primary:has(#attendance-link[aria-current=page]):before{transform:translateX(calc(100% + 2px))}
@@ -1034,7 +997,7 @@ dialog::backdrop{background:#092d2b52;backdrop-filter:blur(5px)}
 .week .session .detail,.agenda .agenda-info span,.week .session .micro span{color:var(--text);font-weight:550}
 .week .session .detail{letter-spacing:.018em}
 .week .session .badge{background:var(--fill);color:var(--text)}
-:root:not([data-theme=dark]) :is(.week,.agenda) .session strong{color:#1b293f}
+:root :is(.week,.agenda) .session strong{color:#1b293f}
 .week .session.live{box-shadow:inset 0 0 0 1px var(--color)}
 #legend button{font-weight:540}
 #legend i{border-radius:50%;background:var(--color)}
@@ -1045,8 +1008,7 @@ dialog::backdrop{background:#092d2b52;backdrop-filter:blur(5px)}
 }
 @media(min-width:661px) and (max-width:800px){
  .top-in{grid-template-columns:1fr auto 1fr;gap:6px}
- .top-in .tools .login span{display:none}
- .top-in .tools .login{width:33px;padding:0}
+ .top-in .tools .login{width:auto;padding:0 10px;font-size:.8rem;white-space:nowrap}
  .top-in .primary a{padding:0 8px;font-size:.81rem}
  .top-in .brand{gap:6px}.top-in .brand .wordmark{font-size:20px}
 }
@@ -1081,7 +1043,6 @@ dialog::backdrop{background:#092d2b52;backdrop-filter:blur(5px)}
 #panel.welcome-panel .close:hover{color:var(--ink);background:var(--soft)}
 #panel.welcome-panel h2{display:grid;justify-items:center;gap:11px;font-size:clamp(1.27rem,5.65vw,1.6rem);font-weight:700;line-height:1.18}
 .welcome-crest{display:block;object-fit:contain}
-.welcome-school{font:700 .72rem/1.25 "Segoe UI",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 .welcome-inner{padding:0 clamp(18px,5vw,34px) 28px}
 .welcome-inner p{margin:13px auto 23px;color:var(--muted);font-size:.94rem;line-height:1.55;max-width:34ch}
 .welcome-inner button{display:flex;width:100%;height:47px;align-items:center;justify-content:center;gap:11px;border-radius:13px;font-size:.94rem;font-weight:600}
@@ -1090,9 +1051,8 @@ dialog::backdrop{background:#092d2b52;backdrop-filter:blur(5px)}
 .welcome-google:disabled{cursor:default;opacity:.66}
 .welcome-guest{margin-top:10px;background:var(--active);color:var(--accent)}
 .welcome-guest:hover{box-shadow:inset 0 0 0 1px var(--accent)}
-.welcome-inner small{display:block;margin:15px 0 0;font-size:.8rem;line-height:1.5;color:var(--muted)}
 .welcome-inner .welcome-help{font-size:.81rem;margin:10px auto;line-height:1.4}
-@media(max-height:480px){#panel.welcome-panel .modal-head{padding-top:16px}.welcome-crest{width:38px;height:37px}.welcome-school{display:none}.welcome-inner{padding-bottom:14px}.welcome-inner p{margin:10px auto}}
+@media(max-height:480px){#panel.welcome-panel .modal-head{padding-top:16px}.welcome-crest{width:38px;height:37px}.welcome-inner{padding-bottom:14px}.welcome-inner p{margin:10px auto}}
 
 /* A little more space in each period, including each half of paired labs. */
 @media screen{
@@ -1163,7 +1123,6 @@ main>section#attendance:not([hidden]){animation:none}
  #phase4.in-flight #quickTour:before{content:"";width:11px;height:11px;border-radius:2px;background:currentColor}
  #schedule .session:hover{transform:none}
  #course-peek{position:fixed;pointer-events:none;z-index:80;padding:8px 13px;max-width:min(300px,90vw);background:#16362f;color:#fff;font-size:13px;font-weight:520;line-height:1.4;text-align:center;border-radius:10px;box-shadow:0 4px 16px #122f3030}
- [data-theme=dark] #course-peek{color:var(--bg);background:var(--ink)}
  #guide-tip{width:min(298px,calc(100vw - 24px))}
  #guide-tip h3{line-height:1.3;margin:12px 0 0;font-size:1rem}
  .guide-actions{margin-top:13px}
@@ -1179,34 +1138,23 @@ main>section#attendance:not([hidden]){animation:none}
 .glass-etch{display:none}
 @media screen{
  #phase4{
-  --frost:#ffffffa8;--glint:#fffffff2;--rim:#ffffffcf;--shade:#1b455316;
-  --wash:32%;--haze:14%;--etch:.28;--reflection:#ffffffb8;
-  --surface:linear-gradient(127deg,#ffffffb5,#ffffff48 60%,#ffffff60),#f7fbfa85;
-  --relief:inset 0 1px 0 var(--glint),inset 0 -1px 0 #38576309,0 1px 2px var(--shade),0 9px 28px -18px #113e4633;
- }
- [data-theme=dark] #phase4{
-  --frost:#1c2d35ad;--glint:#ffffff23;--rim:#cbefff24;--shade:#040b0f66;
-  --wash:31%;--haze:11%;--etch:.22;--reflection:#dfffff26;
-  --surface:linear-gradient(128deg,#f1ffff08,transparent 75%),#12232ae0;
-  --relief:inset 0 1px 0 #ffffff0d,0 1px 2px #0002,0 9px 24px -15px #0005;
+  --glint:#ffffffed;--rim:#71919b4d;--shade:#1b455315;
+  --etch:.16;--reflection:#ffffff40;
+  --surface:linear-gradient(140deg,#ffffffb8,#f9fcfca6);
+  --relief:inset 0 1px 0 var(--glint),0 1px 3px var(--shade),0 12px 26px -17px #25465036;
  }
  #timetable .planner{
-  background:radial-gradient(ellipse at 0 55%,#70e3d21c,transparent 62%),
-    radial-gradient(ellipse at 95% 15%,#87bfff21,transparent 65%),
-    color-mix(in srgb,var(--tray) 76%,transparent);
-  border-color:var(--rim);box-shadow:var(--panel-shadow),0 0 0 1px var(--shade);
+  background:linear-gradient(116deg,#e0eceb85,#dee7ef99);
+  border-color:var(--rim);box-shadow:var(--panel-shadow),inset 0 1px var(--glint)
  }
- #timetable .appbar{background:color-mix(in srgb,var(--paper) 80%,transparent)}
+ #timetable .appbar{background:#ffffff9e}
  #schedule .session,#attendance .roll-row{
-  --ice:color-mix(in srgb,var(--color) var(--wash),transparent);
-  --mist:color-mix(in srgb,var(--color) var(--haze),transparent);
-  --edge:color-mix(in srgb,var(--color) 21%,transparent);
-  --tile-shadow:inset 0 1px 0 var(--glint),inset 0 -1px 0 var(--mist),0 0 0 1px var(--edge),0 2px 3px var(--shade),0 6px 13px -8px var(--mist);
-  background:radial-gradient(ellipse 72% 138% at 105% 104%,var(--ice),transparent 94%),
-   linear-gradient(118deg,var(--mist),transparent 49%,var(--mist)),
-   linear-gradient(155deg,var(--reflection),transparent 55%),var(--frost);
-  border:1px solid var(--rim);
-  border-bottom-color:color-mix(in srgb,var(--rim) 57%,transparent);
+  --ice:color-mix(in srgb,var(--color) 20%,transparent);
+  --mist:color-mix(in srgb,var(--color) 7%,transparent);
+  --edge:#5e7f8b40;
+  --tile-shadow:inset 0 1px 0 var(--glint),inset 0 -1px 0 #fff6,0 2px 3px #223a4910,0 6px 12px -6px #23445132;
+  background:linear-gradient(145deg,#ffffffad,#f7fbfd80);
+  border:1px solid #63828e63;
   box-shadow:var(--tile-shadow);
  }
  #schedule .session{isolation:isolate}
@@ -1236,7 +1184,7 @@ main>section#attendance:not([hidden]){animation:none}
  #schedule .session.live:after{box-shadow:0 0 0 3px var(--mist)}
  @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
   #timetable .appbar,#attendance .att-card,#attendance .att-tools{
-   -webkit-backdrop-filter:blur(19px) saturate(130%);backdrop-filter:blur(19px) saturate(130%)
+   -webkit-backdrop-filter:blur(19px) saturate(105%);backdrop-filter:blur(19px) saturate(105%)
   }
   #phase4:not(.in-flight) #schedule .session{
    -webkit-backdrop-filter:blur(16px) saturate(108%);backdrop-filter:blur(16px) saturate(108%)
@@ -1249,10 +1197,8 @@ main>section#attendance:not([hidden]){animation:none}
  }
  @media(max-width:900px){
   #schedule .week .glass-etch{display:none}
-  #schedule .session{box-shadow:inset 0 1px var(--glint),0 1px 2px var(--shade)}
  }
  @media(max-width:570px){
-  #schedule .week .session{--wash:33%;--haze:19%;border-color:var(--rim)}
   #schedule .week .session:before{background:var(--color)}
  }
 }
@@ -1292,9 +1238,8 @@ main>section#attendance:not([hidden]){animation:none}
 #attendance .roll-caption:last-child{padding:9px 1px 0;font-size:.79rem}
 .day-meter{display:inline-flex;align-items:center;gap:8px;font-weight:570;min-height:32px}
 .day-meter i{width:58px;height:5px;background:linear-gradient(to right,var(--accent) var(--done),var(--line) var(--done));border-radius:10px}
-#attendance .roll-row{position:relative;--wash:14%;--haze:6%;--edge:color-mix(in srgb,var(--color) 13%,transparent);
- padding:15px 14px;border-radius:16px;margin-bottom:10px;gap:10px;
- box-shadow:inset 0 1px var(--glint),0 0 0 1px var(--edge),0 3px 6px -4px var(--shade)}
+#attendance .roll-row{position:relative;padding:13px 14px;border-radius:15px;margin-bottom:9px;gap:10px;
+ background:#ffffff70;border-color:#768f9c4a;box-shadow:inset 0 1px var(--glint),0 2px 4px -2px #25394216}
 #attendance .roll-title{padding-left:14px;text-align:left}
 #attendance .roll-title:before{width:4px}
 #attendance .roll-title b{font-size:clamp(.9rem,1.12vw,1rem);line-height:1.23}
@@ -1398,25 +1343,9 @@ main>section#attendance:not([hidden]){animation:none}
  #attendance .by-subject .att-link{padding-inline:6px}
 }
 
-/* A clear centre, soft tint at the perimeter and a double glass edge.
-   Transparency belongs to the material, never the labels. */
+/* Soft light follows the pointer on just the active card. */
 @media screen{
- #schedule .session,#schedule .week .session{
-   --wash:15%;--haze:5%;--etch:.155;--reflection:#ffffff63;--frost:#ffffff4d;
-   --edge:color-mix(in srgb,var(--color) 11%,transparent);
-   --tile-shadow:inset 0 1px 1px #ffffffc4,inset 0 -1px 1px #3964610c,0 0 0 1px #193f4710,0 3px 10px -6px #16444730;
-   background:linear-gradient(150deg,var(--reflection),transparent 38% 82%,#ffffff15),
-     radial-gradient(ellipse 85% 146% at 102% 106%,var(--ice),transparent 90%),
-     linear-gradient(115deg,var(--mist),transparent 62%),var(--frost);
-   border-color:#ffffffba #ffffff75 #ffffff90 #ffffffac;
-   box-shadow:var(--tile-shadow);
-   transition:opacity .2s ease,transform .18s ease;
- }
- [data-theme=dark] #schedule .session,[data-theme=dark] #schedule .week .session{
-   --frost:#c8efff09;--reflection:#e0ffff15;--etch:.13;--wash:14%;--haze:4%;
-   --tile-shadow:inset 0 1px 0 #ffffff0d,0 1px 1px #0002,0 4px 12px -5px #0002;
-   border-color:#ffffff33 #e3ffff17 #c7eaff1c #ffffff27;
- }
+ #schedule .session{transition:opacity .2s ease,transform .18s ease}
  #schedule .session:before{box-shadow:inset 0 1px 1px #fff4}
  #schedule .session:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
  #schedule .session .card-glow{pointer-events:none;position:absolute;inset:0;opacity:0;z-index:-1;border-radius:inherit;
@@ -1441,6 +1370,179 @@ main>section#attendance:not([hidden]){animation:none}
 .lab-empty button{margin:15px auto 0;display:flex}
 @media(max-width:390px){.att-kind button{font-size:.82rem}.att-kind .ico{display:none}}
 
+/* The register is the primary action. Keep setup and help in the header. */
+#attendance .mast{height:auto;min-height:96px;padding:20px 0;gap:10px;justify-content:flex-start;flex-wrap:wrap}
+#attendance .mast .heading{margin-right:auto}
+#attendance .mast .tour-launch{width:38px;height:38px;padding:0;align-self:center;justify-content:center;margin:0;border-radius:12px}
+#attendance .mast .tour-launch span{display:none}
+#attendance .mast .att-tools{display:flex;gap:8px;flex-wrap:nowrap;padding:0;margin:0;background:none;box-shadow:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+#attendance .mast .att-tools .btn{height:38px;margin:0;white-space:nowrap}
+#attendance .mast .practice{background:#ffffff7d;border:1px solid var(--line);font-size:.82rem}
+#attendance .mast .practice:hover{background:#fff}
+.att-state{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.82rem;margin-top:4px}
+#attendance .mast #cloudStatus{margin:0;padding:0;width:auto;max-width:none;overflow-wrap:anywhere}
+.class-meta{display:flex;gap:14px;align-items:center;min-width:0}
+.class-time{flex:none;min-width:5.1em;font-size:.84rem;text-align:right;font-variant-numeric:tabular-nums;line-height:1.35}
+.class-time b{font-weight:620}
+.class-time small{font-size:inherit;display:block;margin-top:3px}
+#attendance .roll-title:before{width:3px}
+#attendance .roll-title{padding-left:13px}
+#attendance .roll-title small{margin-top:3px}
+#attendance .mark-set{background:#e9eff1a3;padding:3px;border:1px solid #748b991c;box-shadow:inset 0 1px 2px #19344309}
+#attendance .roll-caption{padding:2px 0 8px}
+#attendance .pending{margin:8px 0 0;border-top:1px solid var(--line);padding:12px 0 0}
+#attendance .week-picker{margin:16px 0 10px}
+#attendance .subject-line{padding-block:12px;border-radius:12px}
+#attendance .subject-copy .advice:empty{display:none}
+#attendance .att-ring{width:50px}
+#attendance .att-ring:before{inset:3px}
+#attendance .att-ring strong{font-size:.78rem}
+@media(min-width:901px) and (max-width:1140px){
+ #attendance .mark-set button{padding-inline:7px;font-size:.77rem}
+ .class-meta{gap:9px}.class-time{font-size:.78rem}
+}
+@media(max-width:900px){#attendance .mast{max-width:750px;margin:auto;min-height:0;padding:16px 0;gap:8px}}
+@media(max-width:700px){
+ #attendance .mast .att-tools{width:100%;gap:6px}
+ #attendance .mast .att-tools .btn{padding:0 10px;font-size:.8rem;flex:1}
+ #attendance .mast .att-tools .setup{flex:1.2}
+ #attendance .mast .att-tools .extra-btn{flex:1.25}
+ .att-state{font-size:.77rem}
+}
+@media(max-width:570px){
+ #attendance .roll-row{padding:12px;gap:10px}
+ .class-time{font-size:.81rem}
+ #attendance .roll-caption{font-size:.8rem}
+ #attendance .register header{gap:7px}
+ #attendance .register h3{font-size:1rem}
+ #attendance .register header small{font-size:.71rem}
+ #attendance .mark-set button{font-size:.8rem}
+}
+@media(max-width:400px){
+ #attendance .mast .att-tools .btn{font-size:.73rem;padding:0 6px;gap:4px}
+ #attendance .mast .att-tools .btn .ico{width:14px}
+ #attendance .mast .att-tools .btn{white-space:normal;line-height:1.12}
+}
+@media(max-width:360px){
+ #attendance .mast .att-tools .btn .ico{display:none}
+ #attendance .roll-row{padding:10px 8px}
+ #attendance .roll-nav .att-link{padding:5px}
+}
+/* Handheld layout keeps a whole week available alongside the day agenda. */
+@media screen and (max-width:700px){
+ #timetable .appbar{height:51px;padding-inline:6px}
+ #timetable .segment [aria-pressed=true]{display:none}
+ #timetable .segment button{display:flex;gap:5px;width:auto;height:34px;padding:0 9px;border-radius:10px;background:var(--active);color:var(--accent)}
+ #timetable .segment button span{display:inline;font-size:.825rem;line-height:1.25}
+ #timetable .segment:after{display:none}
+ #timetable .controls{gap:2px}
+ #timetable .controls .icon{width:35px;height:36px;padding:0}
+ #timetable .controls #layers{display:none}
+ #timetable .batches{--left:66px;--tab:37px}
+ #timetable .batches button{height:30px}
+ #schedule.daily{padding:0 5px 4px;touch-action:pan-y pinch-zoom}
+ #schedule .day-pick{gap:4px;padding:10px 0 9px}
+ #schedule .day-pick button{position:relative;min-height:42px;border-radius:12px;font-size:.9rem;font-weight:600;color:var(--muted)}
+ #schedule .day-long{display:none}
+ #schedule .day-mini{display:inline}
+ #schedule.daily .agenda{background:transparent;box-shadow:none;animation:none}
+ #schedule.daily .day-row{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:5px 0;min-height:0}
+ #schedule.daily .period{font-size:.915rem;gap:3px;justify-content:end}
+ #schedule.daily .period span{font-size:.84rem}
+ #schedule.daily .period em{font-size:.68em;letter-spacing:0}
+ #schedule.daily .period b{letter-spacing:-.02em}
+ #schedule.daily .day-row:has(.live) .period{color:var(--accent)}
+ #schedule.daily .free{height:46px;border:1px dashed #5d818c54;border-radius:14px;color:var(--muted);padding-left:20px}
+ #schedule.daily .free span{font-size:.85rem}
+ #schedule.daily .agenda .stack{height:auto;gap:7px;grid-template-rows:auto auto}
+ #schedule.daily .day-row .session{--marker:13px;min-height:76px;padding:13px 12px 13px 26px;border-radius:16px;height:auto}
+ #schedule.daily .stack .session{min-height:70px}
+ #schedule.daily .agenda-info{display:grid;gap:5px;min-width:0;font-size:1.015rem;line-height:1.23}
+ #schedule.daily .agenda-info strong{font-weight:650;letter-spacing:-.025em}
+ #schedule.daily .agenda-info span{font-size:.835rem;line-height:1.38;color:var(--muted);font-weight:500}
+ #schedule.daily .session:before{width:4px;height:51%;max-height:42px}
+ #schedule.daily .lunch{margin:4px 0;gap:6px;font-size:.79rem;font-weight:600}
+ #schedule.daily .lunch span{font-weight:460}
+ #schedule.daily .lunch:before,#schedule.daily .lunch:after{margin:0 4px;background:#718e983a}
+ #schedule .week .session .micro{overflow-wrap:anywhere}
+ #schedule .week .session.Lab .micro span{font-weight:580}
+}
+@media screen and (max-width:399px){
+ #timetable .appbar{padding-inline:4px}
+ #timetable .segment button{padding:0 7px;gap:4px}
+ #timetable .controls .icon{width:32px}
+ #timetable .controls{gap:0}
+ #timetable .batches{--left:62px;--tab:34px}
+ #schedule.daily .day-row{grid-template-columns:58px minmax(0,1fr);gap:10px}
+ #schedule.daily .agenda-info{font-size:.97rem}
+ #schedule.daily .agenda-info span{font-size:.8rem}
+ #schedule.daily .period{font-size:.87rem}
+ #schedule.daily .day-row .session{--marker:10px;padding:12px 9px 12px 22px}
+}
+@media screen and (max-width:359px){
+ #timetable .batches{--left:55px;--tab:31px}
+ #timetable .controls .icon{width:29px}
+ #timetable .segment .ico{display:none}
+ #timetable .segment button span{font-size:.78rem}
+ #schedule.daily{padding-inline:2px}
+ #schedule.daily .day-row{grid-template-columns:54px minmax(0,1fr);gap:8px}
+ #schedule.daily .period,#schedule.daily .period span{font-size:.8rem}
+ #schedule.daily .agenda-info{font-size:.94rem}
+ #schedule.daily .agenda-info span{font-size:.78rem}
+}
+@media screen and (min-width:370px) and (max-width:570px){
+ #schedule .week .period b{font-size:.82rem}
+ #schedule .week .period span{font-size:.76rem}
+ #schedule .week .session .micro{font-size:clamp(12px,3.3vw,14px);gap:3px}
+ #schedule .week .session.Lab .micro{font-size:clamp(11.6px,3.05vw,13px)}
+ #schedule .week th button{font-size:.85rem}
+}
+/* Weekday controls share a raised surface in both views. */
+@media screen{
+ #schedule .week thead th{padding:9px calc(var(--gap)*.5) 8px;vertical-align:middle}
+ #schedule .week thead th:first-child{padding-left:calc(var(--gap)*.5 + 3px)}
+ #schedule .week thead th button,#schedule .day-pick button{
+  width:100%;border:1px solid #91acb6;background:#f9fcfdf2;color:#294452;
+  box-shadow:0 2px 3px #1c465115,inset 0 1px #fff;border-radius:11px;
+  font-weight:620;position:relative;transition:background-color .16s,border-color .16s,box-shadow .16s
+ }
+ #schedule .week thead th button{height:37px;min-height:37px;padding-inline:6px}
+ #schedule .day-pick{gap:clamp(5px,1.3vw,10px);padding-block:12px 8px}
+ #schedule .day-pick button{min-height:43px;padding-inline:0}
+ #schedule .week th.current button,#schedule .day-pick button[aria-current=true]:not([aria-pressed=true]){
+  border-color:#22877c;color:#095c54;background:#e1f5ef
+ }
+ #schedule .day-pick button[aria-pressed=true]{
+  background:var(--primary-bg);border-color:#095e55;color:white;box-shadow:inset 0 1px #ffffff38,0 2px 5px #13534d36
+ }
+ #schedule .day-pick button[aria-current=true]:after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:currentColor;bottom:4px;left:calc(50% - 2px)}
+ #schedule :is(.day-pick,.week thead) button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+ #schedule :is(.day-pick,.week thead) button:active{box-shadow:inset 0 1px 5px #143d5133}
+ .att-orbit{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);overflow:visible;fill:none;pointer-events:none}
+ .att-orbit rect{display:none;stroke-linecap:round}
+ @media(prefers-reduced-motion:no-preference){
+  [data-flow=on] .att-orbit rect{display:block;animation:aroundAttendance 4.6s linear infinite}
+  .att-orbit .trail{stroke:#06b99c;stroke-width:4;stroke-dasharray:28 72;opacity:.64;filter:blur(2px)}
+  .att-orbit .beam{stroke:#008c76;stroke-width:2.15;stroke-dasharray:17 83;stroke-dashoffset:-9}
+  .att-orbit .tip{stroke:#32dcbb;stroke-width:2.3;stroke-dasharray:5 95;stroke-dashoffset:-22}
+ }
+}
+@keyframes aroundAttendance{to{stroke-dashoffset:var(--lap,-100)}}
+.att-orbit .beam{--lap:-109}.att-orbit .tip{--lap:-122}
+@media screen and (hover:hover){
+ #schedule .week thead th button:hover,#schedule .day-pick button:not([aria-pressed=true]):hover{
+  background:#e3f4f0;border-color:#238878;color:#075c50;box-shadow:0 2px 6px #184b4a22
+ }
+}
+@media screen and (max-width:700px){
+ #schedule .week thead th button{height:40px;padding-inline:0;font-size:clamp(.72rem,3.65vw,.9rem);border-radius:9px}
+ #schedule .week thead th:first-child{padding-left:0}
+ #schedule .day-pick button{font-size:clamp(.8rem,3.9vw,.94rem)}
+}
+@media (forced-colors:active){
+ .att-orbit{display:none}
+ #schedule .day-pick [aria-pressed=true]{outline:2px solid Highlight}
+}
 @media screen and (prefers-reduced-transparency:reduce),screen and (prefers-contrast:more),screen and (forced-colors:active){
  #phase4 :is(#schedule .session,#attendance .roll-row,#attendance .att-card,#attendance .att-tools,#timetable .appbar,#timetable .planner){
   -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--paper);border:1px solid var(--muted);box-shadow:none
@@ -1520,6 +1622,166 @@ main>section#attendance:not([hidden]){animation:none}
 .select-course:has(:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
 #startCourses .btn{width:100%;min-height:46px}
 @media(max-height:680px){#startCourses .select-course{padding-block:7px;margin-top:5px}.course-setup .modal-head{padding-top:13px}#startCourses fieldset{margin-bottom:11px}}
+/* Shared frosted surface for dialogs, hints and pickers. */
+@media screen{
+ :root{
+  --pane:linear-gradient(145deg,#ffffff38,transparent 46%,#a6d4cf14),#eaf3f2bf;
+  --pane-edge:1px solid #ffffffc9;
+  --pane-depth:inset 0 1px #fff9,inset 0 -1px #ffffff54,0 0 0 1px #102b3213,0 24px 65px -18px #102e3350,0 6px 20px -10px #152f3530;
+  --glass-option:#ffffffbd;--glass-border:#56787935;
+  --choice-bg:linear-gradient(118deg,#ffffff26,transparent 78%),#0c9e8523;
+  --choice-rim:#278b7d;--choice-text:#075f56;
+ }
+ #panel,#panel.welcome-panel,#guide-tip,#toast,#course-peek{
+  --line:#657f843d;--rule:#7b969832;--soft:#ffffff65;
+  color:var(--ink);background:var(--pane);border:var(--pane-edge);
+  box-shadow:var(--pane-depth);background-clip:padding-box;
+  -webkit-backdrop-filter:blur(25px) saturate(125%);backdrop-filter:blur(25px) saturate(125%)
+ }
+ #panel,#panel #hits,#panel #courseChoices{scrollbar-width:thin;scrollbar-color:#3c595e50 transparent}
+ #panel{border-radius:25px;max-height:min(93dvh,calc(100dvh - 20px))}
+ #panel::backdrop{background:#0c242b5b;-webkit-backdrop-filter:blur(6px) saturate(85%);backdrop-filter:blur(6px) saturate(85%)}
+ .awaiting-entry #panel::backdrop{
+  background:linear-gradient(125deg,#16373946,#1833385c);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)
+ }
+ #panel .modal-head{background:none;isolation:isolate}
+ #panel .modal-head h2{font-weight:650}
+ #panel[data-scrolled="yes"] .modal-head:before{
+  content:"";position:absolute;z-index:-1;inset:0 -12px 0;pointer-events:none;
+  border-radius:0 0 12px 12px;background:#e4efeeed;border-bottom:1px solid #66888334;
+  -webkit-backdrop-filter:blur(17px);backdrop-filter:blur(17px)
+ }
+ #panel .modal-head .close,#panel.welcome-panel .close{
+  color:#172d32;background:#3658570d;border:1px solid #3558580f;box-shadow:inset 0 1px #ffffff45
+ }
+ #panel .modal-head .close:hover{background:#ffffffae}
+ #panel.welcome-panel{border-radius:28px;--pane:linear-gradient(138deg,#ffffff6b,transparent 52%,#bce8dc33),#ecf6f4ab}
+ #panel.welcome-panel h2{gap:14px;font-size:clamp(1.46rem,5.8vw,1.7rem)}
+ #panel .welcome-inner>p:first-child{margin:10px auto 23px;line-height:1.45;text-wrap:balance}
+ #panel .welcome-inner>button{border-radius:14px;font-weight:590}
+ #panel .welcome-google{background:#ffffffce;border:1px solid #ffffffdc;box-shadow:inset 0 1px white,0 1px 3px #18393715}
+ #panel .welcome-google:disabled{background:#ffffff75;color:#4c6268;opacity:1;box-shadow:none;border-color:#ffffff87}
+ #panel .welcome-guest{background:var(--choice-bg);color:var(--choice-text);border:1px solid #2485749e;box-shadow:inset 0 1px #ffffff5c}
+ #panel .welcome-google:enabled:hover{background:white}
+ #panel .welcome-guest:hover{background:#0b937b2d;border-color:var(--choice-rim)}
+ #panel .welcome-crest{filter:drop-shadow(0 2px 6px #193c3615)}
+ #panel:has(#preferences){width:min(512px,94%)}
+ #panel .choices{gap:9px}
+ #panel .choices span,#panel .option,#panel .select-course,#panel .slot-options button,#panel .durations button{
+  border:1px solid var(--glass-border);background:var(--glass-option);color:var(--ink);
+  box-shadow:inset 0 1px #ffffff91,0 1px 2px #1b373a09;
+  transition:background-color .16s,border-color .16s,box-shadow .16s,color .16s
+ }
+ #panel .choices span{display:grid;place-items:center;padding:9px 3px;border-radius:11px;min-height:44px;background:#ffffff26}
+ #panel :is(.option,.select-course){border-radius:15px;padding:13px 14px;gap:13px;font-weight:570}
+ #panel label.option,#panel .select-course{border-color:#ffffffb3}
+ #panel label.option small,#panel .select-course small,#panel .result small{font-weight:450;color:var(--muted)}
+ #panel .select-course small{margin:3px 0 0;font-size:.82rem}
+ #panel legend,#panel .roll-form label{color:var(--muted)}
+ #panel input:is([type=radio],[type=checkbox]){accent-color:#0b766a}
+ #panel label:is(.option,.select-course):has(input:focus-visible),#panel .choices input:focus-visible+span{outline:2px solid var(--focus);outline-offset:2px}
+ #panel label:is(.option,.select-course)>input:focus-visible{outline:0}
+ #panel :is(.option,.select-course):hover,#panel .choices label:hover span,
+ #panel :is(.durations,.slot-options) button:hover{border-color:#58988e;background-color:#ffffffd9}
+ #panel :is(.option,.select-course):has(input:checked),#panel .choices input:checked+span,
+ #panel .result[aria-pressed=true],#panel :is(.durations,.slot-options,.time-tabs,.meridian) button[aria-pressed=true],
+ #panel #courseChoices button[aria-pressed=true]{
+  background:var(--choice-bg);border-color:var(--choice-rim);color:var(--choice-text);
+  box-shadow:inset 0 1px #ffffff63,0 1px 4px #18675e0a
+ }
+ #panel .display-prefs{display:flex;gap:7px;flex-wrap:wrap}
+ #panel .display-prefs label{flex:auto;padding:9px 8px;justify-content:center;gap:6px;background:#ffffff57;
+  border:1px solid var(--glass-border);border-radius:11px;font-weight:530;font-size:.82rem;white-space:nowrap}
+ #panel .display-prefs input{width:16px;height:16px}
+ #panel .display-prefs label:has(:checked){border-color:var(--choice-rim);color:var(--choice-text);background:var(--choice-bg)}
+ #panel .primary-btn{border:1px solid #18524e1a;box-shadow:inset 0 1px #ffffff26,0 3px 9px #1f544e1f}
+ #panel .primary-btn:disabled{color:var(--muted);background:#ffffff40;box-shadow:none}
+ #panel .field,#panel #pickCourse,#panel .find-course :is(label,button),#panel .roll-form select,
+ #panel .roll-form input:is([type=number],[type=date]){border-color:var(--glass-border);background-color:var(--glass-option);box-shadow:inset 0 1px #ffffffbd}
+ #panel .field:focus-within{border-color:var(--choice-rim);box-shadow:0 0 0 3px var(--tint)}
+ #panel :is(.time-tabs,.meridian){background:#416d6812;box-shadow:inset 0 1px 3px #27534c14}
+ #panel :is(.time-tabs,.meridian) button,#panel #courseChoices button{border:1px solid transparent}
+ #panel #extraSummary{background:#ffffff68;border:1px solid #ffffff80}
+ #panel .result:not(.option),#panel .unit,#panel .meetings{
+  background:#ffffff85;border:1px solid #ffffff9c;box-shadow:0 1px 2px #213c390a
+ }
+ #panel .result:not(.option){margin-block:6px}
+ #panel .result:not(.option):hover,#panel .unit:hover,#panel .meetings:hover{background:#ffffffbf}
+ #panel .unit:has(input:checked){background:var(--choice-bg);border-color:#278b7d82}
+ #panel.drawer{max-height:100dvh;border-radius:24px 0 0 24px;border-width:0 0 0 1px}
+ #panel .course-tabs button:not([aria-pressed=true]){color:#435e62}
+ #guide-tip{--pane:linear-gradient(125deg,#ffffffbf,#e9f5f2d9)}
+ #course-peek,#toast{--pane:#f6fcfbdc;box-shadow:inset 0 1px white,0 3px 15px #243b4126;border-color:#8da7a967}
+}
+@media screen and (min-width:571px) and (max-height:790px){
+ #panel:has(#preferences){padding-bottom:18px}
+ #panel:has(#preferences) .modal-head{padding:15px 0 13px}
+ #preferences fieldset{margin-bottom:14px}
+ #preferences .option{padding-block:11px}
+}
+@media screen and (min-width:571px) and (max-height:700px){
+ #preferences .option{padding-block:9px}
+ #preferences fieldset{margin-bottom:10px}
+ #preferences legend{margin-bottom:6px}
+}
+@media screen and (max-width:570px){
+ #panel.drawer{border-radius:0;border:0}
+ #panel .display-prefs{display:block}
+ #panel .display-prefs label{justify-content:flex-start;padding:11px 12px;gap:10px;font-size:.92rem;margin-top:6px}
+ #panel .choices{gap:6px}
+ #panel :is(.option,.select-course){padding:11px 12px;gap:10px}
+ #panel .welcome-inner>p:first-child{font-size:.91rem;margin-bottom:19px}
+}
+@media screen and (max-height:680px){
+ #panel .select-course{padding:8px 10px}
+ #panel .welcome-inner>p:first-child{margin:8px auto 13px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #panel,#panel.welcome-panel,#guide-tip,#toast,#course-peek{background:#ebf4f2}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+ #panel,#panel.welcome-panel,#guide-tip,#toast,#course-peek{
+  --glass-option:white;--choice-bg:#d8f0e9;--glass-border:#5b7075;
+  background:#f5faf9;box-shadow:none;border:1px solid currentColor;-webkit-backdrop-filter:none;backdrop-filter:none
+ }
+ #panel .choices input:checked+span,#panel label:has(input:checked){outline:2px solid currentColor;outline-offset:-3px}
+}
+@media screen{
+ #attendance-link{color:#064f48;box-shadow:inset 0 0 0 1px #0e917d87,0 1px 5px #22776912}
+ #attendance-link:not([aria-current=page]){background:linear-gradient(120deg,#e2f6ef,#c6ede4)}
+ #attendance-link:hover{background:#c5efe3}
+ #attendance-link[aria-current=page]{color:#06584f}
+ #attendance-link .new-tag{
+  display:inline-flex;align-items:center;justify-content:center;padding:3px 5px;
+  font-size:9px;line-height:1;font-weight:740;letter-spacing:.04em;color:white;
+  background:#067363;border-radius:5px;box-shadow:inset 0 1px #ffffff25;pointer-events:none
+ }
+ #attendance-link .att-icon{display:inline-flex;flex:none}
+ @media(max-width:800px){
+  .top-in .primary #attendance-link{gap:5px;padding-inline:7px}
+  #attendance-link .new-tag{font-size:8px;padding:3px 4px}
+ }
+ @media(max-width:359px){
+  .top-in .primary #attendance-link{padding-inline:2px;gap:4px}
+ }
+ #startCourses .choices{margin-top:8px}
+ #panel.course-setup .modal-head{padding-block:18px 11px}
+ #startCourses .select-course{padding:10px 12px}
+ #startCourses legend{font-size:.94rem}
+ #startCourses .choices span{min-height:45px}
+ .guide-actions .guide-go:only-child{margin:0 0 0 auto;padding-inline:16px}
+ body.tour-required{overflow:hidden}
+ body.tour-required #guide-tip{max-height:calc(100dvh - 16px)}
+ body.tour-required .batches [data-batch=all]{opacity:.55;cursor:default}
+ @media(max-height:730px){
+  #panel.course-setup{padding-bottom:15px}
+  #panel.course-setup .modal-head{padding-block:12px 9px}
+  #startCourses fieldset{margin-bottom:11px}
+  #startCourses .select-course{margin-top:6px;padding-block:7px}
+  #startCourses .select-course small{margin-top:1px}
+ }
+}
 </style>
 </head>
 <body>
@@ -1531,18 +1793,21 @@ main>section#attendance:not([hidden]){animation:none}
 <nav class="primary" aria-label="Main">
 
  <a href="#timetable" id="time-link"><i data-icon="calendar"></i>Timetable</a>
- <a href="#attendance" id="attendance-link"><i data-icon="rollcheck"></i>Attendance</a>
+ <a href="#attendance" id="attendance-link"><span class="att-icon"><i data-icon="rollcheck"></i></span>Attendance<span class="new-tag" aria-hidden="true">NEW</span><svg class="att-orbit" aria-hidden="true" focusable="false">
+  <rect class="trail" width="100%" height="100%" rx="9" pathLength="100"/>
+  <rect class="beam" width="100%" height="100%" rx="9" pathLength="100"/>
+  <rect class="tip" width="100%" height="100%" rx="9" pathLength="100"/>
+ </svg></a>
 </nav>
 <div class="tools"><button class="btn login" id="login" data-act="account" aria-label="Sign in">Sign in</button>
  <button class="icon" data-act="search" aria-label="Search courses and topics" title="Search courses and topics (Ctrl + K)"><i data-icon="search"></i></button>
- <button class="icon" id="theme" data-act="theme"></button>
- <button class="btn export" data-act="export" aria-label="Export timetable" title="Export timetable"><i data-icon="share"></i><span>Export</span></button>
+ <button class="btn export" data-act="print" aria-label="Print timetable or save as PDF" title="Print or save as PDF"><i data-icon="printer"></i><span>Print</span></button>
 </div></div></header>
 <main class="wrap">
 <section id="timetable" aria-label="Division A timetable">
  <div class="mast">
   <div class="heading">
-   <div class="headline"><h1 id="heading">Weekly timetable</h1></div>
+   <div class="headline"><h1 id="heading" aria-live="polite">Weekly timetable</h1></div>
    <p><span>Electrical Engineering</span><i></i><span>Semester 4</span><i></i><strong>Division A</strong></p>
   </div>
   <button class="btn tour-launch" id="quickTour" type="button" data-guide="replay" aria-label="Quick tour" title="Replay the timetable tour"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.5-3.5z" stroke-linejoin="round" fill="currentColor"/></svg><span>Quick tour</span></button>
@@ -1572,7 +1837,7 @@ main>section#attendance:not([hidden]){animation:none}
  <div id="legend" aria-label="Highlight a subject"></div>
 </section>
 <section id="attendance" aria-label="Attendance" hidden></section>
-<footer><span>SVNIT Surat · Electrical Engineering</span><button id="motion" class="plain" data-act="motion" title="Toggle motion until the next refresh"></button><span>Designed by <b>Suryaprakash Tiwari</b></span></footer>
+<footer><span>SVNIT Surat · Electrical Engineering</span></footer>
 </main>
 <div id="course-peek" aria-hidden="true" hidden></div>
 <div id="guide-ring" hidden aria-hidden="true"></div>
@@ -2318,16 +2583,12 @@ const paths = {
  chart:'M4 20h16M6 16v-4m6 4V5m6 11V9',
  expand:'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5',
  shrink:'M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5',
- notes:'M5 3h14v13l-5 5H5zM14 21v-5h5M9 8h6m-6 4h4',
  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M7 14h2m3 0h1m3 0h1M7 17h2m3 0h1',
  book:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',
  users:'M15.5 20v-1.5A4.5 4.5 0 0 0 11 14H6a4.5 4.5 0 0 0-4.5 4.5V20M12 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM16 4.2a3.5 3.5 0 0 1 0 6.6M18 14.5q4 1 4 5.5',
  left:'m14.5 6-6 6 6 6', right:'m9.5 6 6 6-6 6',down:'m6 9 6 6 6-6',
  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  list:'M3 5h.5M8 5h13M3 12h.5M8 12h13M3 19h.5M8 19h13',
- share:'M12 15V3m-5 5 5-5 5 5M5 11H4a1 1 0 0 0-1 1v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a1 1 0 0 0-1-1h-1',
- moon:'M20.8 14A9.1 9.1 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z',
- sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
  info:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0ZM12 11v5m0-9v.2',
  clock:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0ZM12 6v6l4 2',
  pin:'M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0ZM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
@@ -2378,7 +2639,7 @@ function cloudBadge(){
  const link=$('#attendance-link'),locked=!cloudReady();
  if(link.dataset.locked!==String(locked)){
    link.dataset.locked=String(locked);
-   link.innerHTML=icon(locked?'padlock':'rollcheck')+'Attendance';
+   $('.att-icon',link).innerHTML=icon(locked?'padlock':'rollcheck');
    link.title=locked?'Sign in with your SVNIT Google account':'Open attendance';
    link.setAttribute('aria-label',locked?'Attendance, sign-in required':'Attendance');
  }
@@ -2386,7 +2647,7 @@ function cloudBadge(){
  login.title=account?'Manage account':'Sign in with Google';
  login.setAttribute('aria-label',login.title);
  if(status){
-  status.innerHTML=cloudState+(cloudError?' · '+esc(cloudError):'');
+  status.innerHTML=(cloudState==='Saved to account'?'Saved':cloudState)+(cloudError?' · '+esc(cloudError):'');
   status.classList.toggle('warn',!!cloudError);
  }
 }
@@ -2419,17 +2680,17 @@ function requestAttendance(intent){
 }
 function welcomePanel(message=''){
  const required=!!attendanceIntent,ready=!!authClient;
- const hint=message||(!ready?(cloudError||(cloudState==='Connecting'?'Connecting to Google…':'Open the published website to sign in with Google.')):'');
+ const hint=message||(!ready?(cloudError||(cloudState==='Connecting'?'Connecting to Google…':'Sign in on the live site.')):'');
  const logo=esc($('.brand img').getAttribute('src')||'');
- modal(`<img class="welcome-crest" alt="" width="58" height="56" src="${logo}"><span class="welcome-school">SVNIT Surat</span><span>${required?'Sign in for attendance':'Welcome to Semester 4'}</span>`,
+ modal(`<img class="welcome-crest" alt="" width="58" height="56" src="${logo}"><span>${required?'Sign in for attendance':'Welcome'}</span>`,
  `<div class="welcome-inner">
- <p>${required?'Use your SVNIT Google account to open Attendance.':'Sign in with your SVNIT Google account to track attendance and extra lectures across devices.'}</p>
+ <p>${required?'Use your SVNIT Google account.':'Use your SVNIT email to track attendance.'}</p>
  <button class="welcome-google" type="button" data-act="google" ${ready?'autofocus':'disabled'}>
  <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19"><path fill="#4285F4" d="M22.6 12.24c0-.78-.07-1.53-.2-2.24H12v4.24h5.94a5.07 5.07 0 0 1-2.2 3.34v2.76h3.56c2.08-1.92 3.3-4.74 3.3-8.1Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.99.66-2.25 1.05-3.72 1.05-2.86 0-5.29-1.93-6.16-4.53H2.17v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.1A6.61 6.61 0 0 1 5.5 12c0-.73.12-1.44.34-2.1V7.06H2.17a11 11 0 0 0 0 9.88Z"/><path fill="#EA4335" d="M12 5.37c1.62 0 3.07.56 4.21 1.65l3.15-3.15A10.57 10.57 0 0 0 12 1a11 11 0 0 0-9.83 6.06L5.84 9.9C6.71 7.3 9.14 5.37 12 5.37Z"/></svg>
  Sign in with Google</button>
  ${hint?'<p class="welcome-help" role="status">'+esc(hint)+'</p>':''}
  <button type="button" class="welcome-guest" data-act="close">${required?'Back to timetable':'Continue as guest'}</button>
- <small>Explore the timetable and syllabi without signing in.</small></div>`,'welcome-panel');
+ </div>`,'welcome-panel');
 }
 function firstSession(user){
  if(!awaitingFirstSession)return switchUser(user);
@@ -2442,7 +2703,7 @@ function firstSession(user){
 
 function accountPanel(){
  if(!account){welcomePanel();return}
- const controls='<b>'+esc(account.email)+'</b><p>Only attendance, extra lectures and attendance settings sync to your account. Sign out on shared devices.</p>';
+ const controls='<b>'+esc(account.email)+'</b><p>Attendance, extra lectures and settings sync here. Sign out on shared devices.</p>';
  modal('Student account','<div class="prose">'+controls+'<p>'+esc(cloudState)+' '+esc(cloudError)+'</p></div>'+
  (dirty?'<button class="btn primary-btn" data-act="retrySave">Retry save</button>':'')+
  '<button class="option result" data-act="refreshLogin">Reload from account</button><button class="option result" data-act="logout">Sign out</button>');
@@ -2500,7 +2761,8 @@ async function pushBook(){
 }
 async function switchUser(user){
  if(guideDemo||guideIndex>=0||guideTimer)endGuide();
- const interactive=explicitLogin;
+ returnToRegister=false;
+ const interactive=explicitLogin,leavingAttendance=!user&&currentTab==='#attendance';
  explicitLogin=false;
  const token=++generation;
  loadingAccount=!!user;
@@ -2509,17 +2771,17 @@ async function switchUser(user){
  if(panel.open){panel.className='';panel.close()}
  account=null;currentRef=null;confirmed=null;dirty=false;sending=false;
  if(!user&&!entryPending)applySavedCourses();
- book=blankBook();rehearsal=null;attendancePane='classes';subjectKind='regular';lastBulk=null;progress={};notes={};chosenDate=bounds(rollToday());
+ book=blankBook();rehearsal=null;attendancePane='classes';subjectKind='regular';lastBulk=null;progress={};chosenDate=bounds(rollToday());
  $('#topicBody')?.replaceChildren();panel.innerHTML='';$('#attendance').innerHTML='';
  cloudMessage(user?'Loading attendance…':'Signed out');render();
- if(!user){if(entryPending)welcomeOrResume();return}
+ if(!user){if(entryPending)welcomeOrResume();else if(!setupReady()||!tourComplete)enterTimetable();else if(leavingAttendance)flyCards();return}
  try{
   const id=await user.getIdTokenResult();
   if(token!==generation)return;
   if(!collegeEmail(user.email)||!user.emailVerified||id.signInProvider!=='google.com'){
    returnPublic();
    await authAPI.signOut(authClient);
-   notify('Please use a verified SVNIT Google account.');return;
+   notify('Use a verified SVNIT Google account.');return;
   }
   account=user;cloudBadge();
   const ref=cloudAPI.doc(cloudDB,'attendanceS4',user.uid);
@@ -2527,21 +2789,24 @@ async function switchUser(user){
   if(token!==generation)return;
   const data=snap.exists()?validateBook(snap.data()):blankBook();
   currentRef=ref;confirmed=copyData(data);book=data;freshRegister=!snap.exists();
-  if(!entryPending){if(!stored(courseKey(),null)&&confirmedKey==='courses-v1-guest'&&validChoice(prefs))rememberCourses();applySavedCourses()}
+  if(!entryPending){if(!stored(courseKey(),null)&&confirmedKey==='courses-v1-guest'&&validBatch(personalBatch)&&hasCourses(prefs))rememberCourses();applySavedCourses()}
   const destination=attendanceIntent;
   attendanceIntent='';loadingAccount=false;
   if(destination==='page')currentTab='#attendance';
   chosenDate=bounds(rollToday());cloudMessage('Saved to account');render();
-  if(destination==='tour'){visitStarted=true;showGuide(5)}
+  if((destination==='page'||destination==='tour')&&(!setupReady()||!tourComplete)){
+    returnToRegister=true;currentTab='#timetable';render();enterTimetable();
+  }
+  else if(destination==='tour'){visitStarted=true;showGuide(5)}
   else if(destination==='page')startAttendanceTour(interactive);
-  else if(!visitStarted)enterTimetable();
+  else if(!visitStarted||!setupReady()||!tourComplete)enterTimetable();
  }catch{
   if(token===generation){loadingAccount=false;cloudMessage('Unable to load','Check network and database rules.');render();accountPanel()}
  }
 }
 async function initLogin(){
  cloudBadge();if(!connected){welcomeOrResume();return}
- if(location.protocol==='file:'){cloudMessage('Local preview','Use the published GitHub Pages link for Google sign-in. Attendance requires sign-in.');welcomeOrResume();return}
+ if(location.protocol==='file:'){cloudMessage('Local preview','Sign in on GitHub Pages.');welcomeOrResume();return}
  try{
   const [app,auth,db]=await Promise.all([
    import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js'),
@@ -2571,17 +2836,17 @@ async function loginAction(act){
     const hint={
       'auth/unauthorized-domain':'Add this hostname to Firebase Authentication → Settings → Authorized domains.',
       'auth/operation-not-allowed':'Enable the Google provider in Firebase Authentication.',
-      'auth/popup-blocked':'Allow pop-ups for this site, then try again.',
-      'auth/network-request-failed':'Check your internet connection and try again.',
-      'auth/invalid-api-key':'The project’s Firebase web configuration needs checking.'
-    }[e.code]||'Try again or ask the site owner to check Firebase Authentication.';
+      'auth/popup-blocked':'Allow pop-ups and try again.',
+      'auth/network-request-failed':'Check your connection and try again.',
+      'auth/invalid-api-key':'Check the Firebase web settings.'
+    }[e.code]||'Try again or contact the site owner.';
     cloudMessage('Sign-in failed',hint);
     if(!account&&panel.open&&panel.querySelector('[data-act="google"]'))welcomePanel(hint);}
   return;
  }
  if(sending){notify('Wait for the current save to finish.');return}
  if(dirty&&!abandon){
-  modal('Unsaved attendance','<p>Unsaved changes will be lost. Go back to retry the save.</p><button class="btn primary-btn" data-act="close">Go back</button><button class="option result" data-act="discard" data-then="'+act+'">Discard unsaved changes and continue</button>');return;
+  modal('Unsaved attendance','<p>Go back to save your changes.</p><button class="btn primary-btn" data-act="close">Go back</button><button class="option result" data-act="discard" data-then="'+act+'">Discard changes</button>');return;
  }
  abandon=false;
  try{if(act==='logout')await authAPI.signOut(authClient);else if(act==='refreshLogin')await switchUser(authClient.currentUser)}
@@ -2592,25 +2857,18 @@ window.addEventListener('online',()=>{if(dirty&&!sending)pushBook()});
 
 const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('phase4-'+key))??fallback}catch{return fallback}};
 function save(key,value){
-  if(connected&&['notes','progress'].includes(key))return;
+  if(connected&&key==='progress')return;
   try{localStorage.setItem('phase4-'+key,JSON.stringify(value))}catch{notify("Changes will last for this visit only.")}
 }
 let prefs=stored('division-A',{batch:'all',elective:'all',honors:true});
 if(!['all',...Object.keys(plan.labs)].includes(prefs.batch))prefs.batch='all';
 if(!['all',...Object.keys(plan.electives)].includes(prefs.elective))prefs.elective='all';
-let progress=connected?{}:stored("progress",{}),dark=stored("theme-v3",false),week=null,entryPending=true;
+let progress=connected?{}:stored("progress",{}),week=null,entryPending=true;
 let timer;
 function notify(message){
   clearTimeout(timer);$('#toast').textContent=message;$('#toast').hidden=false;
   timer=setTimeout(()=>$('#toast').hidden=true,3400);
 }
-function theme(){
-  document.documentElement.dataset.theme=dark?'dark':'light';
-  $('#theme').innerHTML=icon(dark?'sun':'moon');
-  $('#theme').title='Switch to '+(dark?'light':'dark')+' mode';
-  $('#theme').setAttribute('aria-label',$('#theme').title);
-}
-theme();
 const dayMS=86400000;
 const ist=()=>new Date(Date.now()+330*60000);
 const dayOf=d=>(d.getUTCDay()+6)%7;
@@ -2622,16 +2880,13 @@ const fmt=(t,ampm=true)=>((Number(t.slice(0,2))%12)||12)+t.slice(2)+(ampm?(mins(
 function range(times){
   return fmt(times[0],(mins(times[0])<720)!=(mins(times[1])<720))+' – '+fmt(times[1]);
 }
-let today=ist(),start=monday(today),picked=dayOf(today)<5?dayOf(today):0,view='week';
-const dateAt=(idx,base=start)=>new Date(base+idx*dayMS);
+const handset=matchMedia('(max-width:700px)');
+const defaultLayout=()=>handset.matches?'day':'week';
+let today=ist(),start=monday(today),picked=dayOf(today)<5?dayOf(today):0,view=defaultLayout();
 const inWeek=()=>start===monday(today);
 const isLive=s=>(!academicNote(rollToday(),book.config)||book.overrides[rollToday()]==='on')&&book.overrides[rollToday()]!=='off'&&inWeek()&&s.day===dayOf(today)&&mins(plan.periods[s.index][0])<=timeOf(today)&&timeOf(today)<mins(plan.periods[s.index][1]);
 let currentTab=location.hash==='#study'?'#attendance':location.hash;
 
-function weekLabel(){
-  const a=dateAt(0), b=dateAt(4), sameYear=a.getUTCFullYear()===b.getUTCFullYear();
-  return months[a.getUTCMonth()]+' '+a.getUTCDate()+(sameYear?'':', '+a.getUTCFullYear())+' – '+(a.getUTCMonth()===b.getUTCMonth()?'':months[b.getUTCMonth()]+' ')+b.getUTCDate()+', '+b.getUTCFullYear();
-}
 const batchText=()=>prefs.batch==='all'?'A1 + A2':prefs.batch;
 const shared=s=>s.options?.length>1;
 const abbr=s=>shared(s)?'Elective':COURSES[s.code].abbr;
@@ -2706,7 +2961,7 @@ function weekTable(){
 }
 function dayView(){
  let list=week[picked]||[];
- return `<div class="day-pick">${week.map((_,i)=>`<button data-day="${i}" aria-label="${days[i]}" aria-pressed="${picked===i}"><span class="day-long">${days[i]}</span><span class="day-mini">${days[i].slice(0,3)}</span></button>`).join('')}</div>
+ return `<div class="day-pick" role="group" aria-label="Weekday">${week.map((_,i)=>`<button data-day="${i}" aria-label="${days[i]}" aria-current="${dayOf(today)===i}" aria-pressed="${picked===i}"><span class="day-long">${days[i]}</span><span class="day-mini">${days[i].slice(0,3)}</span></button>`).join('')}</div>
  <div class="agenda">${list.map((s,i)=>`${i===plan.lunchAfter?lunch():''}<div class="day-row">${timeLabel(i)}${cell(s)}</div>`).join('')}</div>`;
 }
 function highlight(){
@@ -2724,14 +2979,15 @@ $('#timetable').classList.toggle('one-day',view==='day');
  for(let mode of ['week','day'])$('.segment [data-act="'+mode+'"]').setAttribute('aria-pressed',mode===view);
  $('#schedule').className=view==='week'?'sheet':'daily';
  $('#schedule').innerHTML=view==='week'?weekTable():dayView();
- const keys=[...new Set(allSlots(week).map(s=>shared(s)?'elective':s.code))];
+ const keys=[...new Set(allSlots(view==='day'?[week[picked]]:week).map(s=>shared(s)?'elective':s.code))];
+ if(spot&&!keys.includes(spot))spot='';
  $('#legend').innerHTML=keys.map(k=>`<button class="${k==='elective'?'rose':COURSES[k].color}" data-spot="${k}" title="Highlight ${k==='elective'?'electives':COURSES[k].title}"><i></i>${k==='elective'?'Elective':COURSES[k].abbr}<span class="keyname">${k==='elective'?'SEM / DSP / EAM':COURSES[k].short}</span></button>`).join('');
  highlight();
 }
 function openSlot(s,next){
  if(next&&s.parallel){chooseLab(s);return}
  if(shared(s)){
-    modal('Department elective',`<p class="secondary">${days[s.day]} · ${range(plan.periods[s.index])} · ${s.slot}</p><p>Choose a subject to view its syllabus.</p>${s.options.map(k=>`<button class="option result ${COURSES[k].color}" data-code="${k}" data-entry="${s.day}-${s.index}"><span class="symbol">${icon(COURSES[k].icon)}</span><span>${COURSES[k].title}<small>${k} · ${plan.electives[k].join(' · ')}</small></span></button>`).join('')}<button class="btn primary-btn" data-act="settings">Set my elective</button>`);
+    modal('Department elective',`<p class="secondary">${days[s.day]} · ${range(plan.periods[s.index])} · ${s.slot}</p><p>Pick a subject for the syllabus.</p>${s.options.map(k=>`<button class="option result ${COURSES[k].color}" data-code="${k}" data-entry="${s.day}-${s.index}"><span class="symbol">${icon(COURSES[k].icon)}</span><span>${COURSES[k].title}<small>${k} · ${plan.electives[k].join(' · ')}</small></span></button>`).join('')}<button class="btn primary-btn" data-act="settings">Set my elective</button>`);
  }else showCourse(s.code,s);
 }
 function chooseLab(s){
@@ -2739,7 +2995,7 @@ function chooseLab(s){
 }
 function chooseLayer(){
  const rows=[['All','All classes','layers'],['Lecture','Lectures','book'],['Tutorial','Tutorials','sigma'],['Lab','Labs','lab'],['Honors','Honors','chip']];
- modal('Timetable layers',`<p class="secondary">Highlight a class type while keeping its time and day in view.</p>`+rows.map(([val,label,symbol])=>{
+ modal('Timetable layers',`<p class="secondary">Choose what to highlight.</p>`+rows.map(([val,label,symbol])=>{
    const n=allSlots(week).filter(s=>val==='All'||s.type===val).length;
    return n?`<button class="option result" data-layer="${val}" aria-pressed="${layer===val}">${icon(symbol)}<span>${label} · ${n}</span>${layer===val?icon('check'):''}</button>`:'';
  }).join(''));
@@ -2763,7 +3019,6 @@ function matches(code,query) {
   if(idx>=0)return {topic:idx};
   return null;
 }
-let notes=connected?{}:stored('notes',{});
 // The calendar is independent of the replaceable weekly pattern. All dates use IST.
 const defaultTerm={first:'2027-01-04',last:'2027-04-23',mid1:'2027-03-08',mid2:'2027-03-15',practical:'2027-04-19',final1:'2027-04-26',final2:'2027-05-01'};
 let book=blankBook();
@@ -2883,7 +3138,7 @@ function courseChoices(exclude='',query='',selected=''){
        <b>${k}</b><span>${c.title}<small>${c.abbr}</small></span>
        ${selected===k?icon('check'):''}</button>`;
    }).join('')}</section>`;
- }).join('')||'<p class="secondary" role="status">No matches. Try a course code or a shorter name.</p>';
+ }).join('')||'<p class="secondary" role="status">Try a name or course code.</p>';
 }
 function courseBrowser(exclude=''){
  return `<section id="coursePicker" aria-label="Choose a course" hidden>
@@ -2937,7 +3192,7 @@ function replacementForm(s){
  <p class="extra-intro">${nameOf(s)} · ${nice(date,true)}<br>${range([from,to])} IST</p>
  ${courseField('Replacement subject')}
  <input type="hidden" name="date" value="${date}"><input type="hidden" name="from" value="${from}"><input type="hidden" name="to" value="${to}">
- <p class="secondary">The original class stays cancelled. Mark the new class separately.</p>
+ <p class="secondary">Mark the replacement separately.</p>
  <p role="alert" id="extraError"></p><button class="btn primary-btn" type="submit">Add replacement</button></form>${courseBrowser(s.code)}`,'extra-panel');
  bindCourseBrowser(s.code);
 }
@@ -2953,7 +3208,7 @@ function extraForm(){
  if(!cloudReady())return;
  const r=roll(),date=chosenDate;
  modal('Extra lecture',`<form id="extraForm" class="roll-form">
- <p class="extra-intro">${guideDemo?'Tour only · Choose a subject and time':'One-time class · '+(rehearsal?'Practice mode':'Only in your attendance register')}</p>
+ <p class="extra-intro">${guideDemo?'Tour only':rehearsal?'Practice only':'Only in your register'}</p>
  <div class="extra-top">${courseField('Course')}
  <label>Date<input type="date" name="date" required min="${r.config.first}" max="${r.config.last}" value="${date}"></label></div>
  <div class="time-tabs" role="group" aria-label="Choose a time">
@@ -2997,8 +3252,8 @@ function extraForm(){
   if(!quick){
     a=readClock('from');b=length?timeString(mins(a)+length):readClock('to');
   }
-  const error=!validDate?'Choose a date within the semester.':!a?'No suggested slots left. Try a custom time.':
-   !validClock(b)||mins(b)<=mins(a)?'Choose a later end time on the same day.':extraConflict(r,k,a,b);
+  const error=!validDate?'Pick a semester date.':!a?'No open slots. Try a custom time.':
+   !validClock(b)||mins(b)<=mins(a)?'End later on the same day.':extraConflict(r,k,a,b);
   field.from.value=a;field.to.value=b;
   find('#extraError').textContent=error;
   const summary=find('#extraSummary');
@@ -3011,7 +3266,7 @@ function extraForm(){
    options=k&&field.date.validity.valid?availableTimes(r,k):[];
    chosen=options.length?0:-1;
    if(!customEdited){writeClock('from','14:00');writeClock('to','14:50');length=50}
-   find('.slot-label').textContent=options.length?'Available on '+days[weekday(k)]+', '+nice(k)+' · IST':'';
+   find('.slot-label').textContent=options.length?days[weekday(k)]+', '+nice(k)+' · IST':'';
    find('.slot-options').innerHTML=options.map(([a,b],i)=>`<button data-choice="${i}" type="button"><b>${fmt(a)}</b><span>to ${fmt(b)}</span></button>`).join('');
    update();
  }
@@ -3042,7 +3297,7 @@ function saveExtra(data){
  if(!cloudReady())return;
  const r=roll(),date=data.get('date'),code=data.get('code'),from=data.get('from'),to=data.get('to');
  const fail=msg=>$('#extraError').textContent=msg;
- if(!validClock(from)||!validClock(to)||mins(to)<=mins(from))return fail('Enter a start and a later end time.');
+ if(!validClock(from)||!validClock(to)||mins(to)<=mins(from))return fail('End time must follow start time.');
  if(!codes.includes(code)||!courseInPlan(code)||bounds(date)!==date||!Number.isFinite(epoch(date))||iso(epoch(date))!==date)return fail('Check the subject and semester date.');
  const conflict=extraConflict(r,date,from,to);if(conflict)return fail(conflict);
  // A cancelled extra retains its own key and history when a replacement starts at the same time.
@@ -3060,7 +3315,7 @@ function pendingDays(r,k){
  }
  if(!sessions)return '';
  const jump=next||first;
- return `<div class="pending"><span>${sessions} unmarked · ${daysLeft} day${daysLeft===1?'':'s'}</span>${jump===k?'':`<button class="att-link" data-roll="pick" data-date="${jump}">Next unmarked · ${nice(jump)} ${icon('right')}</button>`}</div>`;
+ return `<div class="pending"><span>${sessions} unmarked · ${daysLeft} day${daysLeft===1?'':'s'}</span>${jump===k?'':`<button class="att-link" data-roll="pick" data-date="${jump}">Next · ${nice(jump)} ${icon('right')}</button>`}</div>`;
 }
 function validateExtras(x,validDay){
  if(!x||typeof x!=='object'||Array.isArray(x))throw Error();
@@ -3093,20 +3348,20 @@ function advice(t,goal){
  if(diff<0){
   if(goal===100)return '100% no longer possible';
   const need=Math.ceil(-diff/(100-goal));
-  return 'Attend the next '+need+' to reach '+goal+'%';
+  return need===1?'Attend next class':'Attend next '+need;
  }
  const spare=Math.floor(diff/goal);
- return spare?'Can miss '+spare+' and stay at '+goal+'% or above':'Attend the next class to stay on target';
+ return spare?'Can miss '+spare:'Attend next class';
 }
 function rollOptions(){
  if(!cloudReady())return;
  const c=roll().config;
  modal('Attendance settings',`<form id="rollForm" class="roll-form">
- <p class="secondary">${guideDemo?'Tour only. Try a batch and target.':'These choices apply to your counter. You can still view both batches on the timetable.'}</p>
- <fieldset><legend>My lab batch</legend><div class="choices">${['A1','A2'].map(b=>`<label><input type="radio" name="batch" value="${b}" ${b===c.batch?'checked':''}><span>${b}</span></label>`).join('')}</div></fieldset>
- <label>My elective<select name="elective"><option value="">Choose later</option>${Object.keys(plan.electives).map(k=>`<option value="${k}" ${k===c.elective?'selected':''}>${COURSES[k].title}</option>`).join('')}</select></label>
+ <p class="secondary">${guideDemo?'Tour only · Pick a batch and target.':'Only affects attendance.'}</p>
+ ${batchOptions(c.batch)}
+ <label>Elective<select name="elective"><option value="">Choose later</option>${Object.keys(plan.electives).map(k=>`<option value="${k}" ${k===c.elective?'selected':''}>${COURSES[k].title}</option>`).join('')}</select></label>
  <label class="check-line"><input name="honors" type="checkbox" ${c.honors?'checked':''}> Include honours · EE293 Industrial Automation and Control</label>
- <label>Personal target (%)<input type="number" min="1" max="100" step="1" required name="goal" value="${c.goal}"></label>
+ <label>Target (%)<input type="number" min="1" max="100" step="1" required name="goal" value="${c.goal}"></label>
  <p id="rollError" role="alert"></p><button class="btn primary-btn" type="submit">Save settings</button></form>`,'small roll-panel');
 }
 function validTerm(c){
@@ -3116,7 +3371,7 @@ function saveConfig(form){
  if(!cloudReady())return;
  const c={batch:form.get('batch')||'',elective:form.get('elective'),goal:Number(form.get('goal')),honors:form.has('honors')};
  for(const k of Object.keys(defaultTerm))c[k]=roll().config[k];
- if(!validTerm(c)){$('#rollError').textContent='Check your batch, elective and target.';return}
+ if(!validBatch(c.batch)||!validTerm(c)){$('#rollError').textContent='Check your batch, elective and target.';return}
  const conflict=newConflict(roll(),{...roll(),config:c});
  if(conflict){$('#rollError').textContent=conflict;return}
  roll().config=c;chosenDate=bounds(chosenDate);persistRoll();panel.close();attendance();
@@ -3124,7 +3379,7 @@ function saveConfig(form){
 function milestones(c){
  const events=[[c.first,'Teaching begins'],[c.mid1,'Mid-semester exams',c.mid2],[c.practical,'Practical exams and make-ups'],[c.last,'Last teaching day'],[c.final1,'End-semester exams',c.final2]];
  return `<article class="att-card milestones"><header><h3>${icon('calendar')}Academic calendar</h3></header>${events.map(([k,title,end])=>`<div class="event-line"><span>${title}</span><b>${end?nice(k)+' – '+nice(end):nice(k)}</b></div>`).join('')}
- <small>Spring 2027 · Dates from <a href="https://www.svnit.ac.in/Data/Notice/2026/May/Academic_Calender_2026-27.pdf" target="_blank" rel="noopener">SVNIT’s published calendar</a>. Check for revisions.</small></article>`;
+ <small>Spring 2027 · <a href="https://www.svnit.ac.in/Data/Notice/2026/May/Academic_Calender_2026-27.pdf" target="_blank" rel="noopener">SVNIT calendar</a></small></article>`;
 }
 const attendanceTour='<button class="btn tour-launch" id="attendanceTour" type="button" data-guide="attendance" aria-label="Start attendance tour" title="Try attendance with sample data"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.5-3.5z" stroke-linejoin="round" fill="currentColor"/></svg><span>Quick tour</span></button>';
 function attendance(){
@@ -3140,7 +3395,7 @@ function attendance(){
 
  const first=now<c.first,after=now>c.last;
  const canBulk=rows.some(s=>!s.needs&&rollOpen(k,s)&&!r.marks[markKey(k,s)]);
- const caption=guideDemo?'Tour · Sample data only':rehearsal?'Practice mode · Sample register':first?'Classes start '+nice(c.first,true):after?'Teaching ended '+nice(c.last,true):'Semester 4 · Division A';
+ const caption=guideDemo?'Tour · Sample data':rehearsal?'Practice · Changes won’t be saved':first?'Starts '+nice(c.first,true):after?'Ended '+nice(c.last,true):'';
  const grid=scheduleFor(c);
  const weekStrip=days.map((day,i)=>{
   const date=shift(mon,i),locked=bounds(date)!==date||!!(guideDemo&&i>4);
@@ -3152,35 +3407,36 @@ function attendance(){
  }).join('');
  const pane=guideDemo?(guideIndex===9?'subjects':'classes'):attendancePane;
  const configLabel=[c.batch,c.elective&&COURSES[c.elective].abbr].filter(Boolean).join(' · ')||'Set up classes';
- $('#attendance').innerHTML=`<div class="mast"><div class="heading"><h1>Attendance</h1><p>${caption}</p></div>${guideDemo?'':attendanceTour}</div>
+ $('#attendance').innerHTML=`<div class="mast"><div class="heading"><h1>Attendance</h1>
+ <div class="att-state">${caption?'<span>'+caption+'</span>':''}${!rehearsal?'<button id="cloudStatus" role="status" data-act="account" title="View account"></button>':''}</div></div>
+ ${guideDemo?'':attendanceTour}
  <div class="att-tools">
  <button class="btn setup" data-roll="settings" aria-label="Attendance settings, batch, elective and target" title="Attendance settings">${icon('sliders')}${configLabel}</button>
- ${guideDemo?'<button class="btn practice" data-guide="skip">Exit tour</button>':'<button class="btn practice" data-roll="practice">'+(rehearsal?'Exit practice':'Try practice mode')+'</button>'}
- ${!rehearsal?'<button id="cloudStatus" role="status" data-act="account" title="View account"></button>':''}
+ ${guideDemo?'<button class="btn practice" data-guide="skip">Exit tour</button>':'<button class="btn practice" data-roll="practice">'+(rehearsal?'Exit practice':'Practice')+'</button>'}
  <button class="btn extra-btn" data-roll="extra">${icon('plus')} Extra lecture</button>
- </div>
+ </div></div>
  ${guideDemo?'':'<div class="att-switch" role="group" aria-label="Attendance view">'+[['classes','Classes'],['subjects','Subjects'],['calendar','Calendar']].map(([key,name])=>'<button data-roll="pane" data-pane="'+key+'" aria-pressed="'+(pane===key)+'">'+name+'</button>').join('')+'</div>'}
  <div class="att-grid" data-pane="${pane}">
  <article class="att-card register">
- <header><div><h3>${days[d]}, ${nice(k)}</h3><small>${k.slice(0,4)} · ${plan.sample?'Sample timetable · ':''}IST</small></div>
+ <header><div><h3>${days[d]}, ${nice(k)}</h3><small>${k.slice(0,4)} · ${plan.sample?'Sample · ':''}IST</small></div>
  <div class="roll-nav"><button class="icon" data-roll="prev" aria-label="Previous week" ${shift(mon,-1)<c.first?'disabled':''}>${icon('left')}</button><button class="att-link" data-roll="now">${first?'Start':after?'Last day':'Today'}</button><button class="icon" data-roll="next" aria-label="Next week" ${shift(mon,7)>c.last?'disabled':''}>${icon('right')}</button>
  <label class="icon date-jump" title="Jump to a date">${icon('calendar')}<input id="jumpDate" aria-label="Choose attendance date" type="date" value="${k}" min="${c.first}" max="${c.last}"></label></div></header>
  <div class="week-picker">${weekStrip}</div>
- ${rehearsal?'':pendingDays(r,k)}
- ${guideDemo?'<p class="att-info">Sample classes only. Your records stay unchanged.</p>':rehearsal?'<p class="att-info">Practice only. Exit to discard these marks.</p>':future?'<p class="att-info">'+icon('clock')+'<span>Mark attendance once class starts. You can cancel or replace a class now.</span></p>':''}
+ ${!guideDemo&&!rehearsal&&future?'<p class="att-info">'+icon('clock')+'<span>Mark when class starts.</span></p>':''}
  ${!c.batch||!c.elective?`<button class="att-info choose-att" data-roll="settings">${icon('users')} Choose your ${!c.batch&&!c.elective?'lab batch and elective':!c.batch?'lab batch':'elective'} ${icon('right')}</button>`:''}
- ${k>=c.practical&&k<=c.last?'<p class="att-info">Practical exam period. Confirm which sessions were held.</p>':''}
+ ${k>=c.practical&&k<=c.last?'<p class="att-info">Practical exams · Check class timings.</p>':''}
  ${!rows.length?`<div class="empty">${icon('coffee')}<h3>${r.overrides[k]==='off'?'Day off':problem||'No sessions'}</h3>${d<5?'<button class="btn" data-roll="resume">Show regular classes</button>':''}</div>`:
- `${paused&&d<5?'<button class="att-link" data-roll="resume">Show regular classes</button>':''}<div class="roll-caption"><span class="day-meter" role="status"><i aria-hidden="true" style="--done:${done*100/rows.length}%"></i>${done} of ${rows.length} marked</span>${canUndoBulk(k)?'<button class="att-link" data-roll="undoBulk">Undo bulk marking</button>':canBulk?'<button class="att-link" data-roll="bulk">Mark remaining present</button>':''}</div>
+ `${paused&&d<5?'<button class="att-link" data-roll="resume">Show regular classes</button>':''}<div class="roll-caption"><span class="day-meter" role="status"><i aria-hidden="true" style="--done:${done*100/rows.length}%"></i>${done} of ${rows.length} marked</span>${canUndoBulk(k)?'<button class="att-link" data-roll="undoBulk">Undo</button>':canBulk?'<button class="att-link" data-roll="bulk">Mark remaining present</button>':''}</div>
  ${rows.map(s=>{
  const id=markKey(k,s),status=r.marks[id],cancelled=status==='X',filled=cancelled&&!!extraConflict(r,k,...classTime(s)),label=s.needs==='elective'?'Department elective':s.needs?'Lab session':COURSES[s.code].short;
- return `<div class="roll-row ${COURSES[s.code].color}"><div class="roll-title"><b>${label}</b><small>${range(classTime(s))} · ${s.needs?s.type:typeText(s)}</small>${cancelled?(filled?'<small class="occupied">Slot in use</small>':'<button class="replace-class" data-roll="replace" data-slot="'+s.index+'">Replace class</button>'):''}${s.type==='Extra'&&!status?`<button class="remove-extra" data-roll="removeExtra" data-slot="${s.index}">Remove extra lecture</button>`: ''}</div>
+ return `<div class="roll-row ${COURSES[s.code].color}"><div class="class-meta"><div class="class-time"><b>${fmt(classTime(s)[0])}</b><small>${fmt(classTime(s)[1])}</small></div><div class="roll-title"><b>${label}</b><small>${s.needs?s.type:typeText(s)}</small>${cancelled?(filled?'<small class="occupied">Slot in use</small>':'<button class="replace-class" data-roll="replace" data-slot="'+s.index+'">Replace class</button>'):''}${s.type==='Extra'&&!status?`<button class="remove-extra" data-roll="removeExtra" data-slot="${s.index}">Remove extra lecture</button>`: ''}</div></div>
  ${s.needs?`<button class="att-link" data-roll="settings">Choose ${s.needs}</button>`:`<div class="mark-set" role="group" aria-label="${label}">${Object.entries(attStyles).map(([v,name])=>`<button data-roll="mark" data-slot="${s.index}" data-status="${v}" ${!filled&&(v==='X'||rollOpen(k,s))?'':'disabled'} aria-pressed="${status===v}" title="${status===v?'Clear mark':name}">${icon(v==='P'?'check':v==='A'?'x':'minus')}${name}</button>`).join('')}</div>`}</div>`
  }).join('')}
- <div class="roll-caption"><span>Tap again to clear. Cancel to replace a class.</span>${done?'':'<button class="att-link" data-roll="off">Set day off</button>'}</div>`}
+ ${done?'':'<div class="roll-caption"><button class="att-link" data-roll="off">Set day off</button></div>'}`}
+ ${rehearsal?'':pendingDays(r,k)}
  </article>
  <div class="att-side">
- <article class="att-card by-subject"><header><h3>Attendance by subject</h3><button class="att-link" data-roll="settings" aria-label="Edit subject attendance target">Target ${c.goal}% ${icon('sliders')}</button></header>
+ <article class="att-card by-subject"><header><h3 aria-label="Attendance by subject">By subject</h3><button class="att-link" data-roll="settings" aria-label="Edit subject attendance target">Target ${c.goal}% ${icon('sliders')}</button></header>
  <div class="att-kind" role="group" aria-label="Attendance type">
   <button data-roll="kind" data-kind="regular" aria-pressed="${kind==='regular'}">${icon('book')}Regular classes</button>
   <button data-roll="kind" data-kind="labs" aria-pressed="${kind==='labs'}">${icon('lab')}Labs${c.batch?' · '+c.batch:''}</button>
@@ -3188,14 +3444,14 @@ function attendance(){
  ${kind==='labs'&&!c.batch?'<div class="lab-empty">Choose your batch to see lab attendance.<button class="btn" data-roll="settings">Choose A1 or A2</button></div>':''}
  <div class="subject-list">${Object.entries(by).map(([code,v])=>{
     const held=v.p+v.a,score=held?100*v.p/held:0,low=held&&v.p*100<held*c.goal;
-    const message=held?advice(v,c.goal):'No marked classes yet';
+    const message=held?advice(v,c.goal):'';
     return `<button class="subject-line ${COURSES[code].color}${low?' low':!held?' unmarked':''}" data-roll="history" data-course="${code}" data-kind="${kind}" title="View ${code} ${kind==='labs'?'lab':'class'} history">
        <span class="att-ring" style="--score:${score}%"><strong>${percent(v)}</strong></span>
-       <span class="subject-copy"><b>${COURSES[code].short}${kind==='labs'?' Lab':''}</b><small>${held?v.p+' of '+held+' attended':code}${held?' · '+v.a+' absent':''}</small><span class="advice">${message}</span></span>
+       <span class="subject-copy"><b>${COURSES[code].short}${kind==='labs'?' Lab':''}</b><small>${held?v.p+' of '+held+' attended':code}</small><span class="advice">${message}</span></span>
        ${icon('right')}
     </button>`;
  }).join('')}</div>
- <small>${kind==='labs'?'Only marked lab sessions count.':'Lectures, tutorials and extra lectures count here. Labs are separate.'} Cancelled classes don’t count.</small></article>
+ </article>
  ${milestones(c)}</div></div>`;
  cloudBadge();
 }
@@ -3321,48 +3577,72 @@ function render(){
 }
 
 const closeBtn=`<button data-act="close" class="icon plain close" aria-label="Close">${icon('x')}</button>`;
+panel.addEventListener('scroll',()=>{
+ const scrolled=panel.scrollTop>1?'yes':'no';
+ if(panel.dataset.scrolled!==scrolled)panel.dataset.scrolled=scrolled;
+},{passive:true});
 function modal(title,body,style='small'){
   clearCard();
   panel.className=style;
-  panel.innerHTML=`<div class="modal-head"><h2 id="panelTitle">${title}</h2>${style==='course-setup'?'':closeBtn}</div>`+body;
+  panel.dataset.scrolled='no';
+  panel.innerHTML=`<div class="modal-head"><h2 id="panelTitle">${title}</h2>${style==='course-setup'||guidePanel==='elective'?'':closeBtn}</div>`+body;
   if(!panel.open)panel.showModal();
   panel.scrollTop=0;
   document.body.classList.add('locked');
 }
 // A deliberate choice is different from the all-courses sample view.
 const courseKey=()=> 'courses-v1-'+(account?.uid||'guest');
-const validChoice=c=>!!c&&Object.hasOwn(plan.electives,c.elective)&&typeof c.honors==='boolean';
-let confirmedKey='',openingSetup=false,resumeTour=false;
-// Seed a brand-new register in memory only. Existing Firestore records stay authoritative.
+const validBatch=b=>b==='A1'||b==='A2';
+const hasCourses=c=>!!c&&Object.hasOwn(plan.electives,c.elective)&&typeof c.honors==='boolean';
+const validChoice=c=>hasCourses(c)&&validBatch(c.batch);
+let confirmedKey='',personalBatch='',openingSetup=false,resumeTour=false;
+const setupReady=()=>confirmedKey===courseKey()&&validBatch(personalBatch)&&hasCourses(prefs);
+const tourKey='timetable-tour-v3';
+let tourComplete=stored(tourKey,false)===true,returnToRegister=false;
+// The toolbar can temporarily show another batch or both batches.
+// Only a student's own batch is used to seed a new register.
 let freshRegister=false;
 function seedAttendanceChoices(){
- if(!freshRegister||!cloudReady()||confirmedKey!==courseKey()||!validChoice(prefs))return;
+ if(!freshRegister||!cloudReady()||!setupReady())return;
  if(Object.keys(book.marks).length||Object.keys(book.overrides).length||Object.keys(book.extras).length||dirty||sending)return;
+ book.config.batch=personalBatch;
  book.config.elective=prefs.elective;
  book.config.honors=prefs.honors;
 }
 function applySavedCourses(){
  const choice=stored(courseKey(),null);
  if(validChoice(choice)){
-   prefs.elective=choice.elective;prefs.honors=choice.honors;confirmedKey=courseKey();
+   prefs.elective=choice.elective;prefs.honors=choice.honors;
+   prefs.batch=personalBatch=choice.batch;confirmedKey=courseKey();
  }else if(confirmedKey!==courseKey()){
-   confirmedKey='';prefs.elective='all';prefs.honors=true;
+   confirmedKey='';personalBatch='';prefs.batch='all';
+   prefs.elective=hasCourses(choice)?choice.elective:'all';
+   prefs.honors=hasCourses(choice)?choice.honors:true;
  }
  seedAttendanceChoices();
  if(week)week=buildWeek(prefs);
 }
-function rememberCourses(){
+function rememberCourses(batch=personalBatch){
+ if(!validBatch(batch)||!hasCourses(prefs))return;
+ personalBatch=batch;
  confirmedKey=courseKey();
- save(confirmedKey,{elective:prefs.elective,honors:prefs.honors});
+ save(confirmedKey,{batch,elective:prefs.elective,honors:prefs.honors});
  seedAttendanceChoices();
+}
+function batchOptions(selected=''){
+ return '<fieldset><legend>Lab batch</legend><div class="choices">'+['A1','A2'].map(b=>
+  `<label><input type="radio" name="batch" value="${b}" required ${b===selected?'checked':''}><span>${b}</span></label>`
+ ).join('')+'</div></fieldset>';
 }
 function chooseCourses(tour){
  if(panel.open||currentTab==='#attendance')return;
  resumeTour=tour;openingSetup=false;
- const choice=(group,value,code,title)=>`<label class="select-course"><input type="radio" name="${group}" value="${value}" required>
- <span>${code?'<small>'+code+'</small>':''}${title}</span></label>`;
+ const previous=stored(courseKey(),null);
+ const old=hasCourses(previous)?{elective:previous.elective,honors:previous.honors?'yes':'no'}:{};
+ const choice=(group,value,code,title)=>`<label class="select-course"><input type="radio" name="${group}" value="${value}" required ${old[group]===value?'checked':''}>
+ <span>${title}${code?'<small>'+code+'</small>':''}</span></label>`;
  modal('Choose your courses',`<form id="startCourses">
- <p>Choose one option in each group. You can change these in timetable settings.</p>
+ ${batchOptions()}
  <fieldset><legend>Department elective</legend>
  ${Object.keys(plan.electives).map(k=>choice('elective',k,k,COURSES[k].title)).join('')}</fieldset>
  <fieldset><legend>Honours</legend>
@@ -3372,37 +3652,44 @@ function chooseCourses(tour){
 }
 function finishEntry(tour){
  if(openingSetup){chooseCourses(tour);return}
- if(tour&&!panel.open&&currentTab!=='#attendance'&&view==='week'&&!expanded)showGuide(0);
+ if(tour&&!panel.open&&currentTab!=='#attendance'){
+   if(expanded)expand();
+   showGuide(0);
+ }else resumeRegister();
+}
+function resumeRegister(){
+ if(!returnToRegister||!cloudReady()||!setupReady()||!tourComplete)return;
+ returnToRegister=false;currentTab='#attendance';render();startAttendanceTour();
 }
 function submitCourses(data){
- const elective=data.get('elective'),honors=data.get('honors');
- if(!Object.hasOwn(plan.electives,elective)||!['yes','no'].includes(honors))return;
- prefs.elective=elective;prefs.honors=honors==='yes';
- rememberCourses();
+ const batch=data.get('batch'),elective=data.get('elective'),honors=data.get('honors');
+ if(!validBatch(batch)||!Object.hasOwn(plan.electives,elective)||!['yes','no'].includes(honors))return;
+ prefs.batch=batch;prefs.elective=elective;prefs.honors=honors==='yes';
+ rememberCourses(batch);
  week=buildWeek(prefs);spot='';layer='All';
  panel.className='courses-saved';panel.close();render();
 }
 
 function settings(guided=false){
-  modal(guided?'Your timetable settings':'Timetable settings',`<form id="preferences" class="${guided?'guided':''}">
-    ${guided?guideCount(2)+'<p class="guide-instructions"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Update your choices here.</p>':''}
-    <fieldset><legend>Lab batch</legend><div class="choices">${['all',...Object.keys(plan.labs)].map(b=>`<label><input type="radio" name="batch" value="${b}" ${prefs.batch===b?'checked':''}><span>${b==='all'?'A1 + A2':b}</span></label>`).join('')}</div></fieldset>
+  modal('Timetable settings',`<form id="preferences" class="${guided?'guided':''}">
+    ${guided?guideCount(2)+'<p class="guide-instructions"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Choose your elective.</p>':''}
+    ${batchOptions(personalBatch)}
     <fieldset class="guide-choice"><legend>Department elective</legend>
     ${Object.keys(plan.electives).map(code=>`<label class="option"><input type="radio" name="elective" value="${code}" ${prefs.elective===code?'checked':''}><span>${COURSES[code].title}<small>${code} · ${plan.electives[code][0]}</small></span></label>`).join('')}</fieldset>
     ${plan.honors.length?`<fieldset><legend>Honors</legend><label class="option"><input type="checkbox" name="honors" ${prefs.honors?'checked':''}><span>${COURSES[plan.honors[0][3]].title}<small>${plan.honors[0][3]} · Optional</small></span></label></fieldset>`:''}
     <fieldset class="display-prefs"><legend>Weekly view</legend>
-    ${[['compact','Use subject abbreviations'],['rooms','Show lecture rooms'],['slots','Show slot codes']].map(([key,title])=>`<label><input type="checkbox" name="${key}" ${prefs[key]?'checked':''}> ${title}</label>`).join('')}</fieldset>
+    ${[['compact','Short names'],['rooms','Lecture rooms'],['slots','Slot codes']].map(([key,title])=>`<label><input type="checkbox" name="${key}" ${prefs[key]?'checked':''}> ${title}</label>`).join('')}</fieldset>
     ${guided?guideActions(2):'<button class="btn primary-btn" type="submit">Save timetable</button>'}</form>`);
 }
 function source(){
   modal('Schedule details',`<div class="prose">
     <b>${plan.sample?'Sample timetable · ':''}${plan.term}</b>
-    <p>${plan.source}. All class times are in Indian Standard Time (IST).</p>
-    ${plan.sample?`<p>This is a sample week. The department has yet to confirm the new timetable, holidays and cancellations.</p>
-    <p>Elective rooms and faculty follow the order listed in the sample. The honours course is EE293 · Industrial Automation and Control.</p>`:''}
+    <p>${plan.source}. Times in IST.</p>
+    ${plan.sample?`<p>Sample only. The department hasn’t confirmed the schedule.</p>
+    <p>Electives follow the sample order. Honours · EE293 Industrial Automation and Control.</p>`:''}
     <b>Course information</b>
-    <p>SVNIT Surat · B.Tech Electrical Engineering · Second-year curriculum, NEP scheme from batch 2023–24. Unit headings are shortened for browsing.</p>
-    <p>Choices and completed units are stored on this device when browser storage is available.</p></div>
+    <p>SVNIT · B.Tech Electrical Engineering · Year 2 · NEP 2023–24 onwards. Unit titles shortened.</p>
+    <p>Choices and progress stay on this device when storage is available.</p></div>
     <button class="btn primary-btn" data-act="settings">Choose batch and elective</button>`);
 }
 function search(){
@@ -3412,12 +3699,12 @@ function search(){
     $('#hits').innerHTML=codes.filter(k=>courseInPlan(k)&&matches(k,q.value)).map(code=>{
       const c=COURSES[code],m=matches(code,q.value).topic;
       return `<button class="result plain ${c.color}" data-code="${code}" data-topic="${m}"><span class="symbol">${icon(c.icon)}</span><span><b>${c.title}</b><small>${code} · ${m>=0?c.topics[m].name:c.group}</small></span></button>`;
-    }).join('')||'<p class="secondary">No results. Try another topic or course code.</p>';
+    }).join('')||'<p class="secondary">Try another topic or course code.</p>';
   }
   fill();q.oninput=fill;q.focus();
   q.onkeydown=e=>{if(e.key==='Enter')$('#hits button')?.click()};
 }
-function showCourse(code,session=null,topic=-1,showNotes=false){
+function showCourse(code,session=null,topic=-1){
   const c=COURSES[code];
   const meetings=allMeetings(week).filter(s=>s.code===code);
   const active=session||meetings[0];
@@ -3426,8 +3713,8 @@ function showCourse(code,session=null,topic=-1,showNotes=false){
       <h2 class="course-title">${c.title}</h2>
       <div class="course-facts"><b>${c.credits} credits</b> <span title="Lectures, tutorials and practical hours per week">L–T–P &nbsp;${c.ltp}</span></div>
       ${active?`<details class="meetings"><summary><span><b>${days[active.day]} · ${range(plan.periods[active.index])}</b><small>${typeText(active)} · ${active.slot} · ${active.room} · ${active.staff}</small></span>${icon('down')}</summary>
-        <div class="meet-list"><strong>All classes · ${batchText()}</strong>${meetings.map(s=>`<div><b>${days[s.day].slice(0,3)} · ${range(plan.periods[s.index])}</b><small>${typeText(s)} · ${s.slot} · ${s.room} · ${s.staff}</small></div>`).join('')}</div></details>`:`<p class="secondary">${plan.electives[code]?'Select this elective in batch settings to see its times.':plan.honors.some(s=>s[3]===code)?'Enable honors in batch settings to show these classes.':'No slot listed in this timetable.'}</p>`}
-      <div class="course-tabs">${['Syllabus',...(c.labs.length?[code==='MG210'?'Tutorials':'Labs']:[]),'Outcomes','Books','Notes'].map(name=>`<button class="plain" data-tab="${name}">${name}</button>`).join('')}</div>
+        <div class="meet-list"><strong>All classes · ${batchText()}</strong>${meetings.map(s=>`<div><b>${days[s.day].slice(0,3)} · ${range(plan.periods[s.index])}</b><small>${typeText(s)} · ${s.slot} · ${s.room} · ${s.staff}</small></div>`).join('')}</div></details>`:`<p class="secondary">${plan.electives[code]?'Choose this elective in Settings to see times.':plan.honors.some(s=>s[3]===code)?'Enable honours in Settings to see times.':'No slot listed.'}</p>`}
+      <div class="course-tabs">${['Syllabus',...(c.labs.length?[code==='MG210'?'Tutorials':'Labs']:[]),'Outcomes','Books'].map(name=>`<button class="plain" data-tab="${name}">${name}</button>`).join('')}</div>
       <div id="topicBody"></div>
       <p class="citation">SVNIT · Electrical Engineering · Year II curriculum, pp. ${c.page}–${c.page+1}</p>
     </div>`,'drawer');
@@ -3448,63 +3735,23 @@ function showCourse(code,session=null,topic=-1,showNotes=false){
       });
       if(topic>0)requestAnimationFrame(()=>$('.unit details[open]')?.scrollIntoView({block:'nearest'}));
     } else{
-      if(name==='Notes'){
-       $('#topicBody').innerHTML='<label class="noteLabel">My notes<textarea id="courseNotes" placeholder="Formulas, reminders, questions for class…" rows="10"></textarea></label><p class="secondary">Notes stay on this device in local mode. On a connected site they last for this visit only.</p>';
-       $('#courseNotes').value=notes[code]||'';
-       $('#courseNotes').oninput=e=>{notes[code]=e.target.value;save('notes',notes)};
-       return;
-      }
       const list=name==='Outcomes'?c.outcomes:name==='Books'?c.books:c.labs;
       const note=name==='Labs'?({EE232:'Program exercises in C++ or MATLAB.',EE204:'MATLAB and ETAP simulations, hardware experiments and a site visit.'})[code]:'';
       $('#topicBody').innerHTML=(note?'<p class="secondary">'+note+'</p>':'')+'<ol class="reading">'+list.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>';
     }
   }
   $$('.course-tabs button').forEach(btn=>btn.onclick=()=>tab(btn.dataset.tab));
-  tab(showNotes?'Notes':'Syllabus');
+  tab('Syllabus');
 }
 
-function exportMenu(){
-  modal('Export timetable',`<p class="secondary">Division A · ${batchText()} · IST</p>
-  ${plan.sample?'<p class="notice">Sample week only. Times may change when the new schedule arrives.</p>':''}
-  <button class="option export-option" data-act="ics">${icon('calendar')}<span><b>Download calendar</b><small>This week · ${weekLabel()} · .ics</small></span></button>
-  <button class="option export-option" data-act="print">${icon('printer')}<span><b>Print or save as PDF</b><small>Full timetable · A4 landscape</small></span></button>`);
-}
-function calendarFile(){
-  const stamp=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
-  const toUTC=(i,t)=>stamp(new Date(start+i*dayMS+(mins(t)-330)*60000));
-  const escapeICS=s=>s.replaceAll('\\','\\\\').replace(/[,;]/g,m=>'\\'+m).replaceAll('\n','\\n');
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Phase//SVNIT EE Semester 4//EN','CALSCALE:GREGORIAN'];
-  for(const s of allSlots(week)){
-    const [from,to]=plan.periods[s.index];
-    const summary=(plan.sample?'[Sample] ':'')+(shared(s)?listOf(s):COURSES[s.code].short)+(s.type==='Lecture'?'':' · '+typeText(s));
-    lines.push('BEGIN:VEVENT','UID:'+start+'-'+s.day+'-'+s.index+'-'+(s.group||prefs.batch)+'-'+s.code+'@phase.local','DTSTAMP:'+stamp(new Date()),'DTSTART:'+toUTC(s.day,from),'DTEND:'+toUTC(s.day,to),'SUMMARY:'+escapeICS(summary),'LOCATION:'+escapeICS(shared(s)?s.options.map(k=>plan.electives[k][0]).join(' / '):s.room),'DESCRIPTION:'+escapeICS((shared(s)?s.options.join(' / '):s.code+' · '+s.staff)+' · '+s.slot+' · Batch '+(s.group||batchText())),'END:VEVENT');
-  }
-  lines.push('END:VCALENDAR','');
-  const encoder=new TextEncoder();
-  return lines.map(line=>{
-    let r='',n=0;
-    for(const char of line){
-      const len=encoder.encode(char).length;
-      if(n+len>75){r+='\r\n ';n=1}
-      r+=char;n+=len;
-    }
-    return r;
-  }).join('\r\n');
-}
-function downloadCalendar(){
-  const link=document.createElement('a');
-  link.download='SVNIT-S4-'+prefs.batch+'-'+dateAt(0).toISOString().slice(0,10)+'.ics';
-  link.href=URL.createObjectURL(new Blob([calendarFile()],{type:'text/calendar;charset=utf-8'}));
-  document.body.append(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(link.href),2000);panel.close();
-}
 function printGrid(){
   if(entryPending||$('#paper'))return;
   document.body.insertAdjacentHTML('beforeend',`<section id="paper"><h2>SVNIT Surat · Electrical Engineering · Semester 4</h2><p>Division A · ${batchText()} · IST${plan.sample?" · Sample timetable":""}</p>${weekTable()}</section>`);
 }
 window.addEventListener('beforeprint',printGrid);
 window.addEventListener('afterprint',()=>$('#paper')?.remove());
-panel.addEventListener('cancel',e=>{if(panel.className==='course-setup')e.preventDefault()});
+const fixedPanel=()=>panel.className==='course-setup'||guidePanel==='elective';
+panel.addEventListener('cancel',e=>{if(fixedPanel())e.preventDefault()});
 panel.addEventListener('close',()=>{
   if(panel.open)return;
   document.body.classList.remove('locked');
@@ -3515,9 +3762,13 @@ panel.addEventListener('close',()=>{
     guidePanel='';attendance();
     showGuide(guideIndex===9?9:guideIndex+1);return;
   }
-  if(guidePanel==='saved'){showGuide(3);return}
+  if(guidePanel==='saved'){
+    tourComplete=true;save(tourKey,true);
+    if(returnToRegister){endGuide();resumeRegister()}else showGuide(3);
+    return
+  }
   if(guidePanel==='course'){showGuide(4);return}
-  if(guidePanel==='elective'){endGuide(true);return}
+  if(guidePanel==='elective'){showGuide(2);return}
   const dismissed=attendanceIntent;
   if(attendanceIntent&&!loadingAccount&&!cloudReady()){
     returnPublic();render();
@@ -3528,15 +3779,16 @@ panel.addEventListener('close',()=>{
   if(panel.className==='welcome-panel'&&!loadingAccount&&(!authClient?.currentUser||!account)){
     save('guest-entry-v2',true);
     if(!visitStarted)enterTimetable();
-    else if(currentTab!=='#attendance'&&view==='week'&&!expanded){
-      if(dismissed==='tour')showGuide(4);
-      else if(!dismissed)showGuide(0);
+    else if(currentTab!=='#attendance'&&!expanded){
+      if(dismissed==='page')flyCards();
+      else if(dismissed==='tour')showGuide(4);
+      else if(!dismissed&&!tourComplete)showGuide(0);
     }
   }
   if(currentTab==='#attendance')attendance();
 });
 panel.addEventListener('click',e=>{
-  if(e.target!==panel||panel.className==='course-setup')return;
+  if(e.target!==panel||fixedPanel())return;
   const b=panel.getBoundingClientRect();
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)panel.close();
 });
@@ -3545,11 +3797,13 @@ panel.addEventListener('submit',e=>{
   if(e.target.id==='startCourses'){submitCourses(data);return}
   if(e.target.id==='extraForm'){saveExtra(data);return}
   if(e.target.id==='rollForm'){saveConfig(data);return}
-  if(!Object.hasOwn(plan.electives,data.get('elective')))return;
+  if(!validBatch(data.get('batch'))||!Object.hasOwn(plan.electives,data.get('elective')))return;
+  const changedBatch=prefs.batch!==data.get('batch');
   prefs={batch:data.get('batch'),elective:data.get('elective'),honors:data.has('honors'),compact:data.has('compact'),slots:data.has('slots'),rooms:data.has('rooms')};
-  rememberCourses();week=buildWeek(prefs);spot="";layer="All";save("division-A",prefs);
+  rememberCourses(prefs.batch);week=buildWeek(prefs);spot="";layer="All";save("division-A",prefs);
   if(guidePanel==='elective')guidePanel='saved';
   panel.close();render();
+  if(changedBatch&&guidePanel!=='saved')flyCards();
 });
 document.addEventListener('click',event=>{
   const target=event.target.closest('button');
@@ -3558,7 +3812,10 @@ document.addEventListener('click',event=>{
   if(d.act==='discard'){abandon=true;loginAction(d.then);return}
   if(['account','google','logout','refreshLogin','retrySave'].includes(d.act)){loginAction(d.act);return}
   if(d.roll){rollAction(d);return}
-  if(d.batch){prefs.batch=d.batch;week=buildWeek(prefs);spot='';layer='All';save('division-A',prefs);render();return}
+  if(d.batch){
+    prefs.batch=d.batch;week=buildWeek(prefs);spot='';layer='All';
+    save('division-A',prefs);render();flyCards();return;
+  }
   if(d.layer){layer=d.layer;spot='';highlight();panel.close();return}
   if(d.spot){spot=spot===d.spot?'':d.spot;layer='All';highlight();if(spot&&matchMedia('(max-width:645px)').matches)$('#schedule').scrollIntoView({block:'nearest'});return}
   if(d.class){
@@ -3571,13 +3828,11 @@ document.addEventListener('click',event=>{
       const [day,index]=d.entry.split('-').map(Number);
       s=allMeetings(week).find(s=>s.code===d.code&&s.day===day&&s.index===index);
     }
-    showCourse(d.code,s,Number(d.topic??-1),!!d.notes);return;
+    showCourse(d.code,s,Number(d.topic??-1));return;
   }
-  if(d.day!==undefined){picked=Number(d.day);view='day';timetable();return}
+  if(d.day!==undefined){selectDay(Number(d.day),event.detail===0);return}
   switch(d.act){
-    case 'motion':toggleCurrent();return;
 case 'week':case 'day': view=d.act;timetable();window.scrollTo(0,0);return;
-    case 'theme':dark=!dark;theme();save('theme-v3',dark);return;
     
     case 'focus':expand();return;
     case 'directory':directory();return;
@@ -3586,15 +3841,12 @@ case 'week':case 'day': view=d.act;timetable();window.scrollTo(0,0);return;
     case 'settings':settings();return;
     case 'source':source();return;
     case 'search':search();return;
-    case 'export':exportMenu();return;
-    case 'ics':downloadCalendar();return;
-    case 'print':panel.close();window.print();return;
+    case 'print':window.print();return;
     default:return;
   }
-  timetable();if(d.act==='week')flyCards();
 });
 document.addEventListener('keydown',e=>{
-  if(panel.open||entryPending||openingSetup)return;
+  if(panel.open||entryPending||openingSetup||requiredTour()||pendingIntro())return;
   if(e.key==='Escape'&&(spot||layer!=='All')){spot='';layer='All';highlight();return}
   if(e.key==='Escape'&&expanded){expand();return}
   if(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')||(e.key==='/'&&e.target.tagName!=='INPUT')){
@@ -3603,23 +3855,29 @@ document.addEventListener('keydown',e=>{
 });
 
 function followHistory(){
- if(panel.open&&panel.className==='course-setup')return;
- if(openingSetup&&!panel.open){skipFlight();return}
+ if((panel.open&&fixedPanel())||requiredTour()||pendingIntro()){
+   if(!returnToRegister)try{history.replaceState(null,'','#timetable')}catch{}
+   if(pendingIntro()&&!panel.open)skipFlight();
+   return;
+ }
  if(guideDemo){if(panel.open)panel.close();endGuide()}
  const tab=location.hash==='#study'?'#attendance':location.hash;
  if(attendanceIntent&&tab!=='#attendance'){
    attendanceIntent='';
    if(panel.open&&panel.className==='welcome-panel')panel.close();
  }
+ // One history change can fire both popstate and hashchange.
+ if(tab===currentTab&&motionJobs.length)return;
+ const returning=currentTab==='#attendance'&&tab!=='#attendance';
  currentTab=tab;render();window.scrollTo(0,0);
- if(!entryPending&&!panel.open&&currentTab!=='#attendance'&&confirmedKey!==courseKey())enterTimetable();
+ if(!entryPending&&!panel.open&&currentTab!=='#attendance'&&(returning||!setupReady()||!tourComplete))enterTimetable();
 }
 window.addEventListener('popstate',followHistory);
 window.addEventListener('hashchange',followHistory);
 $$('.primary a,.brand').forEach(link=>link.addEventListener('click',e=>{
   e.preventDefault();
   currentTab=link.getAttribute('href');
-  if(currentTab==='#timetable'){attendanceIntent='';view='week'}
+  if(currentTab==='#timetable')attendanceIntent='';
   if(location.protocol==='http:'||location.protocol==='https:'||location.protocol==='file:'){
     try{if(location.hash!==currentTab)history.pushState(null,'',currentTab)}catch{}
   }
@@ -3752,12 +4010,12 @@ window.addEventListener('resize',()=>{
  if(motionJobs.length&&Math.abs(window.innerWidth-assemblyWidth)>24)stopArrival();
 });
 $('#schedule').addEventListener('focusin',e=>{
- if(motionJobs.length&&e.target.closest('.session')){if(openingSetup)skipFlight();else{stopArrival();endGuide()}}
+ if(motionJobs.length&&e.target.closest('.session')){if(pendingIntro())skipFlight();else{stopArrival();if(!requiredTour())endGuide()}}
 });
 function flyCards(){
  stopArrival();
  const sheet=$('#schedule');
- if(entryPending||!moving||prefersStill.matches||currentTab==='#attendance'||view!=='week'||!sheet.animate)return 0;
+ if(entryPending||!moving||prefersStill.matches||currentTab==='#attendance'||!sheet.animate)return 0;
  const cards=$$('#schedule .session');
  if(!cards.length)return 0;
  clearCard();
@@ -3787,26 +4045,28 @@ function flyCards(){
  return end;
 }
 window.addEventListener('pageshow',event=>{
- if(event.persisted&&!entryPending&&!panel.open&&currentTab!=='#attendance'&&guideIndex<0&&view==='week')enterTimetable();
+ if(event.persisted&&!entryPending&&!panel.open&&currentTab!=='#attendance'&&guideIndex<0)enterTimetable();
 });
 function skipFlight(){
  const touring=!!guideTimer&&resumeTour;
  stopArrival();endGuide();finishEntry(touring);
 }
 const guideSteps=[
- ['.batches','Pick your lab batch.'],
+ ['.batches','Verify your lab batch.'],
  ['.controls .setting','Open settings for electives.'],
  [null,'Choose your elective.'],
- ['#schedule .session.Lecture','Tap a subject for its syllabus.'],
- ['#attendance-link','Try Attendance with sample data.'],
+ ['#schedule .session.Lecture','Tap a subject for the syllabus.'],
+ ['#attendance-link','Try Attendance.'],
  ['#attendance .att-tools [data-roll="settings"]','Set your batch, elective and target.'],
- ['#attendance .week-picker','Pick a class day.'],
- ['#attendance .mark-set','Mark a class present, absent or cancelled.'],
- ['#attendance .extra-btn','Add a lecture here, or replace a cancelled class.'],
- ['#attendance .subject-line','Check classes and labs separately.']
+ ['#attendance .week-picker','Pick a day.'],
+ ['#attendance .mark-set','Mark attendance.'],
+ ['#attendance .extra-btn','Add an extra lecture.'],
+ ['#attendance .subject-line','Switch between classes and labs.']
 ];
 const guideTip=$('#guide-tip'),guideRing=$('#guide-ring');
 let guideIndex=-1,guideTimer=0,guidePanel='',visitStarted=false,guideFrame=0;
+const requiredTour=()=>guideIndex>=0&&guideIndex<3;
+const pendingIntro=()=>openingSetup||!!(guideTimer&&resumeTour);
 function guideCount(i){
  const step=i%5;
  return '<div class="guide-count"><span>'+(i<5?'Timetable':'Attendance')+' · '+(step+1)+'/5</span>'+guideSteps.slice(0,5).map((_,k)=>'<i class="'+(k<=step?'filled':'')+'"></i>').join('')+'</div>';
@@ -3814,7 +4074,7 @@ function guideCount(i){
 function guideActions(i){
  const submit=i===2,back=i>0&&!(i===5&&guideDemo?.tab==='#attendance');
  const label=i===9?'Finish':i===4&&!cloudReady()?'Sign in':i===1||i===4?'Open':'Next';
- return '<div class="guide-actions"><button type="button" data-guide="skip">Skip tour</button>'+
+ return '<div class="guide-actions">'+(i<3?'':'<button type="button" data-guide="skip">Skip tour</button>')+
  (back?'<button type="button" data-guide="back">Back</button>':'')+
  (submit?'<button type="submit" class="guide-go">Save &amp; next</button>':'<button type="button" class="guide-go" data-guide="next">'+label+'</button>')+'</div>';
 }
@@ -3846,10 +4106,12 @@ function leaveDemo(){
  currentTab=prev.tab;rehearsal=prev.practice;chosenDate=prev.date;
  render();
  window.scrollTo({top:prev.y,behavior:'instant'});
+ if(prev.tab!=='#attendance'&&!panel.open)flyCards();
 }
 function endGuide(restore=false){
  clearTimeout(guideTimer);guideTimer=0;
  guideIndex=-1;guidePanel='';
+ document.body.classList.remove('tour-required');
  guideRing.hidden=guideTip.hidden=true;
  leaveDemo();
  if(restore)$(currentTab==='#attendance'?'#attendanceTour':'#quickTour')?.focus({preventScroll:true});
@@ -3861,7 +4123,11 @@ function placeGuide(){
  if(!target||!target.getClientRects().length){endGuide();return}
  const r=target.getBoundingClientRect();
  const W=document.documentElement.clientWidth,H=window.innerHeight;
- if(r.bottom<0||r.top>H){endGuide();return}
+ if(r.bottom<0||r.top>H){
+   if(requiredTour()){target.scrollIntoView({block:'center',behavior:'instant'});moveGuide()}
+   else endGuide();
+   return
+ }
  const height=guideTip.offsetHeight,width=guideTip.offsetWidth;
  const mid=(r.left+r.right)/2;
  const x=Math.max(12,Math.min(W-width-12,mid-width/2));
@@ -3886,6 +4152,7 @@ function showGuide(i){
  if(i>=5&&!requestAttendance('tour'))return;
  if(i>=5&&!guideDemo)beginDemo();
  guideIndex=i;
+ document.body.classList.toggle('tour-required',i===0||i===1);
  if(guideDemo)$('#attendance .att-grid').dataset.pane=i===9?'subjects':'classes';
  guidePanel='';
  if(i===2){
@@ -3902,7 +4169,6 @@ function showGuide(i){
    target.scrollIntoView({block:'start',behavior:'instant'});
  placeGuide();
  if(!guideTip.hidden){
-   if(i===0)save('timetable-tour-v2',true);
    if(i===5&&cloudReady())save(attendanceTourKey(),true);
    guideTip.focus({preventScroll:true});
  }
@@ -3915,15 +4181,14 @@ function startAttendanceTour(force=false){
 function enterTimetable(replay=false){
  if(currentTab==='#attendance'||panel.open)return;
  if(entryPending){revealSite();render()}
- const first=!visitStarted;
  visitStarted=true;
  endGuide();
  if(replay){
-   view='week';layer='All';spot='';timetable();
+   view=defaultLayout();layer='All';spot='';timetable();
    window.scrollTo({top:0,behavior:'instant'});
  }
- const tour=replay||(first&&!stored('timetable-tour-v2',false));
- openingSetup=confirmedKey!==courseKey()||!validChoice(prefs);
+ const tour=replay||!tourComplete;
+ openingSetup=!setupReady();
  resumeTour=tour;
  const duration=flyCards();
  if(!tour&&!openingSetup)return;
@@ -3932,8 +4197,23 @@ function enterTimetable(replay=false){
 }
 function handleGuide(event){
  const t=event.target,control=t.closest('[data-guide]');
- if(openingSetup&&!panel.open){
+ if(pendingIntro()&&!panel.open){
     event.preventDefault();event.stopImmediatePropagation();skipFlight();return;
+ }
+ if(requiredTour()){
+   const step=guideIndex,action=control?.dataset.guide;
+   const block=()=>{event.preventDefault?.();event.stopImmediatePropagation?.()};
+   if(action){
+     if(action!=='back'&&action!=='next'||action==='back'&&step===0||action==='next'&&step===2){block();return}
+   }else if(step===2){
+     if(!panel.contains(t))block();
+     return;
+   }else if(step===0&&validBatch(t.closest('[data-batch]')?.dataset.batch)){
+     const batch=t.closest('[data-batch]').dataset.batch;
+     rememberCourses(batch);showGuide(1);return;
+   }else if(step===1&&t.closest('.controls .setting')){
+     block();showGuide(2);return;
+   }else{block();return}
  }
  if(control){
   const action=control.dataset.guide;
@@ -3948,7 +4228,7 @@ function handleGuide(event){
   showGuide(i+(action==='back'?-1:1));return;
  }
  if(motionJobs.length)stopArrival();
- if(guideTimer){if(!t.closest('button,a,input,select,textarea'))return;endGuide();return}
+ if(guideTimer){if(!t.closest('button,a,input,select'))return;endGuide();return}
  if(guideIndex<0||guidePanel||guideTip.contains(t))return;
  if(guideDemo){
    const button=t.closest('[data-roll]');
@@ -3970,10 +4250,6 @@ function handleGuide(event){
    if(!t.closest(guideSteps[guideIndex][0]))endGuide(true);
    return;
  }
- if(guideIndex===0&&t.closest('[data-batch]')){showGuide(1);return}
- if(guideIndex===1&&t.closest('.controls .setting')){
-   event.preventDefault();event.stopImmediatePropagation();showGuide(2);return;
- }
  if(guideIndex===3&&t.closest('#schedule .session')){
    guideTip.hidden=guideRing.hidden=true;guidePanel='course';return;
  }
@@ -3984,11 +4260,26 @@ function handleGuide(event){
 }
 window.addEventListener('resize',moveGuide);
 window.addEventListener('scroll',moveGuide,{passive:true});
-window.addEventListener('hashchange',()=>endGuide());
+window.addEventListener('hashchange',()=>{if(!requiredTour()&&!pendingIntro())endGuide()});
 document.addEventListener('click',handleGuide,true);
 document.addEventListener('keydown',e=>{
- if(openingSetup&&!panel.open&&['Tab','Escape','Enter',' ','/','k'].includes(e.key)){
+ if(pendingIntro()&&!panel.open&&['Tab','Escape','Enter',' ','/','k'].includes(e.key)){
    e.preventDefault();e.stopImmediatePropagation();skipFlight();return
+ }
+ if(requiredTour()&&!panel.open){
+   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();return}
+   if(e.key==='Tab'){
+    const targets=guideIndex===0?$$('.batches button:not([data-batch="all"])'):[$('.controls .setting')];
+    const controls=[...targets,...$$('#guide-tip button')];
+    const at=controls.indexOf(document.activeElement);
+    e.preventDefault();e.stopImmediatePropagation();
+    controls[at<0?0:(at+(e.shiftKey?-1:1)+controls.length)%controls.length]?.focus({preventScroll:true});return
+   }
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(e.key==='ArrowRight'||guideIndex>0)showGuide(guideIndex+(e.key==='ArrowRight'?1:-1));
+   }
+   return;
  }
  if(e.key==='Escape'&&motionJobs.length&&!panel.open){e.preventDefault();e.stopImmediatePropagation();skipFlight();return}
  if(guideIndex<0||panel.open)return;
@@ -4055,15 +4346,51 @@ function circuitArt(){
 function setMotion(){
  if(!moving){clearCard();stopArrival()}
  document.documentElement.dataset.flow=moving?'on':'off';
- $('#motion').setAttribute('aria-pressed',moving);
- $('#motion').innerHTML=icon('wave')+' Motion '+(moving?'on':'off');
-}
-function toggleCurrent(){
- moving=!moving;setMotion();
 }
 
-prefersStill.addEventListener?.('change',e=>{if(e.matches){moving=false;setMotion()}});
+prefersStill.addEventListener?.('change',e=>{moving=!e.matches;setMotion()});
 const surface=$('#schedule');
+function selectDay(index,keyboard=false){
+ if(!Number.isInteger(index)||index<0||index>=week.length)return;
+ const previous=picked,fromDay=view==='day';
+ picked=index;view='day';timetable();
+ const selected=$('#schedule .day-pick [aria-pressed=true]');
+ if(keyboard)selected?.focus({preventScroll:true});
+ if(!fromDay||previous===picked||!handset.matches||!moving||prefersStill.matches)return;
+ $('#schedule .agenda')?.animate?.([
+  {transform:'translateX('+(previous<picked?14:-14)+'px)',opacity:.65},
+  {transform:'translateX(0)',opacity:1}
+ ],{duration:185,easing:'ease-out'});
+}
+handset.addEventListener?.('change',()=>{
+ if(expanded)return;
+ view=defaultLayout();
+ if(!entryPending&&currentTab!=='#attendance'){
+  if(motionJobs.length)skipFlight();
+  timetable();moveGuide();
+ }
+});
+// Keep vertical scrolling and pinch zoom native. Ignore short and diagonal gestures.
+let dayTouch=null;
+surface.addEventListener('touchstart',e=>{
+ const touch=e.touches[0];
+ dayTouch=handset.matches&&view==='day'&&!motionJobs.length&&!openingSetup&&guideIndex<0&&e.touches.length===1
+  ?[touch.clientX,touch.clientY]:null;
+},{passive:true});
+surface.addEventListener('touchcancel',()=>{dayTouch=null},{passive:true});
+surface.addEventListener('touchend',e=>{
+ const start=dayTouch;dayTouch=null;
+ if(!start||e.touches.length||view!=='day'||panel.open)return;
+ const t=e.changedTouches[0],dx=t.clientX-start[0],dy=t.clientY-start[1];
+ if(Math.abs(dx)<48||Math.abs(dx)<Math.abs(dy)*1.8)return;
+ if(e.cancelable)e.preventDefault();
+ selectDay(picked+(dx<0?1:-1));
+},{passive:false});
+surface.addEventListener('keydown',e=>{
+ if(!e.target.closest('[data-day]')||view!=='day'||guideIndex>=0||openingSetup)return;
+ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ e.preventDefault();selectDay(picked+(e.key==='ArrowRight'?1:-1),true);
+});
 const peek=$('#course-peek');
 let hoverCard=null,hoverBox=null,hoverRAF=0,peekTimer=0,hoverTimer=0,mouseX=0,mouseY=0;
 function clearCard(){
@@ -4126,7 +4453,7 @@ if(currentTab==='#attendance'){attendanceIntent='page';currentTab='#timetable'}
 circuitArt();setMotion();initLogin();
 // A slow network must still allow guest entry without a second welcome on resolution.
 if(awaitingFirstSession)setTimeout(()=>{
- if(awaitingFirstSession&&entryPending&&!panel.open)welcomePanel('Still connecting to Google. You can continue as a guest.');
+ if(awaitingFirstSession&&entryPending&&!panel.open)welcomePanel('Connecting to Google…');
 },4500);
 </script>
 </body>
