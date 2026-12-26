@@ -74,7 +74,7 @@ b,h2,h3,strong{font-weight:620}
 .session strong{font-weight:610}
 .session.live:after{content:"";width:6px;height:6px;border-radius:100%;background:var(--color);position:absolute;top:8px;left:9px}
 .session.dim{opacity:.26}
-.session.dim:is(:hover,:focus-visible){opacity:1}
+.session.dim:focus-visible{opacity:1}
 .wide{gap:9px;justify-content:center}
 .detail,.slot{font-size:.79em;letter-spacing:0;line-height:1.22;color:var(--detail);font-weight:450}
 .slot{position:absolute;right:8px;top:6px;font-size:10px}
@@ -270,7 +270,6 @@ details[open]>summary>.ico{transform:rotate(180deg)}
 .rail{width:max(calc((100vw - 1312px)/2 + 4px),6.7%);height:78%;position:absolute;top:calc(var(--nav) + var(--mast)*.65);left:-.8%;opacity:.2;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
 .rail.other{right:-.8%;left:auto;transform:scale(-1,-1);top:calc(var(--nav) + var(--mast)*.5)}
 .waves{transform-origin:center;transition:filter .6s var(--ease)}
-.energized .waves{filter:saturate(1.32)}
 .pulse{stroke-dasharray:24 976;opacity:0}
 .pulse.trace{stroke-dasharray:15 985}
 [data-flow=on] .waves{animation:breathe 13s ease-in-out infinite alternate}
@@ -332,7 +331,6 @@ h1,.library-bar h2{font-weight:630;letter-spacing:-.052em;line-height:1.12;font-
 .free{display:grid;place-items:center;background:color-mix(in srgb,var(--soft) 62%,var(--paper))}
 .session{transition:transform .2s var(--ease),background .23s var(--ease),box-shadow .23s var(--ease),opacity .23s var(--ease)}
 .session strong{font-weight:585}
-.session.related{background:color-mix(in srgb,var(--fill) 93%,var(--color))}
 .session:is(:focus-visible,.live){box-shadow:inset 0 0 0 1.5px var(--color)}
 @media(hover:hover){
  .session:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color) 42%,transparent),0 4px 11px -6px var(--color)}
@@ -767,8 +765,7 @@ main>section:not([hidden]),#schedule.daily .agenda,#topicBody>*{animation:enter 
 .week .session.Lab{background-image:linear-gradient(120deg,color-mix(in srgb,var(--paper) 26%,transparent),transparent),repeating-linear-gradient(132deg,transparent 0 7px,color-mix(in srgb,var(--color) 4%,transparent) 7px 8px)}
 .week .session.Lab:before{display:none}
 .week .session .badge{background:color-mix(in srgb,var(--paper) 68%,var(--fill));color:var(--text);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color) 20%,transparent)}
-.week .session.related,.agenda .session.related{background-color:color-mix(in srgb,var(--fill) 91%,var(--color))}
-.week .session:is(.live,:focus-visible,:hover),.agenda .session:is(.live,:focus-visible,:hover){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--color) 78%,transparent),0 3px 9px -7px var(--color)}
+.week .session:is(.live,:focus-visible),.agenda .session:is(.live,:focus-visible){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--color) 78%,transparent),0 3px 9px -7px var(--color)}
 .week .session strong{font-weight:610}
 @media(max-width:1040px){.primary{margin-left:0}.tools .login{padding:0 11px;height:34px}}
 @media(max-width:815px){.tools .login span{display:none}.tools .login{width:33px;height:33px;padding:0}.brand span{font-size:1.1rem}.primary{gap:16px}}
@@ -844,8 +841,7 @@ h1,.library-bar h2{font-weight:720;letter-spacing:-.049em}
 .week .stack .session{font-size:min(.94rem,1.16vw);border-radius:calc(var(--corner) * .74)}
 .week .free{border:1px dashed color-mix(in srgb,var(--faint) 21%,transparent);background:transparent}
 .week .free:before{background:color-mix(in srgb,var(--faint) 52%,transparent)}
-.week .session.related,.agenda .session.related{background:color-mix(in srgb,var(--fill) 64%,var(--paper))}
-.week .session:is(.live,:focus-visible,:hover),.agenda .session:is(.live,:focus-visible,:hover){box-shadow:0 4px 14px -6px color-mix(in srgb,var(--color) 48%,transparent);border-color:var(--color)}
+.week .session:is(.live,:focus-visible),.agenda .session:is(.live,:focus-visible){box-shadow:0 4px 14px -6px color-mix(in srgb,var(--color) 48%,transparent);border-color:var(--color)}
 .session.live:after{top:6px;left:auto;right:6px}
 .week .slot{color:var(--muted);top:4px;right:6px}
 .week .live .slot{right:15px}
@@ -1165,15 +1161,7 @@ main>section#attendance:not([hidden]){animation:none}
  #phase4.in-flight .session.soaring{pointer-events:none}
  #phase4.in-flight #quickTour svg{display:none}
  #phase4.in-flight #quickTour:before{content:"";width:11px;height:11px;border-radius:2px;background:currentColor}
- #schedule .session{transition:transform .42s cubic-bezier(.18,.78,.2,1),background-color .25s,border-color .22s,box-shadow .28s,opacity .25s}
  #schedule .session:hover{transform:none}
- #schedule .session.related{background:color-mix(in srgb,var(--fill) 48%,var(--paper));border-color:color-mix(in srgb,var(--color) 27%,var(--paper))}
- #schedule .session.pointed{z-index:4;border-color:var(--color);box-shadow:0 8px 21px -9px color-mix(in srgb,var(--color) 49%,transparent),0 1px 5px #112e3010}
- #schedule .session.pointed{opacity:1}
- #schedule .session .card-glow{pointer-events:none;position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse 76% 135% at var(--hot-x) var(--hot-y),color-mix(in srgb,var(--color) 17%,transparent),transparent 80%)}
- #schedule .session.pointed.lean .card-glow{opacity:1}
- #schedule .session.pointed.lean .card-glow:after{content:'';position:absolute;inset:0 0 -4px;pointer-events:auto}
- #schedule .session.pointed .detail{color:var(--text)}
  #course-peek{position:fixed;pointer-events:none;z-index:80;padding:8px 13px;max-width:min(300px,90vw);background:#16362f;color:#fff;font-size:13px;font-weight:520;line-height:1.4;text-align:center;border-radius:10px;box-shadow:0 4px 16px #122f3030}
  [data-theme=dark] #course-peek{color:var(--bg);background:var(--ink)}
  #guide-tip{width:min(298px,calc(100vw - 24px))}
@@ -1184,10 +1172,6 @@ main>section#attendance:not([hidden]){animation:none}
 .card-glow{display:none}
 @media screen and (prefers-reduced-motion:no-preference){
  [data-flow=on] #schedule .card-glow{display:block}
- [data-flow=on] #schedule .session.pointed.lean{
-   transform:perspective(850px) translateY(-2px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.018);
-   transition:transform .16s cubic-bezier(.24,.8,.28,1),border-color .2s,box-shadow .24s,background-color .2s}
- [data-flow=on] #schedule .session.pointed.lean:active{transform:scale(.985);transition-duration:.085s}
  [data-flow=on] #course-peek{animation:appear .16s ease-out}
 }
 @media print{#course-peek{display:none!important}}
@@ -1246,13 +1230,8 @@ main>section#attendance:not([hidden]){animation:none}
  }
  .glass-etch svg{position:absolute;right:-1px;bottom:-1px;width:60%;height:66%;max-width:186px}
  .stack .glass-etch{visibility:hidden}
- #schedule .session.related{background-color:color-mix(in srgb,var(--fill) 85%,var(--frost));border-color:var(--ice)}
- #schedule .session:is(.pointed,:focus-visible,.live){
+ #schedule .session:is(:focus-visible,.live){
   border-color:var(--color);box-shadow:var(--tile-shadow),0 9px 20px -9px var(--ice)
- }
- #schedule .session .card-glow{
-  background:radial-gradient(ellipse 47% 99% at var(--hot-x) var(--hot-y),var(--reflection),transparent),
-   radial-gradient(ellipse 82% 130% at var(--hot-x) var(--hot-y),var(--mist),transparent)
  }
  #schedule .session.live:after{box-shadow:0 0 0 3px var(--mist)}
  @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
@@ -1260,7 +1239,7 @@ main>section#attendance:not([hidden]){animation:none}
    -webkit-backdrop-filter:blur(19px) saturate(130%);backdrop-filter:blur(19px) saturate(130%)
   }
   #phase4:not(.in-flight) #schedule .session{
-   -webkit-backdrop-filter:blur(12px) saturate(125%);backdrop-filter:blur(12px) saturate(125%)
+   -webkit-backdrop-filter:blur(16px) saturate(108%);backdrop-filter:blur(16px) saturate(108%)
   }
  }
  @media(min-width:901px){
@@ -1419,6 +1398,49 @@ main>section#attendance:not([hidden]){animation:none}
  #attendance .by-subject .att-link{padding-inline:6px}
 }
 
+/* A clear centre, soft tint at the perimeter and a double glass edge.
+   Transparency belongs to the material, never the labels. */
+@media screen{
+ #schedule .session,#schedule .week .session{
+   --wash:15%;--haze:5%;--etch:.155;--reflection:#ffffff63;--frost:#ffffff4d;
+   --edge:color-mix(in srgb,var(--color) 11%,transparent);
+   --tile-shadow:inset 0 1px 1px #ffffffc4,inset 0 -1px 1px #3964610c,0 0 0 1px #193f4710,0 3px 10px -6px #16444730;
+   background:linear-gradient(150deg,var(--reflection),transparent 38% 82%,#ffffff15),
+     radial-gradient(ellipse 85% 146% at 102% 106%,var(--ice),transparent 90%),
+     linear-gradient(115deg,var(--mist),transparent 62%),var(--frost);
+   border-color:#ffffffba #ffffff75 #ffffff90 #ffffffac;
+   box-shadow:var(--tile-shadow);
+   transition:opacity .2s ease,transform .18s ease;
+ }
+ [data-theme=dark] #schedule .session,[data-theme=dark] #schedule .week .session{
+   --frost:#c8efff09;--reflection:#e0ffff15;--etch:.13;--wash:14%;--haze:4%;
+   --tile-shadow:inset 0 1px 0 #ffffff0d,0 1px 1px #0002,0 4px 12px -5px #0002;
+   border-color:#ffffff33 #e3ffff17 #c7eaff1c #ffffff27;
+ }
+ #schedule .session:before{box-shadow:inset 0 1px 1px #fff4}
+ #schedule .session:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+ #schedule .session .card-glow{pointer-events:none;position:absolute;inset:0;opacity:0;z-index:-1;border-radius:inherit;
+   box-shadow:inset 0 0 0 1px var(--glint);transition:opacity .17s ease;
+   background:radial-gradient(ellipse 80% 125% at var(--hot-x,50%) var(--hot-y,0%),var(--reflection),transparent 78%)}
+ #phase4:not(.in-flight) #schedule .session.pointed .card-glow{opacity:.72}
+ #phase4:not(.in-flight) #schedule .session:active{transform:scale(.993)}
+ #phase4.in-flight #schedule .session{transition:none}
+ #phase4.in-flight .socket{--track:color-mix(in srgb,var(--muted) 44%,transparent);--liner:color-mix(in srgb,var(--muted) 7%,transparent)}
+ #phase4.in-flight .socket:before{background:linear-gradient(90deg,transparent,var(--glint),transparent)}
+ #phase4.in-flight .socket i{border-bottom-width:2px}
+ #phase4.in-flight .socket i:first-child{border-left-width:1px}
+ #phase4.in-flight .socket i:last-child{border-right-width:1px}
+ @media(prefers-reduced-motion:reduce){#phase4:not(.in-flight) #schedule .session:active{transform:none}}
+}
+.att-kind{display:grid;grid-template-columns:1fr 1fr;margin:15px 0 5px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--line) 60%,transparent);gap:4px}
+.att-kind button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.86rem;line-height:1.24;letter-spacing:-.012em;min-height:39px;border-radius:11px;font-weight:580;color:var(--muted)}
+.att-kind button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 5px #0a403618;color:var(--accent)}
+.att-kind .ico{width:16px;height:16px}
+.att-kind button:hover{color:var(--accent)}
+.lab-empty{padding:24px 6px;text-align:center;color:var(--muted);font-size:.93rem;line-height:1.5}
+.lab-empty button{margin:15px auto 0;display:flex}
+@media(max-width:390px){.att-kind button{font-size:.82rem}.att-kind .ico{display:none}}
+
 @media screen and (prefers-reduced-transparency:reduce),screen and (prefers-contrast:more),screen and (forced-colors:active){
  #phase4 :is(#schedule .session,#attendance .roll-row,#attendance .att-card,#attendance .att-tools,#timetable .appbar,#timetable .planner){
   -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--paper);border:1px solid var(--muted);box-shadow:none
@@ -1465,8 +1487,6 @@ main>section#attendance:not([hidden]){animation:none}
 .welcome-crest{border-radius:50%}
 .awaiting-entry #panel::backdrop{background:radial-gradient(ellipse at 50% 44%,transparent,#2358540e);backdrop-filter:blur(1px)}
 @media screen{
- #schedule .session{--frost:#ffffff83;--reflection:#ffffff99}
- [data-theme=dark] #schedule .session{--frost:#1c2d3588;--reflection:#dfffff20}
  #phase4.in-flight #schedule{position:relative;isolation:isolate}
  #phase4.in-flight #schedule .session.soaring{z-index:3;transition:none}
  #phase4.in-flight #schedule .session:not(.soaring){z-index:1}
@@ -1485,6 +1505,21 @@ main>section#attendance:not([hidden]){animation:none}
  .socket i:first-child:after{left:25%}.socket i:last-child:after{right:25%}
 }
 
+
+#panel.course-setup{width:min(448px,94%);max-height:94dvh;padding:0 clamp(17px,4vw,26px) 24px}
+.course-setup .modal-head{padding:24px 0 8px}
+.course-setup h2{font-size:1.45rem;letter-spacing:-.04em}
+#startCourses p{font-size:.89rem;color:var(--muted);line-height:1.45;margin:0 0 14px}
+#startCourses fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+#startCourses legend{font-size:.92rem;letter-spacing:-.015em;font-weight:660;margin:0 0 2px;padding:0}
+.select-course{display:flex;align-items:center;gap:11px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;margin-top:7px;cursor:pointer;background:var(--paper);line-height:1.25;font-size:.93rem;font-weight:570;min-height:48px}
+.select-course input{accent-color:var(--accent);width:17px;height:17px;flex:none;margin:0}
+.select-course small{display:block;color:var(--muted);font-size:.76rem;margin-bottom:3px;font-weight:570}
+.select-course:hover{border-color:var(--accent)}
+.select-course:has(:checked){border-color:var(--accent);background:var(--active)}
+.select-course:has(:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+#startCourses .btn{width:100%;min-height:46px}
+@media(max-height:680px){#startCourses .select-course{padding-block:7px;margin-top:5px}.course-setup .modal-head{padding-top:13px}#startCourses fieldset{margin-bottom:11px}}
 </style>
 </head>
 <body>
@@ -1537,7 +1572,7 @@ main>section#attendance:not([hidden]){animation:none}
  <div id="legend" aria-label="Highlight a subject"></div>
 </section>
 <section id="attendance" aria-label="Attendance" hidden></section>
-<footer><span>SVNIT Surat · Electrical Engineering</span><button id="motion" class="plain" data-act="motion" title="Toggle card animation and background motion"></button><span>Designed by <b>Suryaprakash Tiwari</b></span></footer>
+<footer><span>SVNIT Surat · Electrical Engineering</span><button id="motion" class="plain" data-act="motion" title="Toggle motion until the next refresh"></button><span>Designed by <b>Suryaprakash Tiwari</b></span></footer>
 </main>
 <div id="course-peek" aria-hidden="true" hidden></div>
 <div id="guide-ring" hidden aria-hidden="true"></div>
@@ -2470,9 +2505,11 @@ async function switchUser(user){
  const token=++generation;
  loadingAccount=!!user;
  if(!user)returnPublic();
+ openingSetup=false;
  if(panel.open){panel.className='';panel.close()}
  account=null;currentRef=null;confirmed=null;dirty=false;sending=false;
- book=blankBook();rehearsal=null;attendancePane='classes';lastBulk=null;progress={};notes={};chosenDate=bounds(rollToday());
+ if(!user&&!entryPending)applySavedCourses();
+ book=blankBook();rehearsal=null;attendancePane='classes';subjectKind='regular';lastBulk=null;progress={};notes={};chosenDate=bounds(rollToday());
  $('#topicBody')?.replaceChildren();panel.innerHTML='';$('#attendance').innerHTML='';
  cloudMessage(user?'Loading attendance…':'Signed out');render();
  if(!user){if(entryPending)welcomeOrResume();return}
@@ -2489,7 +2526,8 @@ async function switchUser(user){
   const snap=await cloudAPI.getDocFromServer(ref);
   if(token!==generation)return;
   const data=snap.exists()?validateBook(snap.data()):blankBook();
-  currentRef=ref;confirmed=copyData(data);book=data;
+  currentRef=ref;confirmed=copyData(data);book=data;freshRegister=!snap.exists();
+  if(!entryPending){if(!stored(courseKey(),null)&&confirmedKey==='courses-v1-guest'&&validChoice(prefs))rememberCourses();applySavedCourses()}
   const destination=attendanceIntent;
   attendanceIntent='';loadingAccount=false;
   if(destination==='page')currentTab='#attendance';
@@ -2681,7 +2719,6 @@ function timetable(){
  if(entryPending)return;
  if(motionJobs.length)stopArrival();
  clearCard();
- document.documentElement.classList.remove('energized');
   $('#heading').textContent=view==='week'?'Weekly timetable':days[picked];
 $('#timetable').classList.toggle('one-day',view==='day');
  for(let mode of ['week','day'])$('.segment [data-act="'+mode+'"]').setAttribute('aria-pressed',mode===view);
@@ -2730,7 +2767,7 @@ let notes=connected?{}:stored('notes',{});
 // The calendar is independent of the replaceable weekly pattern. All dates use IST.
 const defaultTerm={first:'2027-01-04',last:'2027-04-23',mid1:'2027-03-08',mid2:'2027-03-15',practical:'2027-04-19',final1:'2027-04-26',final2:'2027-05-01'};
 let book=blankBook();
-let rehearsal=null,guideDemo=null,attendancePane='classes',lastBulk=null;
+let rehearsal=null,guideDemo=null,attendancePane='classes',subjectKind='regular',lastBulk=null;
 function canUndoBulk(date){
  return lastBulk&&lastBulk.date===date&&lastBulk.practice===rehearsal&&lastBulk.generation===generation;
 }
@@ -2745,6 +2782,7 @@ const shift=(k,n)=>iso(epoch(k)+n*dayMS);
 const weekday=k=>dayOf(new Date(epoch(k)));
 const attStyles={P:'Present',A:'Absent',X:'Cancelled'};
 function persistRoll(){
+ if(!rehearsal)freshRegister=false;
  if(rehearsal||!cloudReady())return;
  dirty=true;pushBook();
 }
@@ -3033,12 +3071,14 @@ function validateExtras(x,validDay){
 }
 
 const rollOpen=(k,s)=>!!rehearsal||k<rollToday()||(k===rollToday()&&timeOf(ist())>=mins(classTime(s)[0]));
-function attendanceTotals(r){
+function attendanceTotals(r,kind='regular'){
  const by={},c=r.config;
+ const includes=type=>(type==='Lab')===(kind==='labs');
  const use=code=>by[code]??(by[code]={p:0,a:0,x:0,items:[]});
- for(const s of scheduleFor(c).flat())if(!s.needs)use(s.code);
+ for(const s of scheduleFor(c).flat())if(!s.needs&&includes(s.type))use(s.code);
  for(const [key,status] of Object.entries(r.marks)){
   const [k,index,code,batch,type]=key.split('|');
+  if(!includes(type))continue;
   if(k<c.first||k>c.last||(!rehearsal&&k>rollToday())||!COURSES[code]||!attStyles[status])continue;
   if((type==='Lab'&&batch!==c.batch)||(type==='Honors'&&!c.honors)||(type!=='Extra'&&plan.electives[code]&&c.elective!==code))continue;
   const item=use(code);item[status.toLowerCase()]++;
@@ -3093,7 +3133,7 @@ function attendance(){
    $('#attendance').innerHTML='';
    return;
  }
- const r=roll(),c=r.config,now=rollToday(),k=chosenDate=bounds(chosenDate),d=weekday(k),mon=shift(k,-d),{by}=attendanceTotals(r);
+ const r=roll(),c=r.config,now=rollToday(),k=chosenDate=bounds(chosenDate),d=weekday(k),mon=shift(k,-d),kind=guideDemo?'regular':subjectKind,{by}=attendanceTotals(r,kind);
  const problem=academicNote(k,c),paused=(problem&&!r.overrides[k])||r.overrides[k]==='off';
  const rows=dayRegister(r,k,scheduleFor(c)),future=!rehearsal&&k>now;
  const done=rows.filter(s=>!s.needs&&r.marks[markKey(k,s)]).length;
@@ -3141,23 +3181,28 @@ function attendance(){
  </article>
  <div class="att-side">
  <article class="att-card by-subject"><header><h3>Attendance by subject</h3><button class="att-link" data-roll="settings" aria-label="Edit subject attendance target">Target ${c.goal}% ${icon('sliders')}</button></header>
+ <div class="att-kind" role="group" aria-label="Attendance type">
+  <button data-roll="kind" data-kind="regular" aria-pressed="${kind==='regular'}">${icon('book')}Regular classes</button>
+  <button data-roll="kind" data-kind="labs" aria-pressed="${kind==='labs'}">${icon('lab')}Labs${c.batch?' · '+c.batch:''}</button>
+ </div>
+ ${kind==='labs'&&!c.batch?'<div class="lab-empty">Choose your batch to see lab attendance.<button class="btn" data-roll="settings">Choose A1 or A2</button></div>':''}
  <div class="subject-list">${Object.entries(by).map(([code,v])=>{
     const held=v.p+v.a,score=held?100*v.p/held:0,low=held&&v.p*100<held*c.goal;
     const message=held?advice(v,c.goal):'No marked classes yet';
-    return `<button class="subject-line ${COURSES[code].color}${low?' low':!held?' unmarked':''}" data-roll="history" data-course="${code}" title="View ${code} history">
+    return `<button class="subject-line ${COURSES[code].color}${low?' low':!held?' unmarked':''}" data-roll="history" data-course="${code}" data-kind="${kind}" title="View ${code} ${kind==='labs'?'lab':'class'} history">
        <span class="att-ring" style="--score:${score}%"><strong>${percent(v)}</strong></span>
-       <span class="subject-copy"><b>${COURSES[code].short}</b><small>${held?v.p+' of '+held+' attended':code}${held?' · '+v.a+' absent':''}</small><span class="advice">${message}</span></span>
+       <span class="subject-copy"><b>${COURSES[code].short}${kind==='labs'?' Lab':''}</b><small>${held?v.p+' of '+held+' attended':code}${held?' · '+v.a+' absent':''}</small><span class="advice">${message}</span></span>
        ${icon('right')}
     </button>`;
  }).join('')}</div>
- <small>Tap a subject for its history. Cancelled and unmarked classes don’t count.</small></article>
+ <small>${kind==='labs'?'Only marked lab sessions count.':'Lectures, tutorials and extra lectures count here. Labs are separate.'} Cancelled classes don’t count.</small></article>
  ${milestones(c)}</div></div>`;
  cloudBadge();
 }
-function historyPanel(code){
+function historyPanel(code,kind='regular'){
  if(!cloudReady())return;
- const v=attendanceTotals(roll()).by[code];if(!v)return;
- modal(COURSES[code].short,`<p class="secondary">${v.p} present · ${v.a} absent · ${v.x} cancelled</p>
+ const v=attendanceTotals(roll(),kind).by[code];if(!v)return;
+ modal(COURSES[code].short+(kind==='labs'?' Lab · '+roll().config.batch:' · Regular classes'),`<p class="secondary">${v.p} present · ${v.a} absent · ${v.x} cancelled</p>
  ${v.items.sort((a,b)=>b.key.localeCompare(a.key)).map(s=>`<button class="result" data-roll="pick" data-date="${s.k}"><span>${nice(s.k)} · ${s.type}<small>${range(classTime(s))}</small></span><span style="margin-left:auto">${attStyles[s.status]}</span>${icon('right')}</button>`).join('')||'<p>No attendance marked yet.</p>'}`);
 }
 function parseRoll(raw){
@@ -3182,6 +3227,11 @@ function rollAction(d){
  const r=roll(),k=chosenDate,c=r.config;
  const rows=dayRegister(r,k,scheduleFor(c));
  const blocked=(!r.overrides[k]&&academicNote(k,c))||r.overrides[k]==='off';
+ if(d.roll==='kind'){
+   if(guideDemo||!['regular','labs'].includes(d.kind))return;
+   subjectKind=d.kind;attendance();
+   $('#attendance [data-roll="kind"][data-kind="'+subjectKind+'"]')?.focus({preventScroll:true});return;
+ }
  if(d.roll==='pane'){
    if(guideDemo||!['classes','subjects','calendar'].includes(d.pane))return;
    attendancePane=d.pane;attendance();
@@ -3200,7 +3250,7 @@ function rollAction(d){
  case 'practice':
   attendancePane='classes';rehearsal=rehearsal?null:{config:{...book.config,batch:book.config.batch||'A1',elective:book.config.elective||'EE255'},marks:{},overrides:{},extras:{}};
   chosenDate=rehearsal?rehearsal.config.first:bounds(rollToday());break;
- case 'history':historyPanel(d.course);return;
+ case 'history':historyPanel(d.course,d.kind);return;
  case 'pick':attendancePane='classes';chosenDate=bounds(d.date);if(panel.open)panel.close();break;
  case 'prev':case 'next':chosenDate=bounds(shift(k,d.roll==='next'?7:-7));break;
  case 'now':chosenDate=bounds(rollToday());break;
@@ -3246,6 +3296,7 @@ function expand(){
 }
 function revealSite(){
  if(!entryPending)return;
+ applySavedCourses();
  week=buildWeek(prefs);
  entryPending=false;
  $('#phase4').classList.remove('awaiting-entry');
@@ -3273,17 +3324,70 @@ const closeBtn=`<button data-act="close" class="icon plain close" aria-label="Cl
 function modal(title,body,style='small'){
   clearCard();
   panel.className=style;
-  panel.innerHTML=`<div class="modal-head"><h2 id="panelTitle">${title}</h2>${closeBtn}</div>`+body;
+  panel.innerHTML=`<div class="modal-head"><h2 id="panelTitle">${title}</h2>${style==='course-setup'?'':closeBtn}</div>`+body;
   if(!panel.open)panel.showModal();
   panel.scrollTop=0;
   document.body.classList.add('locked');
 }
+// A deliberate choice is different from the all-courses sample view.
+const courseKey=()=> 'courses-v1-'+(account?.uid||'guest');
+const validChoice=c=>!!c&&Object.hasOwn(plan.electives,c.elective)&&typeof c.honors==='boolean';
+let confirmedKey='',openingSetup=false,resumeTour=false;
+// Seed a brand-new register in memory only. Existing Firestore records stay authoritative.
+let freshRegister=false;
+function seedAttendanceChoices(){
+ if(!freshRegister||!cloudReady()||confirmedKey!==courseKey()||!validChoice(prefs))return;
+ if(Object.keys(book.marks).length||Object.keys(book.overrides).length||Object.keys(book.extras).length||dirty||sending)return;
+ book.config.elective=prefs.elective;
+ book.config.honors=prefs.honors;
+}
+function applySavedCourses(){
+ const choice=stored(courseKey(),null);
+ if(validChoice(choice)){
+   prefs.elective=choice.elective;prefs.honors=choice.honors;confirmedKey=courseKey();
+ }else if(confirmedKey!==courseKey()){
+   confirmedKey='';prefs.elective='all';prefs.honors=true;
+ }
+ seedAttendanceChoices();
+ if(week)week=buildWeek(prefs);
+}
+function rememberCourses(){
+ confirmedKey=courseKey();
+ save(confirmedKey,{elective:prefs.elective,honors:prefs.honors});
+ seedAttendanceChoices();
+}
+function chooseCourses(tour){
+ if(panel.open||currentTab==='#attendance')return;
+ resumeTour=tour;openingSetup=false;
+ const choice=(group,value,code,title)=>`<label class="select-course"><input type="radio" name="${group}" value="${value}" required>
+ <span>${code?'<small>'+code+'</small>':''}${title}</span></label>`;
+ modal('Choose your courses',`<form id="startCourses">
+ <p>Choose one option in each group. You can change these in timetable settings.</p>
+ <fieldset><legend>Department elective</legend>
+ ${Object.keys(plan.electives).map(k=>choice('elective',k,k,COURSES[k].title)).join('')}</fieldset>
+ <fieldset><legend>Honours</legend>
+ ${choice('honors','yes','EE293',COURSES.EE293.title)}
+ ${choice('honors','no','','No honours')}</fieldset>
+ <button class="btn primary-btn" type="submit">Show my timetable ${icon('right')}</button></form>`,'course-setup');
+}
+function finishEntry(tour){
+ if(openingSetup){chooseCourses(tour);return}
+ if(tour&&!panel.open&&currentTab!=='#attendance'&&view==='week'&&!expanded)showGuide(0);
+}
+function submitCourses(data){
+ const elective=data.get('elective'),honors=data.get('honors');
+ if(!Object.hasOwn(plan.electives,elective)||!['yes','no'].includes(honors))return;
+ prefs.elective=elective;prefs.honors=honors==='yes';
+ rememberCourses();
+ week=buildWeek(prefs);spot='';layer='All';
+ panel.className='courses-saved';panel.close();render();
+}
+
 function settings(guided=false){
-  modal(guided?'Select your elective':'Timetable settings',`<form id="preferences" class="${guided?'guided':''}">
-    ${guided?guideCount(2)+'<p class="guide-instructions"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Pick one or keep all.</p>':''}
+  modal(guided?'Your timetable settings':'Timetable settings',`<form id="preferences" class="${guided?'guided':''}">
+    ${guided?guideCount(2)+'<p class="guide-instructions"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Update your choices here.</p>':''}
     <fieldset><legend>Lab batch</legend><div class="choices">${['all',...Object.keys(plan.labs)].map(b=>`<label><input type="radio" name="batch" value="${b}" ${prefs.batch===b?'checked':''}><span>${b==='all'?'A1 + A2':b}</span></label>`).join('')}</div></fieldset>
     <fieldset class="guide-choice"><legend>Department elective</legend>
-    <label class="option"><input type="radio" name="elective" value="all" ${prefs.elective==='all'?'checked':''}><span>All elective options<small>SEM · DSP · EAM</small></span></label>
     ${Object.keys(plan.electives).map(code=>`<label class="option"><input type="radio" name="elective" value="${code}" ${prefs.elective===code?'checked':''}><span>${COURSES[code].title}<small>${code} · ${plan.electives[code][0]}</small></span></label>`).join('')}</fieldset>
     ${plan.honors.length?`<fieldset><legend>Honors</legend><label class="option"><input type="checkbox" name="honors" ${prefs.honors?'checked':''}><span>${COURSES[plan.honors[0][3]].title}<small>${plan.honors[0][3]} · Optional</small></span></label></fieldset>`:''}
     <fieldset class="display-prefs"><legend>Weekly view</legend>
@@ -3400,9 +3504,13 @@ function printGrid(){
 }
 window.addEventListener('beforeprint',printGrid);
 window.addEventListener('afterprint',()=>$('#paper')?.remove());
+panel.addEventListener('cancel',e=>{if(panel.className==='course-setup')e.preventDefault()});
 panel.addEventListener('close',()=>{
   if(panel.open)return;
   document.body.classList.remove('locked');
+  if(panel.className==='courses-saved'){
+    panel.className='';const tour=resumeTour;resumeTour=false;finishEntry(tour);return
+  }
   if(guidePanel==='demo'&&guideDemo){
     guidePanel='';attendance();
     showGuide(guideIndex===9?9:guideIndex+1);return;
@@ -3428,16 +3536,18 @@ panel.addEventListener('close',()=>{
   if(currentTab==='#attendance')attendance();
 });
 panel.addEventListener('click',e=>{
-  if(e.target!==panel)return;
+  if(e.target!==panel||panel.className==='course-setup')return;
   const b=panel.getBoundingClientRect();
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)panel.close();
 });
 panel.addEventListener('submit',e=>{
   e.preventDefault();const data=new FormData(e.target);
+  if(e.target.id==='startCourses'){submitCourses(data);return}
   if(e.target.id==='extraForm'){saveExtra(data);return}
   if(e.target.id==='rollForm'){saveConfig(data);return}
+  if(!Object.hasOwn(plan.electives,data.get('elective')))return;
   prefs={batch:data.get('batch'),elective:data.get('elective'),honors:data.has('honors'),compact:data.has('compact'),slots:data.has('slots'),rooms:data.has('rooms')};
-  week=buildWeek(prefs);spot="";layer="All";save("division-A",prefs);
+  rememberCourses();week=buildWeek(prefs);spot="";layer="All";save("division-A",prefs);
   if(guidePanel==='elective')guidePanel='saved';
   panel.close();render();
 });
@@ -3484,7 +3594,7 @@ case 'week':case 'day': view=d.act;timetable();window.scrollTo(0,0);return;
   timetable();if(d.act==='week')flyCards();
 });
 document.addEventListener('keydown',e=>{
-  if(panel.open||entryPending)return;
+  if(panel.open||entryPending||openingSetup)return;
   if(e.key==='Escape'&&(spot||layer!=='All')){spot='';layer='All';highlight();return}
   if(e.key==='Escape'&&expanded){expand();return}
   if(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')||(e.key==='/'&&e.target.tagName!=='INPUT')){
@@ -3493,6 +3603,8 @@ document.addEventListener('keydown',e=>{
 });
 
 function followHistory(){
+ if(panel.open&&panel.className==='course-setup')return;
+ if(openingSetup&&!panel.open){skipFlight();return}
  if(guideDemo){if(panel.open)panel.close();endGuide()}
  const tab=location.hash==='#study'?'#attendance':location.hash;
  if(attendanceIntent&&tab!=='#attendance'){
@@ -3500,6 +3612,7 @@ function followHistory(){
    if(panel.open&&panel.className==='welcome-panel')panel.close();
  }
  currentTab=tab;render();window.scrollTo(0,0);
+ if(!entryPending&&!panel.open&&currentTab!=='#attendance'&&confirmedKey!==courseKey())enterTimetable();
 }
 window.addEventListener('popstate',followHistory);
 window.addEventListener('hashchange',followHistory);
@@ -3572,7 +3685,7 @@ function landingOrder(boxes,area){
    for(let j=1;j<remaining.length;j++)if(score(remaining[j])<score(remaining[best]))best=j;
    const [next]=remaining.splice(best,1);
    order.push(next);times[next.n]=ms;
-   ms+=[330,235,122,363,240,320,145,342][i%8];
+   ms+=[242,183,105,298,185,230,116,265][i%8];
  }
  return times;
 }
@@ -3588,23 +3701,26 @@ function planFlight(box,area,n,turn,delay){
  const dx=(vx*edge-x)*w/2+vx*box.width*.52;
  const dy=(vy*edge-y)*h/2+vy*box.height*.64;
  const dist=max(1,hypot(dx,dy));
- const bow=turn*min(dist*.22,box.width*.58,86),lift=min(23,box.height*.30);
- const duration=Math.round(1570+75*seed+min(120,dist*.22));
+ const bow=turn*min(dist*.12,box.width*.28,48),lift=min(15,box.height*.21);
+ const duration=Math.round(1440+40*seed+min(120,dist*.24));
  const unit=t=>min(1,max(0,t)),smooth=t=>unit(t)**2*(3-2*unit(t));
  const f=x=>abs(x)<.0005?'0.000':x.toFixed(3);
  const frames=[];
  for(let i=0;i<=80;i++){
    const t=i/80;
    // A curved approach brakes above the socket. Drop straight into the guides.
-   const approach=unit(t/.68),remaining=(1-approach)**2.5;
+   const approach=unit(t/.66),remaining=(1-approach)**3;
    const arc=bow*4*remaining*(1-remaining),drop=smooth((t-.71)/.245);
    const level=1-smooth((t-.09)/.6);
    const px=dx*remaining-vy*arc;
    const py=dy*remaining+vx*arc-lift*(1-remaining)*(1-drop);
-   const pitch=(vy*22-18)*level+5*(1-drop);
-   const yaw=-vx*29*level,roll=turn*(8*seed+7*vx)*level;
-   const scale=1-.34*remaining-.045*(1-drop);
-   frames.push({offset:t,opacity:smooth(t/.15),
+   const pitch=(vy*10-9)*level+2.5*(1-drop);
+   const yaw=-vx*12*level,roll=turn*(3*seed+3*vx)*level;
+   const scale=1-.19*remaining-.026*(1-drop);
+   // Fade in near the destination so an incoming label never sweeps across the full grid.
+   const reach=Math.hypot(dx/box.width,dy/box.height);
+   const reveal=min(.24,max(.025,(1-Math.cbrt(.92/max(.92,reach)))*.66));
+   frames.push({offset:t,opacity:smooth((t-reveal)/.27),
      transform:'perspective(930px) translate3d('+f(px)+'px,'+f(py)+'px,0) rotateZ('+f(roll)+'deg) rotateX('+f(pitch)+'deg) rotateY('+f(yaw)+'deg) scale('+f(scale)+')'});
  }
  return {frames,delay,duration};
@@ -3636,7 +3752,7 @@ window.addEventListener('resize',()=>{
  if(motionJobs.length&&Math.abs(window.innerWidth-assemblyWidth)>24)stopArrival();
 });
 $('#schedule').addEventListener('focusin',e=>{
- if(motionJobs.length&&e.target.closest('.session')){stopArrival();endGuide()}
+ if(motionJobs.length&&e.target.closest('.session')){if(openingSetup)skipFlight();else{stopArrival();endGuide()}}
 });
 function flyCards(){
  stopArrival();
@@ -3670,15 +3786,12 @@ function flyCards(){
  landingTimer=setTimeout(stopArrival,end+50);
  return end;
 }
+window.addEventListener('pageshow',event=>{
+ if(event.persisted&&!entryPending&&!panel.open&&currentTab!=='#attendance'&&guideIndex<0&&view==='week')enterTimetable();
+});
 function skipFlight(){
- const touring=!!guideTimer;
- stopArrival();
- if(touring){
-   endGuide();
-   if(!panel.open&&currentTab!=='#attendance'&&view==='week'){
-    showGuide(0);
-   }
- }
+ const touring=!!guideTimer&&resumeTour;
+ stopArrival();endGuide();finishEntry(touring);
 }
 const guideSteps=[
  ['.batches','Pick your lab batch.'],
@@ -3690,7 +3803,7 @@ const guideSteps=[
  ['#attendance .week-picker','Pick a class day.'],
  ['#attendance .mark-set','Mark a class present, absent or cancelled.'],
  ['#attendance .extra-btn','Add a lecture here, or replace a cancelled class.'],
- ['#attendance .subject-line','Tap a subject for its history.']
+ ['#attendance .subject-line','Check classes and labs separately.']
 ];
 const guideTip=$('#guide-tip'),guideRing=$('#guide-ring');
 let guideIndex=-1,guideTimer=0,guidePanel='',visitStarted=false,guideFrame=0;
@@ -3809,18 +3922,19 @@ function enterTimetable(replay=false){
    view='week';layer='All';spot='';timetable();
    window.scrollTo({top:0,behavior:'instant'});
  }
+ const tour=replay||(first&&!stored('timetable-tour-v2',false));
+ openingSetup=confirmedKey!==courseKey()||!validChoice(prefs);
+ resumeTour=tour;
  const duration=flyCards();
- if(replay||(first&&!stored('timetable-tour-v2',false))){
-  if(!duration&&view==='week'&&!expanded){showGuide(0);return}
-  guideTimer=setTimeout(()=>{
-   guideTimer=0;
-   if(panel.open||currentTab==='#attendance'||view!=='week'||expanded)return;
-   showGuide(0);
-  },duration+100);
- }
+ if(!tour&&!openingSetup)return;
+ if(!duration){finishEntry(tour);return}
+ guideTimer=setTimeout(()=>{guideTimer=0;finishEntry(tour)},duration+100);
 }
 function handleGuide(event){
  const t=event.target,control=t.closest('[data-guide]');
+ if(openingSetup&&!panel.open){
+    event.preventDefault();event.stopImmediatePropagation();skipFlight();return;
+ }
  if(control){
   const action=control.dataset.guide;
   if(!action)return;
@@ -3873,6 +3987,9 @@ window.addEventListener('scroll',moveGuide,{passive:true});
 window.addEventListener('hashchange',()=>endGuide());
 document.addEventListener('click',handleGuide,true);
 document.addEventListener('keydown',e=>{
+ if(openingSetup&&!panel.open&&['Tab','Escape','Enter',' ','/','k'].includes(e.key)){
+   e.preventDefault();e.stopImmediatePropagation();skipFlight();return
+ }
  if(e.key==='Escape'&&motionJobs.length&&!panel.open){e.preventDefault();e.stopImmediatePropagation();skipFlight();return}
  if(guideIndex<0||panel.open)return;
  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();endGuide(true)}
@@ -3883,7 +4000,8 @@ document.addEventListener('keydown',e=>{
 },true);
 
 const prefersStill=matchMedia('(prefers-reduced-motion: reduce)');
-let moving=!prefersStill.matches&&stored('motion-v4',true);
+// Motion off is temporary. On a new page respect the device's motion setting.
+let moving=!prefersStill.matches;
 function circuitArt(){
  const copper=[
  'M0 72H102l24-24h87l20-20h77m66 0h54l22-22h118',
@@ -3941,25 +4059,22 @@ function setMotion(){
  $('#motion').innerHTML=icon('wave')+' Motion '+(moving?'on':'off');
 }
 function toggleCurrent(){
- moving=!moving;save('motion-v4',moving);setMotion();
+ moving=!moving;setMotion();
 }
 
 prefersStill.addEventListener?.('change',e=>{if(e.matches){moving=false;setMotion()}});
 const surface=$('#schedule');
 const peek=$('#course-peek');
-let hoverCard=null,hoverBox=null,hoverRAF=0,peekTimer=0,mouseX=0,mouseY=0;
+let hoverCard=null,hoverBox=null,hoverRAF=0,peekTimer=0,hoverTimer=0,mouseX=0,mouseY=0;
 function clearCard(){
  if(hoverRAF)cancelAnimationFrame(hoverRAF);
- hoverRAF=0;clearTimeout(peekTimer);
+ hoverRAF=0;clearTimeout(peekTimer);clearTimeout(hoverTimer);
  peek.hidden=true;
- if(!hoverCard)return;
- hoverCard.classList.remove('pointed','lean');
+ hoverCard?.classList.remove('pointed');
  hoverCard=null;hoverBox=null;
- $$('#schedule .related').forEach(b=>b.classList.remove('related'));
- document.documentElement.classList.remove('energized');
 }
 function cardPreview(card){
- if(hoverCard!==card||!card.isConnected||panel.open||guideIndex>=0||card.classList.contains('soaring'))return;
+ if(hoverCard!==card||!card.isConnected||panel.open||guideIndex>=0||motionJobs.length)return;
  const rect=card.getBoundingClientRect();
  peek.textContent=card.dataset.peek;
  peek.hidden=false;
@@ -3970,34 +4085,29 @@ function cardPreview(card){
 }
 function aimLight(){
  hoverRAF=0;
- if(!hoverCard||!hoverBox||!moving||prefersStill.matches)return;
+ if(!hoverCard||!hoverBox||!moving||prefersStill.matches||motionJobs.length)return;
  const clamp=x=>Math.min(1,Math.max(0,x));
  const x=clamp((mouseX-hoverBox.left)/hoverBox.width);
  const y=clamp((mouseY-hoverBox.top)/hoverBox.height);
- const css=hoverCard.style;
- css.setProperty('--hot-x',(100*x).toFixed(1)+'%');
- css.setProperty('--hot-y',(100*y).toFixed(1)+'%');
- css.setProperty('--tilt-x',((.5-y)*5).toFixed(2)+'deg');
- css.setProperty('--tilt-y',((x-.5)*Math.min(4,800/hoverBox.width)).toFixed(2)+'deg');
- hoverCard.classList.add('lean');
+ hoverCard.style.setProperty('--hot-x',(100*x).toFixed(1)+'%');
+ hoverCard.style.setProperty('--hot-y',(100*y).toFixed(1)+'%');
 }
 function pointCard(e){
- if(panel.open||e.pointerType==='touch'||!e.target.closest)return;
+ if(motionJobs.length||guideIndex>=0||panel.open||e.pointerType==='touch'||!e.target.closest)return;
  const card=e.target.closest('.session');
  if(!card||card.classList.contains('soaring')||card.contains(e.relatedTarget)&&e.type!=='pointermove')return;
  if(card!==hoverCard){
    clearCard();hoverCard=card;
    hoverBox=card.getBoundingClientRect();
-   card.classList.add('pointed');
-   $$('#schedule .session').forEach(item=>{
-     if(item!==card&&item.dataset.subject===card.dataset.subject)item.classList.add('related');
-   });
-   document.documentElement.classList.add('energized');
-   peekTimer=setTimeout(()=>cardPreview(card),490);
+   hoverTimer=setTimeout(()=>{
+     if(hoverCard!==card||motionJobs.length||panel.open||!card.isConnected)return;
+     if(e.type!=='focusin'){aimLight();card.classList.add('pointed')}
+   },135);
+   peekTimer=setTimeout(()=>cardPreview(card),720);
  }
  if(e.type!=='focusin'&&moving&&!prefersStill.matches){
    mouseX=e.clientX;mouseY=e.clientY;
-   if(!hoverRAF)hoverRAF=requestAnimationFrame(aimLight);
+   if(!hoverRAF&&card.classList.contains('pointed'))hoverRAF=requestAnimationFrame(aimLight);
  }
 }
 for(const type of ['pointerover','pointermove','focusin'])surface.addEventListener(type,pointCard);
